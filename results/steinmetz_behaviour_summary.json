@@ -4,7 +4,8 @@
  "engaged_states": [
   0,
   1,
-  2
+  2,
+  3
  ],
  "inputs": [
   "cL",
@@ -119,17 +120,17 @@
  "n_sessions": 39,
  "n_mice": 10,
  "n_trials": 10050,
- "sessions_included": 23,
- "mice_included": 8,
+ "sessions_included": 8,
+ "mice_included": 5,
  "label_fractions": {
-  "engaged": 0.626,
-  "disengaged": 0.204,
-  "unlabelled": 0.17
+  "engaged": 0.852,
+  "disengaged": 0.088,
+  "unlabelled": 0.06
  },
- "frac_disengaged_given_steinmetz_included": 0.197,
- "frac_disengaged_given_steinmetz_excluded": 0.992,
+ "frac_disengaged_given_steinmetz_included": 0.043,
+ "frac_disengaged_given_steinmetz_excluded": 0.986,
  "nogo_rate_by_label": {
-  "0": 0.648,
-  "1": 0.207
+  "0": 0.926,
+  "1": 0.241
  }
 }

@@ -1,4 +1,34 @@
-# STATUS (updated 2026-11-24 evening)
+# STATUS
+
+## Where this project is (updated 2026-11-28, 23:40)
+
+**About 45% done.** All work that can be done before looking at brain activity is finished or nearly finished. The brain-activity analysis itself has not started, and it cannot start until you approve the pre-registration.
+
+**Finished**
+- Setup, competition check (no paper does this project; one unpublished IBL dataset by Melin is still unexplained).
+- Behaviour data for all 139 mice (459 recording sessions) and for the 10 Steinmetz mice.
+- The model that labels each trial as engaged or disengaged. It reproduces the published result (Ashwood 2022). Mice are engaged on about 78% of trials and clearly disengaged on about 4%.
+- All analysis code for the brain data, tested on simulated data only (15 tests pass).
+- Paper draft: Introduction, Methods, and the behaviour part of Results.
+- A log of 23 design decisions (`notes/decisions.md`).
+
+**Running now**
+- A power analysis on simulated brain data (about 2 hours). It estimates how large an effect the planned analysis can detect.
+
+**Next (no input needed)**
+- Finish the Steinmetz part of the pre-registration and write the one-page summary (`notes/prereg_summary.md`).
+
+**Needs you**
+1. Read `notes/prereg_summary.md` and approve or change the pre-registration. Nothing else can move until then.
+2. Decide what to do about power: only 137 of 459 sessions have enough disengaged trials.
+3. Send (or decide not to send) the drafted email to the Churchland lab about the Melin dataset.
+
+**After your approval**
+- Commit the pre-registration, then run the brain-activity analysis on all 137 sessions (a few days of computing on this Mac), then the Steinmetz replication, figures and the rest of the paper.
+
+---
+
+# Detailed log (oldest first)
 
 ## Done
 - T0.1: uv env `.venv` (Python 3.11), pins in `requirements.txt` / `requirements.lock`; `src/config.py`.
@@ -84,3 +114,8 @@ caffeinate -i nice -n 10 .venv/bin/python -m src.glmhmm global --design P     # 
 4. Write `notes/prereg_summary.md` (one-page plain-language summary).
 5. Fill the Steinmetz paragraph in the paper's Results. Commit the Steinmetz results (`results/glmhmm/steinmetz`, the csv and json files).
 6. Final report to the coordinator. After the researcher's OK: `git add -f results/glmhmm_states.parquet preregistration/`, commit, push. Then start `src.run_decoding` with 2 workers.
+
+## Update 2026-11-28
+- Resumed. `pytest tests/`: 15 passed.
+- Steinmetz relabelling with the gap rule finished: one disengaged state; labelled excluded-by-Steinmetz trials are 98.6% disengaged. Only 8 of 39 sessions have ≥ 30 trials per class (22 with ≥ 20; sessions are short, median 252 trials).
+- Running: `scripts/power_sim.py 30 200` (log `results/power_sim.log`; resumable, rerun the same command).
