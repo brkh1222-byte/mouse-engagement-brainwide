@@ -128,3 +128,9 @@ def test_blindness_guard_blocks_real_run():
         pytest.skip("pre-registration already committed")
     with pytest.raises(SystemExit):
         R.run_real(0, 1, 1)
+
+
+def test_h2_sensory_group_membership():
+    from src import aggregate as AG
+    assert all(AG.in_group_s(x) for x in ["VISp", "VISam", "AUDpo", "SSp-bfd", "SSs"])
+    assert not any(AG.in_group_s(x) for x in ["VISa", "VISC", "MOs", "MRN", "SCm"])

@@ -8,7 +8,12 @@ from src import config as C
 from src import decode as D
 
 GROUP_H = ["MRN", "SCm", "PAG", "MOs", "ACAd"]
-GROUP_S = ["VISp", "AUDp", "SSp-bfd", "SSp-ul", "SSp-ll", "SSp-m", "SSp-n"]
+
+
+def in_group_s(acronym: str) -> bool:
+    """Sensory cortex: visual (not VISa = parietal association, not VISC = visceral), auditory, somatosensory."""
+    return (acronym not in ("VISa", "VISC") and acronym.startswith("VIS")) or acronym.startswith("AUD") \
+        or acronym.startswith("SSp-") or acronym == "SSs"
 
 
 def region_table(df: pd.DataFrame, min_sessions: int = 2, n_boot: int = 2000,
@@ -41,7 +46,8 @@ def h2_test(df: pd.DataFrame, model: str = "B") -> dict:
     Falls back to a Welch t-test on region medians if the model does not converge."""
     import statsmodels.formula.api as smf
     from scipy import stats
-    d = df[(df["model"] == model) & df["region"].isin(GROUP_H + GROUP_S)].dropna(subset=["effect"]).copy()
+    is_s = df["region"].map(in_group_s)
+    d = df[(df["model"] == model) & (df["region"].isin(GROUP_H) | is_s)].dropna(subset=["effect"]).copy()
     d["is_H"] = d["region"].isin(GROUP_H).astype(int)
     try:
         m = smf.mixedlm("effect ~ is_H", d, groups=d["subject"], re_formula="1",

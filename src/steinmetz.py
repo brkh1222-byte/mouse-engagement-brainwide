@@ -136,7 +136,7 @@ def fit(ks=(1, 2, 3, 4, 5), n_inits=20, n_folds=5):
                                                 n_eng=("engaged_smooth", lambda v: int((v == 1).sum())),
                                                 n_dis=("engaged_smooth", lambda v: int((v == 0).sum())),
                                                 n_excluded_by_steinmetz=("included", lambda v: int((~v.astype(bool)).sum()))).reset_index()
-    m = C.MIN_LABELLED_PER_CLASS
+    m = C.MIN_LABELLED_PER_CLASS_STEINMETZ
     per_s["include_behaviour"] = (per_s["n_eng"] >= m) & (per_s["n_dis"] >= m)
     per_s.to_csv(C.RESULTS / "steinmetz_inclusion_sessions.csv", index=False)
     # agreement with Steinmetz's own disengagement flag (behaviour only)

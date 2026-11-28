@@ -120,8 +120,8 @@
  "n_sessions": 39,
  "n_mice": 10,
  "n_trials": 10050,
- "sessions_included": 8,
- "mice_included": 5,
+ "sessions_included": 22,
+ "mice_included": 9,
  "label_fractions": {
   "engaged": 0.852,
   "disengaged": 0.088,
@@ -132,5 +132,6 @@
  "nogo_rate_by_label": {
   "0": 0.926,
   "1": 0.241
- }
+ },
+ "min_per_class": 20
 }

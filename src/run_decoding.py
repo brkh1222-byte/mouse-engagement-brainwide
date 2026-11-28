@@ -104,8 +104,7 @@ def run_real(worker: int, n_workers: int, limit: int | None):
             continue
         try:
             trials = trials_all[trials_all["eid"] == eid].reset_index(drop=True)
-            pids = [i["id"] for i in one.alyx.rest("insertions", "list", session=eid)]
-            SP.session_features(one, eid, trials, pids, cleanup=False)
+            SP.session_features(one, eid, trials, cleanup=False)
             prior = G.session_prior_logodds(trials)
             cov = CV.session_covariates(one, eid, trials, prior)
             SP.purge_raw()

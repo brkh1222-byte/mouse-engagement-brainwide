@@ -35,7 +35,8 @@ BLOCK_HAZARD = 1.0 / 60.0              # constant-hazard approximation for the B
 
 # ---- Session inclusion (behaviour only; fixed before neural data) -------
 MIN_TRIALS_SESSION = 400
-MIN_LABELLED_PER_CLASS = 30
+MIN_LABELLED_PER_CLASS = 30            # IBL
+MIN_LABELLED_PER_CLASS_STEINMETZ = 20  # shorter sessions (median 252 trials)
 MIN_GOOD_UNITS_REGION = 10
 
 # ---- Neural windows (relative to stimOn_times, seconds) -----------------

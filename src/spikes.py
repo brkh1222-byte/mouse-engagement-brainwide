@@ -89,16 +89,48 @@ def load_probe(one, pid: str):
     return spikes["times"], spikes["clusters"], cl
 
 
-def session_features(one, eid: str, trials: pd.DataFrame, pids: list[str],
-                     windows=(C.PRESTIM_WINDOW, C.PRESTIM_WINDOW_ALT), cleanup=True) -> Path:
-    """Compute and cache pre-stimulus counts for all probes of one session."""
-    out = C.FEATURE_CACHE / f"{eid}.npz"
+_CLUSTERS = None
+
+
+def bwm_clusters() -> pd.DataFrame:
+    """Unit metadata (pid, cluster_id, label, atlas_id) from the BWM aggregate table."""
+    global _CLUSTERS
+    if _CLUSTERS is None:
+        _CLUSTERS = pd.read_parquet(C.IBL_AGG / "bwm_clusters_2026_Q2.pqt",
+                                    columns=["eid", "pid", "cluster_id", "label", "atlas_id"])
+    return _CLUSTERS
+
+
+def load_probe_light(one, eid: str, pid: str, probe_name: str):
+    """Spike times and cluster ids only (about 50 MB per probe instead of > 500 MB).
+    Unit QC labels and atlas ids come from the BWM aggregate clusters table."""
+    coll = f"alf/{probe_name}/pykilosort"
+    st = one.load_dataset(eid, "spikes.times.npy", collection=coll)
+    sc = one.load_dataset(eid, "spikes.clusters.npy", collection=coll)
+    cl = bwm_clusters()
+    cl = cl[cl["pid"] == pid][["cluster_id", "label", "atlas_id"]].reset_index(drop=True)
+    if len(cl) == 0:
+        raise ValueError(f"no clusters for pid {pid} in the BWM aggregate table")
+    if sc.max() > cl["cluster_id"].max():
+        raise ValueError(f"spike sorting of {pid} does not match the aggregate clusters table")
+    return st, sc, cl
+
+
+def session_features(one, eid: str, trials: pd.DataFrame, pids: list[str] | None = None,
+                     windows=(C.PRESTIM_WINDOW, C.PRESTIM_WINDOW_ALT), cleanup=True,
+                     light: bool = True, out: Path | None = None) -> Path:
+    """Compute and cache pre-stimulus counts for all probes of one session.
+
+    Probes are the session's insertions that appear in the BWM clusters table."""
+    out = C.FEATURE_CACHE / f"{eid}.npz" if out is None else out
     if out.exists():
         return out
     C.FEATURE_CACHE.mkdir(parents=True, exist_ok=True)
     blocks, units = {w: [] for w in windows}, []
-    for pid in pids:
-        st, sc, cl = load_probe(one, pid)
+    ins = {i["id"]: i["name"] for i in one.alyx.rest("insertions", "list", session=eid)}
+    bwm_pids = set(bwm_clusters().loc[bwm_clusters()["eid"] == eid, "pid"])
+    for pid in sorted(p for p in ins if p in bwm_pids and (pids is None or p in pids)):
+        st, sc, cl = load_probe_light(one, eid, pid, ins[pid]) if light else load_probe(one, pid)
         gu = good_units(cl)
         for w in windows:
             blocks[w].append(window_counts(st, sc, gu["cluster_id"].to_numpy(),
