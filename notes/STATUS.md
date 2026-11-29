@@ -21,7 +21,7 @@
 **Needs you**
 1. Read `notes/prereg_summary.md` and approve or change the pre-registration. Nothing else can move until then.
 2. Decide what to do about power: only 137 of 459 sessions have enough disengaged trials.
-3. Send (or decide not to send) the drafted email to the Churchland lab about the Melin dataset.
+3. DONE 24-26 Nov: the Churchland lab answered. The Melin data are his own paper in preparation (topic not stated), to be released in a few months. They suggested another public data set (Oesch et al. 2026, ACC, freely moving); see the update at the end of `notes/competition.md`. New decisions: whether to reply, and whether to add that data set as an exploratory arm.
 
 **After your approval**
 - Commit the pre-registration, then run the brain-activity analysis on all 137 sessions (a few days of computing on this Mac), then the Steinmetz replication, figures and the rest of the paper.
