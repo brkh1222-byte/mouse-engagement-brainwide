@@ -126,3 +126,33 @@ This project is PAUSED. Its pilot agent was stopped abruptly on 28 Nov at about 
 - Uncommitted changes in the working tree may be half-finished. Run `git status` and `git diff` and judge each change before building on it.
 - Background computations started earlier may have finished or died; check their logs and outputs before rerunning anything.
 - Standing rules: quality over speed; no pre-registration or amendment is committed or pushed without the user's OK; no emails sent; no GPU rented by an agent; commit and push normal work on `research-plan`.
+
+
+## Session note, 29 Nov 2026 (late evening): what was discussed and the plan. PROJECT ON HOLD until the researcher says "start mouse".
+
+Nothing was run on this project today. No real neural data were touched. The pre-registration is still an uncommitted draft.
+
+### 1. The Churchland lab's reply (details and sources: end of `notes/competition.md`)
+- The researcher emailed A. K. Churchland on 24 Nov (asked about the "2026_Q2_Melin_et_al" tag, described the plan, asked about collaboration or a look at the results). She replied on 26 Nov with Max Melin in copy.
+- The tag is Max Melin's own data. He is writing the paper now; the data will be released "in a few months", after submission. **The topic of his paper was not stated**, so the overlap risk is open and now has a time scale of months.
+- The collaboration request was not taken up. She suggested another public data set instead: Oesch et al. 2026, Nat Commun 17, 4354 (anterior cingulate cortex only, miniscope calcium imaging, freely moving mice, no block structure, no GLM-HMM fitted by them; Figshare doi:10.6084/m9.figshare.30670382, one zip of 133 GB, CC BY 4.0).
+- Assessment: that data set cannot serve the main aim (a region-by-region map). It could be an exploratory single-region add-on later. Do not pivot to it. The Mac has about 134 GB free, so it needs an external disk or a rented machine.
+- A reply to Churchland and Melin has NOT been drafted or sent. Suggested content: thanks; will look at the Oesch data; ask Melin whether his paper concerns engagement states in the IBL task.
+
+### 2. Finding from the finished power simulation (read only; not yet checked)
+The simulation started on 28 Nov has finished. Its outputs are in the working tree, uncommitted: `results/power/power_summary.csv`, `results/power/power_sessions.csv`, `results/power_sim.log`.
+- **Possible miscalibration.** With no effect in the simulated data (gain 0), a region is "significant" at the 5 per cent level in 15-21 per cent of runs (column `power_alpha_0.05`: 0.19, 0.19, 0.15, 0.21 for 2, 3, 5, 10 sessions). It should be 5 per cent. The median AUC at gain 0 is 0.47, not 0.50. With the Bonferroni level for 107 regions the rate is 0.0005-0.0075 against a nominal 0.0005. Whether the fault is in the planned test (session-permutation null, Fisher combination) or in the simulation is NOT known yet.
+- **Low power.** About 5 usable sessions per region on average (517 region-sessions, 103 regions). At the Bonferroni level, AUC about 0.70 is detected in 10 per cent of runs with 5 sessions and 47 per cent with 10; AUC about 0.62 in 2 and 20 per cent. The plan uses FDR, which is less strict, so real power is somewhat higher; this was not simulated.
+- **The pre-registration must not be approved before this is settled.**
+
+### 3. Plan agreed in outline (order matters)
+1. Assistant: diagnose the false-positive rate on simulated data only; fix the test or the simulation; rerun the power analysis with the planned FDR procedure.
+2. Assistant: revise `preregistration/prereg.md` (still a draft) and `notes/prereg_summary.md` with the corrected test and honest power numbers.
+3. Researcher: answer the choices in the summary (item 4, the Melin tag, is now answered), approve and commit the pre-registration. This protects priority against the Melin paper, so it should follow step 1 without delay.
+4. Assistant drafts, researcher sends: the reply to Churchland and Melin.
+5. Assistant: the registered analysis on all qualifying IBL sessions, then the Steinmetz replication (a few days on this Mac).
+6. Assistant: write-up; researcher: read.
+7. Oesch data: only after step 5, as an exploratory add-on, if at all.
+
+### 4. Why it is waiting
+The Mac is busy with the fly-connectome sweep and the blazar Part C simulation, and the rule is one heavy job at a time. The researcher decided on 29 Nov to wait and will say when to start. **Start at step 1.**
