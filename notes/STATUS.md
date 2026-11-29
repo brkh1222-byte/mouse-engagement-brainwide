@@ -119,3 +119,10 @@ caffeinate -i nice -n 10 .venv/bin/python -m src.glmhmm global --design P     # 
 - Resumed. `pytest tests/`: 15 passed.
 - Steinmetz relabelling with the gap rule finished: one disengaged state; labelled excluded-by-Steinmetz trials are 98.6% disengaged. Only 8 of 39 sessions have ≥ 30 trials per class (22 with ≥ 20; sessions are short, median 252 trials).
 - Running: `scripts/power_sim.py 30 200` (log `results/power_sim.log`; resumable, rerun the same command).
+
+## Handover note (29 Nov 2026, written before the chat session was cleared)
+
+This project is PAUSED. Its pilot agent was stopped abruptly on 28 Nov at about 23:40, in the middle of a step, to save usage. A new session must start a fresh pilot from this file.
+- Uncommitted changes in the working tree may be half-finished. Run `git status` and `git diff` and judge each change before building on it.
+- Background computations started earlier may have finished or died; check their logs and outputs before rerunning anything.
+- Standing rules: quality over speed; no pre-registration or amendment is committed or pushed without the user's OK; no emails sent; no GPU rented by an agent; commit and push normal work on `research-plan`.
