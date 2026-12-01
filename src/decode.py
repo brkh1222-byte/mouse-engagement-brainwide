@@ -12,9 +12,10 @@ Decoder (pre-registered)
   * Model A ("raw"): features as they are.
   * Model B ("controlled", primary): each feature is first residualised on
     the covariates by ordinary least squares fitted on the training fold only.
-  * L2 logistic regression, class_weight='balanced'. Outer CV: 5 contiguous
-    folds of labelled trials (respects slow structure); inner CV: 3 contiguous
-    folds to pick C from a fixed grid, maximising inner ROC-AUC.
+  * L2 logistic regression, class_weight='balanced'. Outer CV: 5 class-wise
+    contiguous folds of labelled trials (each class cut into 5 consecutive
+    groups in time; see `make_folds`); inner CV: 3 folds of the same kind to
+    pick C from a fixed grid, maximising inner ROC-AUC.
   * Statistic: ROC-AUC of pooled out-of-fold decision values.
 
 Null (pre-registered)
@@ -45,6 +46,32 @@ def contiguous_folds(n: int, k: int) -> list[np.ndarray]:
     """Split indices 0..n-1 into k contiguous blocks (as equal as possible)."""
     edges = np.linspace(0, n, k + 1).round().astype(int)
     return [np.arange(edges[i], edges[i + 1]) for i in range(k)]
+
+
+def make_folds(y: np.ndarray, k: int, scheme: str = "contiguous") -> list[np.ndarray]:
+    """Test-index sets for k-fold CV over labelled trials in time order.
+
+    contiguous  k blocks of consecutive trials. A fold can hold all trials of the rare
+                class (disengagement is concentrated late in a session).
+    classwise   each class's trials are cut, in time order, into k consecutive groups;
+                fold i is the union of group i of both classes. Every fold then holds
+                about 1/k of each class.
+    blocks      4k consecutive chunks dealt to the folds in turn (chunk j -> fold j mod k).
+    """
+    n = len(y)
+    if scheme == "contiguous":
+        return contiguous_folds(n, k)
+    if scheme == "classwise":
+        parts = [[] for _ in range(k)]
+        for c in np.unique(y):
+            idx = np.flatnonzero(y == c)
+            for i, f in enumerate(contiguous_folds(len(idx), k)):
+                parts[i].append(idx[f])
+        return [np.sort(np.concatenate(p)) for p in parts]
+    if scheme == "blocks":
+        chunks = contiguous_folds(n, 4 * k)
+        return [np.concatenate(chunks[i::k]) for i in range(k)]
+    raise ValueError(scheme)
 
 
 def _both_classes(y):
@@ -86,7 +113,8 @@ def _fit_predict(F_tr, y_tr, F_te, Cval):
 
 # --------------------------------------------------------------------------- decoding
 def decode_auc(Y: np.ndarray, z: np.ndarray, Cv: np.ndarray | None, model: str = "B",
-               n_outer=C.N_OUTER_FOLDS, n_inner=C.N_INNER_FOLDS, c_grid=C.C_GRID) -> float:
+               n_outer=C.N_OUTER_FOLDS, n_inner=C.N_INNER_FOLDS, c_grid=C.C_GRID,
+               scheme: str = C.FOLD_SCHEME) -> float:
     """Nested-CV ROC-AUC for one region x session. Unlabelled trials (z<0) are dropped
     (trial order kept, so folds stay contiguous in time). Returns NaN if a fold
     lacks a class."""
@@ -97,12 +125,12 @@ def decode_auc(Y: np.ndarray, z: np.ndarray, Cv: np.ndarray | None, model: str =
     if model == "B" and Cv is None:
         raise ValueError("model B needs covariates")
     scores = np.full(len(y), np.nan)
-    for te in contiguous_folds(len(y), n_outer):
+    for te in make_folds(y, n_outer, scheme):
         tr = np.setdiff1d(np.arange(len(y)), te)
         if not _both_classes(y[tr]):
             return np.nan
         # inner CV for C
-        inner = contiguous_folds(len(tr), n_inner)
+        inner = make_folds(y[tr], n_inner, scheme)
         best_c, best_auc = c_grid[0], -np.inf
         for Cval in c_grid:
             dec, lab = [], []
@@ -173,21 +201,29 @@ class UnitResult:
 
     @property
     def p(self) -> float:
+        """NaN when the real decode is undefined (a training fold lacked a class) or no
+        null decode is valid. A NaN AUC must never be compared with the null: every
+        comparison with NaN is False, which would give the smallest possible p."""
         n = np.isfinite(self.null)
+        if not np.isfinite(self.auc) or n.sum() == 0:
+            return float("nan")
         return float((1 + np.sum(self.null[n] >= self.auc)) / (1 + n.sum()))
 
     @property
     def effect(self) -> float:
+        if not np.isfinite(self.auc) or not np.isfinite(self.null).any():
+            return float("nan")
         return float(self.auc - np.nanmedian(self.null))
 
 
-def decode_with_null(Y, z, Cv, null_labels: list[np.ndarray], model="B", T_use=None) -> UnitResult:
+def decode_with_null(Y, z, Cv, null_labels: list[np.ndarray], model="B", T_use=None,
+                     scheme: str = C.FOLD_SCHEME) -> UnitResult:
     """Real decoding + decoding against each null label sequence (same trials)."""
     T = len(z) if T_use is None else T_use
     Y, z = Y[:T], z[:T]
     Cv = None if Cv is None else Cv[:T]
-    real = decode_auc(Y, z, Cv, model)
-    null = np.array([decode_auc(Y, zn[:T], Cv, model) for zn in null_labels])
+    real = decode_auc(Y, z, Cv, model, scheme=scheme)
+    null = np.array([decode_auc(Y, zn[:T], Cv, model, scheme=scheme) for zn in null_labels])
     return UnitResult(real, null, T)
 
 

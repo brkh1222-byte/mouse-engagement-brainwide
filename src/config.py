@@ -45,6 +45,7 @@ PRESTIM_WINDOW_ALT = (-0.6, -0.1)      # secondary (Findling et al. 2025 window)
 
 # ---- Decoding -----------------------------------------------------------
 N_OUTER_FOLDS = 5
+FOLD_SCHEME = "classwise"              # see src/decode.make_folds and notes/decisions.md D26
 N_INNER_FOLDS = 3
 C_GRID = (1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0)
 N_NULL = 200                           # null sessions per real session

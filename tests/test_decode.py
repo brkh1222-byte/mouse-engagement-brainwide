@@ -134,3 +134,13 @@ def test_h2_sensory_group_membership():
     from src import aggregate as AG
     assert all(AG.in_group_s(x) for x in ["VISp", "VISam", "AUDpo", "SSp-bfd", "SSs"])
     assert not any(AG.in_group_s(x) for x in ["VISa", "VISC", "MOs", "MRN", "SCm"])
+
+
+def test_undefined_auc_gives_nan_p_not_minimum():
+    """Regression test: a session whose real decode is NaN used to get p = 1/(n+1)."""
+    r = D.UnitResult(float("nan"), np.array([0.4, 0.5, 0.6]), 100)
+    assert np.isnan(r.p) and np.isnan(r.effect)
+    assert np.isnan(D.UnitResult(0.6, np.array([np.nan, np.nan]), 100).p)
+    assert D.UnitResult(0.6, np.array([0.4, 0.5, np.nan]), 100).p == 1 / 3
+    assert np.isnan(D.fisher_combine([np.nan, np.nan]))
+    assert D.fisher_combine([0.2, np.nan]) == D.fisher_combine([0.2])

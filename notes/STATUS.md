@@ -156,3 +156,22 @@ The simulation started on 28 Nov has finished. Its outputs are in the working tr
 
 ### 4. Why it is waiting
 The Mac is busy with the fly-connectome sweep and the blazar Part C simulation, and the rule is one heavy job at a time. The researcher decided on 29 Nov to wait and will say when to start. **Start at step 1.**
+
+
+## Session note, 1 Dec 2026: the researcher said "start mouse". Step 1 of the plan (simulated data only)
+
+Nothing touched real neural data. The pre-registration is still an uncommitted draft and has NOT yet been revised.
+
+### Done
+- **False-positive cause found and fixed (decision D26).** A unit whose real decode is undefined (all disengaged trials in one fold) got p = 1/(n+1). `UnitResult.p` and `.effect` now return NaN; regression test `test_undefined_auc_gives_nan_p_not_minimum`. With the 3 affected sessions removed, the old 30-session simulation shows 0 of 27 sessions with p ≤ 0.05 at zero effect. `results/power/power_sessions.csv` was corrected (those p-values set to NaN); the old `power_summary.csv` was deleted because its numbers were wrong.
+- **Fold scheme changed to class-wise contiguous (decision D27).** `src/decode.make_folds`, `config.FOLD_SCHEME`. On simulated data it keeps the false-positive rate at 5% and raises session-level power about three times (gain 0.5: 0.26 → 0.75). Results: `results/power/cv_scheme_sessions.csv`.
+- New script `scripts/study_power.py`: whole-study simulation (all 539 region × session units with their real unit counts, 200 null sequences, Fisher per region, Benjamini–Hochberg across regions; mixed scenarios where a fraction of regions carries an effect).
+
+### Running (started 1 Dec, about 23:50)
+- `caffeinate -i nice -n 10 .venv/bin/python -m scripts.study_power run classwise 5` (log `results/power/study_classwise.log`, one file per session in `results/power/study_classwise/`; resumable: rerun the same command). Expected to take most of a day.
+
+### Next
+1. When it finishes: `.venv/bin/python -m scripts.study_power summarise classwise`. Check calibration at gain 0 (unit level and region level) and read the power table.
+2. Run the full test suite (`nice -n 10 .venv/bin/python -m pytest -q tests/`); thresholds in two tests were tuned under the old folds and may need a look.
+3. Revise `preregistration/prereg.md` §7.1 (folds), §7.2 (undefined decodes), the power paragraph, and `notes/prereg_summary.md`; update Methods in `paper/main.tex`. Then ask the researcher to approve.
+4. Then steps 3–7 of the plan in the 29 Nov note.

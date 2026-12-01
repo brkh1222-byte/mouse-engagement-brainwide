@@ -2,3 +2,170 @@
 16c3667b gain 0.1: auc 0.558 effect +0.116 p 0.2984
 16c3667b gain 0.2: auc 0.474 effect +0.001 p 0.4974
 16c3667b gain 0.3: auc 0.713 effect +0.208 p 0.1257
+16c3667b gain 0.5: auc 0.843 effect +0.366 p 0.0209
+3c851386 gain 0.0: auc 0.570 effect +0.151 p 0.2591
+3c851386 gain 0.1: auc 0.822 effect +0.399 p 0.0570
+3c851386 gain 0.2: auc 0.895 effect +0.426 p 0.0052
+3c851386 gain 0.3: auc 0.116 effect -0.354 p 0.9793
+3c851386 gain 0.5: auc 0.136 effect -0.326 p 0.9016
+9dd72e52 gain 0.0: auc nan effect +nan p 0.0056
+9dd72e52 gain 0.1: auc nan effect +nan p 0.0056
+9dd72e52 gain 0.2: auc nan effect +nan p 0.0056
+9dd72e52 gain 0.3: auc nan effect +nan p 0.0056
+9dd72e52 gain 0.5: auc nan effect +nan p 0.0056
+6668c4a0 gain 0.0: auc 0.326 effect -0.129 p 0.7872
+6668c4a0 gain 0.1: auc 0.579 effect +0.089 p 0.3404
+6668c4a0 gain 0.2: auc 0.531 effect +0.092 p 0.3245
+6668c4a0 gain 0.3: auc 0.726 effect +0.242 p 0.1064
+6668c4a0 gain 0.5: auc 0.698 effect +0.179 p 0.1915
+413a6825 gain 0.0: auc nan effect +nan p 0.0052
+413a6825 gain 0.1: auc nan effect +nan p 0.0052
+413a6825 gain 0.2: auc nan effect +nan p 0.0052
+413a6825 gain 0.3: auc nan effect +nan p 0.0052
+413a6825 gain 0.5: auc nan effect +nan p 0.0052
+dda5fc59 gain 0.0: auc 0.544 effect +0.042 p 0.4051
+dda5fc59 gain 0.1: auc 0.648 effect +0.128 p 0.2667
+dda5fc59 gain 0.2: auc 0.500 effect -0.006 p 0.5128
+dda5fc59 gain 0.3: auc 0.693 effect +0.210 p 0.0718
+dda5fc59 gain 0.5: auc 0.616 effect +0.096 p 0.2615
+752456f3 gain 0.0: auc 0.343 effect -0.136 p 0.7474
+752456f3 gain 0.1: auc 0.600 effect +0.223 p 0.1684
+752456f3 gain 0.2: auc 0.776 effect +0.309 p 0.0263
+752456f3 gain 0.3: auc 0.623 effect +0.150 p 0.1105
+752456f3 gain 0.5: auc 0.501 effect -0.007 p 0.5368
+15f742e1 gain 0.0: auc 0.379 effect -0.103 p 0.7259
+15f742e1 gain 0.1: auc 0.350 effect -0.138 p 0.7817
+15f742e1 gain 0.2: auc 0.426 effect -0.038 p 0.6802
+15f742e1 gain 0.3: auc 0.632 effect +0.138 p 0.1827
+15f742e1 gain 0.5: auc 0.723 effect +0.254 p 0.0863
+a6fe44a8 gain 0.0: auc 0.510 effect +0.030 p 0.4278
+a6fe44a8 gain 0.1: auc 0.585 effect +0.114 p 0.2423
+a6fe44a8 gain 0.2: auc 0.365 effect -0.097 p 0.7371
+a6fe44a8 gain 0.3: auc 0.611 effect +0.150 p 0.1598
+a6fe44a8 gain 0.5: auc 0.699 effect +0.215 p 0.0722
+037d75ca gain 0.0: auc 0.365 effect -0.144 p 0.8316
+037d75ca gain 0.1: auc 0.443 effect -0.066 p 0.7092
+037d75ca gain 0.2: auc 0.607 effect +0.101 p 0.2857
+037d75ca gain 0.3: auc 0.566 effect +0.078 p 0.2143
+037d75ca gain 0.5: auc 0.676 effect +0.181 p 0.1429
+8c025071 gain 0.0: auc 0.443 effect -0.001 p 0.5179
+8c025071 gain 0.1: auc 0.502 effect +0.029 p 0.4256
+8c025071 gain 0.2: auc 0.603 effect +0.152 p 0.1692
+8c025071 gain 0.3: auc 0.778 effect +0.340 p 0.0462
+8c025071 gain 0.5: auc 0.819 effect +0.338 p 0.0667
+1a507308 gain 0.0: auc 0.543 effect +0.064 p 0.2995
+1a507308 gain 0.1: auc 0.784 effect +0.259 p 0.0863
+1a507308 gain 0.2: auc 0.629 effect +0.151 p 0.2132
+1a507308 gain 0.3: auc 0.788 effect +0.265 p 0.0254
+1a507308 gain 0.5: auc 0.826 effect +0.335 p 0.0355
+6713a4a7 gain 0.0: auc 0.721 effect +0.262 p 0.0859
+6713a4a7 gain 0.1: auc 0.437 effect -0.060 p 0.6818
+6713a4a7 gain 0.2: auc 0.422 effect -0.064 p 0.6667
+6713a4a7 gain 0.3: auc 0.717 effect +0.272 p 0.0707
+6713a4a7 gain 0.5: auc 0.664 effect +0.178 p 0.1212
+aa3432cd gain 0.0: auc 0.197 effect -0.322 p 0.9487
+aa3432cd gain 0.1: auc 0.438 effect -0.069 p 0.6667
+aa3432cd gain 0.2: auc 0.451 effect -0.012 p 0.5128
+aa3432cd gain 0.3: auc 0.698 effect +0.203 p 0.1128
+aa3432cd gain 0.5: auc 0.528 effect +0.029 p 0.3897
+e45481fa gain 0.0: auc 0.398 effect -0.075 p 0.6526
+e45481fa gain 0.1: auc 0.276 effect -0.218 p 0.7947
+e45481fa gain 0.2: auc 0.643 effect +0.197 p 0.1053
+e45481fa gain 0.3: auc 0.467 effect -0.010 p 0.5158
+e45481fa gain 0.5: auc 0.704 effect +0.193 p 0.1368
+25d1920e gain 0.0: auc 0.604 effect +0.135 p 0.3037
+25d1920e gain 0.1: auc 0.464 effect -0.045 p 0.6545
+25d1920e gain 0.2: auc 0.279 effect -0.229 p 0.7801
+25d1920e gain 0.3: auc 0.467 effect -0.027 p 0.5812
+25d1920e gain 0.5: auc 0.243 effect -0.263 p 0.8691
+6fb1e12c gain 0.0: auc 0.728 effect +0.227 p 0.0847
+6fb1e12c gain 0.1: auc 0.824 effect +0.317 p 0.0582
+6fb1e12c gain 0.2: auc 0.551 effect +0.058 p 0.3915
+6fb1e12c gain 0.3: auc 0.584 effect +0.091 p 0.2011
+6fb1e12c gain 0.5: auc 0.364 effect -0.116 p 0.7513
+d0ea3148 gain 0.0: auc 0.201 effect -0.283 p 0.8923
+d0ea3148 gain 0.1: auc 0.616 effect +0.111 p 0.1744
+d0ea3148 gain 0.2: auc 0.527 effect +0.056 p 0.3692
+d0ea3148 gain 0.3: auc 0.587 effect +0.057 p 0.3077
+d0ea3148 gain 0.5: auc 0.466 effect -0.008 p 0.5846
+90e74228 gain 0.0: auc 0.576 effect +0.063 p 0.2613
+90e74228 gain 0.1: auc 0.589 effect +0.102 p 0.1608
+90e74228 gain 0.2: auc 0.585 effect +0.106 p 0.2814
+90e74228 gain 0.3: auc 0.594 effect +0.115 p 0.1910
+90e74228 gain 0.5: auc 0.742 effect +0.274 p 0.0402
+158d5d35 gain 0.0: auc 0.299 effect -0.184 p 0.8105
+158d5d35 gain 0.1: auc 0.374 effect -0.086 p 0.7211
+158d5d35 gain 0.2: auc 0.211 effect -0.202 p 0.8158
+158d5d35 gain 0.3: auc 0.710 effect +0.218 p 0.1158
+158d5d35 gain 0.5: auc 0.747 effect +0.231 p 0.0632
+f304211a gain 0.0: auc 0.575 effect +0.034 p 0.3886
+f304211a gain 0.1: auc 0.354 effect -0.136 p 0.8135
+f304211a gain 0.2: auc 0.722 effect +0.223 p 0.1244
+f304211a gain 0.3: auc 0.719 effect +0.173 p 0.1347
+f304211a gain 0.5: auc 0.696 effect +0.221 p 0.1192
+b81e3e11 gain 0.0: auc 0.470 effect -0.003 p 0.5130
+b81e3e11 gain 0.1: auc 0.444 effect -0.045 p 0.6477
+b81e3e11 gain 0.2: auc 0.669 effect +0.171 p 0.0829
+b81e3e11 gain 0.3: auc 0.628 effect +0.119 p 0.2953
+b81e3e11 gain 0.5: auc 0.871 effect +0.393 p 0.0363
+85dc2ebd gain 0.0: auc 0.515 effect +0.023 p 0.3351
+85dc2ebd gain 0.1: auc 0.511 effect +0.056 p 0.3351
+85dc2ebd gain 0.2: auc 0.675 effect +0.184 p 0.1649
+85dc2ebd gain 0.3: auc 0.633 effect +0.157 p 0.2165
+85dc2ebd gain 0.5: auc 0.888 effect +0.391 p 0.0206
+dcceebe5 gain 0.0: auc 0.649 effect +0.167 p 0.2228
+dcceebe5 gain 0.1: auc 0.447 effect -0.082 p 0.6218
+dcceebe5 gain 0.2: auc 0.553 effect +0.107 p 0.3005
+dcceebe5 gain 0.3: auc 0.494 effect -0.011 p 0.5337
+dcceebe5 gain 0.5: auc 0.603 effect +0.110 p 0.2228
+15b69921 gain 0.0: auc 0.460 effect -0.034 p 0.5795
+15b69921 gain 0.1: auc 0.601 effect +0.104 p 0.2769
+15b69921 gain 0.2: auc 0.563 effect +0.090 p 0.2256
+15b69921 gain 0.3: auc 0.544 effect +0.043 p 0.3487
+15b69921 gain 0.5: auc 0.757 effect +0.259 p 0.0718
+1eac875c gain 0.0: auc 0.318 effect -0.176 p 0.8646
+1eac875c gain 0.1: auc 0.534 effect +0.043 p 0.3906
+1eac875c gain 0.2: auc 0.509 effect +0.006 p 0.4740
+1eac875c gain 0.3: auc 0.630 effect +0.171 p 0.1406
+1eac875c gain 0.5: auc 0.566 effect +0.074 p 0.3073
+283ecb4c gain 0.0: auc 0.378 effect -0.102 p 0.7869
+283ecb4c gain 0.1: auc 0.500 effect +0.003 p 0.4809
+283ecb4c gain 0.2: auc 0.431 effect -0.059 p 0.6120
+283ecb4c gain 0.3: auc 0.360 effect -0.113 p 0.7596
+283ecb4c gain 0.5: auc 0.496 effect -0.018 p 0.5301
+a7763417 gain 0.0: auc 0.331 effect -0.168 p 0.8434
+a7763417 gain 0.1: auc 0.325 effect -0.139 p 0.7273
+a7763417 gain 0.2: auc 0.540 effect +0.078 p 0.3131
+a7763417 gain 0.3: auc 0.597 effect +0.135 p 0.1263
+a7763417 gain 0.5: auc 0.886 effect +0.374 p 0.0051
+f819d499 gain 0.0: auc 0.554 effect +0.042 p 0.3925
+f819d499 gain 0.1: auc 0.547 effect +0.064 p 0.3387
+f819d499 gain 0.2: auc 0.438 effect -0.028 p 0.5645
+f819d499 gain 0.3: auc 0.614 effect +0.182 p 0.1183
+f819d499 gain 0.5: auc 0.621 effect +0.152 p 0.2258
+cf43dbb1 gain 0.0: auc nan effect +nan p 0.0053
+cf43dbb1 gain 0.1: auc nan effect +nan p 0.0053
+cf43dbb1 gain 0.2: auc nan effect +nan p 0.0053
+cf43dbb1 gain 0.3: auc nan effect +nan p 0.0053
+cf43dbb1 gain 0.5: auc nan effect +nan p 0.0053
+    gain  median_auc  median_effect  session_power_p05  n_sessions  power_alpha_0.05  power_alpha_bonf_107
+0    0.0       0.470         -0.003              0.100           2             0.190                 0.008
+1    0.0       0.470         -0.003              0.100           3             0.188                 0.000
+2    0.0       0.470         -0.003              0.100           5             0.149                 0.004
+3    0.0       0.470         -0.003              0.100          10             0.206                 0.002
+4    0.1       0.511          0.043              0.100           2             0.186                 0.005
+5    0.1       0.511          0.043              0.100           3             0.235                 0.006
+6    0.1       0.511          0.043              0.100           5             0.252                 0.003
+7    0.1       0.511          0.043              0.100          10             0.382                 0.008
+8    0.2       0.540          0.078              0.167           2             0.262                 0.014
+9    0.2       0.540          0.078              0.167           3             0.352                 0.010
+10   0.2       0.540          0.078              0.167           5             0.410                 0.016
+11   0.2       0.540          0.078              0.167          10             0.624                 0.061
+12   0.3       0.623          0.150              0.167           2             0.287                 0.008
+13   0.3       0.623          0.150              0.167           3             0.426                 0.012
+14   0.3       0.623          0.150              0.167           5             0.636                 0.024
+15   0.3       0.623          0.150              0.167          10             0.928                 0.202
+16   0.5       0.696          0.181              0.300           2             0.456                 0.011
+17   0.5       0.696          0.181              0.300           3             0.568                 0.027
+18   0.5       0.696          0.181              0.300           5             0.774                 0.103
+19   0.5       0.696          0.181              0.300          10             0.976                 0.465
