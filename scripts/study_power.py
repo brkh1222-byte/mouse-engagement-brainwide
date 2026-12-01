@@ -84,13 +84,16 @@ def one_session(args):
     return eid
 
 
-def run(scheme, n_workers):
+def run(scheme, n_workers, reverse=False):
+    """`reverse` lets a second instance work from the other end of the list. A session is
+    skipped if its file exists when a worker starts it; seeds are per session, so a session
+    done twice gives the same file."""
     _load()
-    eids = sorted(_G["units"]["eid"].unique())
+    eids = sorted(_G["units"]["eid"].unique(), reverse=reverse)
     todo = [(e, scheme) for e in eids if not (out_dir(scheme) / f"{e}.csv").exists()]
     print(f"{len(eids)} sessions, {len(_G['units'])} region x session units, {len(todo)} sessions to do", flush=True)
     with Pool(n_workers) as pool:
-        for i, e in enumerate(pool.imap_unordered(one_session, todo)):
+        for i, e in enumerate(pool.imap_unordered(one_session, todo, chunksize=1)):
             print(f"[{i + 1}/{len(todo)}] {e}", flush=True)
 
 
@@ -159,6 +162,6 @@ def summarise(scheme, n_rep=2000):
 if __name__ == "__main__":
     cmd, scheme = sys.argv[1], sys.argv[2]
     if cmd == "run":
-        run(scheme, int(sys.argv[3]) if len(sys.argv) > 3 else 4)
+        run(scheme, int(sys.argv[3]) if len(sys.argv) > 3 else 4, reverse="reverse" in sys.argv[4:])
     else:
         summarise(scheme)
