@@ -167,11 +167,22 @@ Nothing touched real neural data. The pre-registration is still an uncommitted d
 - **Fold scheme changed to class-wise contiguous (decision D27).** `src/decode.make_folds`, `config.FOLD_SCHEME`. On simulated data it keeps the false-positive rate at 5% and raises session-level power about three times (gain 0.5: 0.26 → 0.75). Results: `results/power/cv_scheme_sessions.csv`.
 - New script `scripts/study_power.py`: whole-study simulation (all 539 region × session units with their real unit counts, 200 null sequences, Fisher per region, Benjamini–Hochberg across regions; mixed scenarios where a fraction of regions carries an effect).
 
-### Running (started 1 Dec, about 23:50)
-- `caffeinate -i nice -n 10 .venv/bin/python -m scripts.study_power run classwise 5` (log `results/power/study_classwise.log`, one file per session in `results/power/study_classwise/`; resumable: rerun the same command). Expected to take most of a day.
+### Running at the handover (2 Dec 2026, 00:05; the chat session was cleared after this note)
+Two detached instances of the whole-study simulation, 9 workers in total (they survive the session):
+- `caffeinate -i nice -n 10 .venv/bin/python -m scripts.study_power run classwise 5` (log `results/power/study_classwise.log`)
+- `caffeinate -i nice -n 10 .venv/bin/python -m scripts.study_power run classwise 4 reverse` (log `results/power/study_classwise_rev.log`)
+- One file per finished session in `results/power/study_classwise/`; 11 of 129 done at 00:03; expected to finish around 03:00-04:00. Check with `ls results/power/study_classwise | wc -l` and `pgrep -f "study_power run"`. If they died, rerun either command; finished sessions are skipped.
+- The fly-connectome CPU sweep was stopped at the researcher's request to free cores (restart it from that repo's notes when the mouse runs are done, if the researcher wants). The fly GPU sweep is still running.
 
-### Next
-1. When it finishes: `.venv/bin/python -m scripts.study_power summarise classwise`. Check calibration at gain 0 (unit level and region level) and read the power table.
-2. Run the full test suite (`nice -n 10 .venv/bin/python -m pytest -q tests/`); thresholds in two tests were tuned under the old folds and may need a look.
-3. Revise `preregistration/prereg.md` §7.1 (folds), §7.2 (undefined decodes), the power paragraph, and `notes/prereg_summary.md`; update Methods in `paper/main.tex`. Then ask the researcher to approve.
-4. Then steps 3–7 of the plan in the 29 Nov note.
+### Also done on 1 Dec
+- Full test suite with the new folds: 17 passed.
+- `preregistration/prereg.md` (draft, uncommitted): §7.1 now describes class-wise folds; §7.2 has the undefined-decode rule. The power paragraph is NOT yet updated.
+- `paper/main.tex` Methods and `notes/prereg_summary.md` (decoder bullet) updated and committed.
+- Reply to the Churchland lab drafted in `notes/draft_reply_churchland.md` (kept out of git through `.git/info/exclude`; the repo is public). The researcher sends it themselves; they removed the question to Max about overlap ("it can duplicate").
+- Open point: `notes/competition.md` (public) summarises and partly quotes Churchland's private email. The researcher was asked whether to reword it; no answer yet.
+
+### Next (resume here)
+1. When the simulation has all 129 session files: `.venv/bin/python -m scripts.study_power summarise classwise`. Check calibration at gain 0 (unit level: P(p<=0.05) near 0.05, KS test; region level: BH rejections near 0) and read the power table (`results/power/study_classwise_summary.txt`).
+2. Put the power numbers into `preregistration/prereg.md` and `notes/prereg_summary.md` (decision 1 there, "Is the power acceptable?", must be rewritten: the old numbers came from the faulty summary and the old folds). Commit the simulation results and notes (never `preregistration/`).
+3. Ask the researcher to approve the one-page summary. After their OK: `git add -f results/glmhmm_states.parquet preregistration/`, commit, push, then start `src.run_decoding` (the researcher wants all cores on the mouse project).
+4. Then the Steinmetz replication, figures and the rest of the paper.
