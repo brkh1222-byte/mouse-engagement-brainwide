@@ -34,7 +34,7 @@ Steinmetz sessions are short (median 252 trials). With the 30-trial rule only 8 
   - H3: the IBL region map correlates with the Steinmetz region map.
 - **Brain data.** Spike counts of well-isolated neurons, 400 to 100 ms before the stimulus, grouped by brain region (10 or more neurons per region and session).
 - **Controls.** Block prior, wheel speed, face movement from video, position in the session and reward so far are regressed out of the activity before decoding.
-- **Decoder.** Regularised logistic regression, tested on trials it did not see, with training and test trials separated in time.
+- **Decoder.** Regularised logistic regression, tested on trials it did not see. Each test fold holds one fifth of the engaged trials and one fifth of the disengaged trials, each taken as a consecutive stretch in time. (Changed on 1 Dec 2026: with plain consecutive blocks, 6 sessions could not be decoded and power was about three times lower in simulation.)
 - **What counts as chance.** The same decoding is repeated with the label sequences of 200 other sessions from other mice, stretched to the same length. This matters because disengagement piles up at the end of sessions (13% of trials in the last tenth, against 3–5% before), and recordings drift over time. Shuffling trials would make almost any region look significant.
 - **Statistics.** Session results are combined per region (Fisher's method), with false discovery rate control at 5% across regions.
 - **Fixed in advance.** Which outcomes mean what, including "no effect", and a list of robustness checks that cannot change the main conclusions.
