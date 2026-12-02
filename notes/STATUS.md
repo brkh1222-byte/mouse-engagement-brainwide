@@ -206,3 +206,17 @@ Simulated data only. No real neural data touched. `preregistration/prereg.md` is
 3. Then the Steinmetz replication, figures and the rest of the paper.
 4. Still open: reply to the Churchland lab (`notes/draft_reply_churchland.md`, the researcher sends it); whether to reword `notes/competition.md` (public, partly quotes a private email).
 5. The fly-connectome CPU sweep is still stopped.
+
+
+## PAUSED 3 Dec 2026, 05:00, at the researcher's request ("pause every CPU work")
+
+- The pre-registration was approved and committed on 2 Dec 2026 (commit c378ac5). The real IBL run started the same day (decisions D29: two-stage run, retries, video-error fix).
+- State at the pause: 57 of 137 sessions fetched, 53 decoded, 2 skipped for missing video (4ddb8a95, 7082d8ff: check the `[video]` lines in the fetch logs to confirm the reason is genuine). All mouse processes are stopped. Results so far: `results/decoding/<eid>.parquet` (not looked at beyond column structure).
+- **To fix before resuming:** 3 sessions gave `KeyError: 'region'` in the decode stage (283ecb4c, 3a3ea015, 6bb5da8f). Likely cause: no region with >= 10 good units among usable data, so the result frame is empty. Confirm, then write a skip file with that reason instead of failing.
+- Two Model A decodes in session 02fbb6da took 16 and 22 minutes (normal: 30 s). Check the `seconds` column for more cases; it affects speed only.
+- **Resume, only when the researcher says so:**
+  `for w in 0 1 2; do nohup caffeinate -i nice -n 10 .venv/bin/python -m src.run_decoding --stage fetch --worker $w --n-workers 3 > results/decoding/fetch_w$w.log 2>&1 & done`
+  `nohup caffeinate -i nice -n 10 .venv/bin/python -m src.run_decoding --stage decode --n-procs 7 --wait > results/decoding/decode.log 2>&1 &`
+  (move the old logs aside first). Finished sessions are skipped.
+- Steinmetz replication: the neural loader is not written yet. A first attempt to list one NWB file's structure by streaming was too slow and failed; download one file instead.
+- Still running, not touched: the fly-connectome GPU sweep (`src/sweep.py --device mps`, about 5% CPU).
