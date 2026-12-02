@@ -121,13 +121,15 @@ def test_end_to_end_simulated_run_and_aggregation():
     assert not AG.h3_test(b["median_effect"], b["median_effect"])["testable"]   # < 8 shared regions
 
 
-def test_blindness_guard_blocks_real_run():
+def test_blindness_guard_blocks_real_run(monkeypatch):
+    """Both real-data stages must refuse to start when the pre-registration is not committed."""
     from src import run_decoding as R
     import pytest
-    if R.prereg_committed():
-        pytest.skip("pre-registration already committed")
+    monkeypatch.setattr(R, "prereg_committed", lambda: False)
     with pytest.raises(SystemExit):
-        R.run_real(0, 1, 1)
+        R.run_fetch(0, 1, 1)
+    with pytest.raises(SystemExit):
+        R.run_decode(1, False)
 
 
 def test_h2_sensory_group_membership():

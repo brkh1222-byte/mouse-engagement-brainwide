@@ -67,10 +67,10 @@ def good_units(clusters: pd.DataFrame) -> pd.DataFrame:
 
 
 # --------------------------------------------------------------------------- ONE-backed session processing
-def get_one():
+def get_one(cache_dir: Path | None = None):
     from one.api import ONE
     kw = dict(base_url="https://openalyx.internationalbrainlab.org", silent=True,
-              cache_dir=str(C.RAW_SCRATCH))
+              cache_dir=str(C.RAW_SCRATCH if cache_dir is None else cache_dir))
     try:
         return ONE(**kw)
     except ValueError:  # legacy shared public account (to be retired by IBL)
@@ -148,9 +148,9 @@ def session_features(one, eid: str, trials: pd.DataFrame, pids: list[str] | None
     return out
 
 
-def purge_raw():
-    """Delete raw downloads (keep the ONE cache tables so lookups stay fast)."""
-    for p in Path(C.RAW_SCRATCH).glob("*"):
+def purge_raw(root: Path | None = None):
+    """Delete raw downloads under `root` (keep the ONE cache tables so lookups stay fast)."""
+    for p in Path(C.RAW_SCRATCH if root is None else root).glob("*"):
         if p.is_dir():
             shutil.rmtree(p, ignore_errors=True)
 
