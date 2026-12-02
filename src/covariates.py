@@ -88,12 +88,20 @@ def session_covariates(one, eid: str, trials: pd.DataFrame, prior_logodds: np.nd
     align = trials["stimOn_times"].to_numpy()
     wheel = one.load_object(eid, "wheel", collection="alf")
     wspd = wheel_speed(wheel["timestamps"], wheel["position"], align, window)
+    # Motion energy is treated as missing only if the dataset does not exist or fails the
+    # pre-registered check. Any other error (for example a network failure) is raised, so the
+    # caller retries; it must never turn into a silently skipped session.
+    from one.alf.exceptions import ALFObjectNotFound
     motion = None
     try:
         me = one.load_dataset(eid, "leftCamera.ROIMotionEnergy.npy", collection="alf")
         ct = one.load_dataset(eid, "_ibl_leftCamera.times.npy", collection="alf")
+    except ALFObjectNotFound as e:
+        print(f"[video] {eid}: dataset not found ({e})", flush=True)
+    else:
         if video_ok(ct, me):
             motion = window_mean(ct, me.astype(float), align, window)
-    except Exception:
-        motion = None
+        else:
+            print(f"[video] {eid}: check failed (frames {len(me)}, timestamps {len(ct)}, "
+                  f"missing {np.mean(~np.isfinite(me)):.3f})", flush=True)
     return assemble(trials, prior_logodds, wspd, motion)

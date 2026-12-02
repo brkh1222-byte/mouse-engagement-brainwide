@@ -114,23 +114,39 @@ def run_fetch(worker: int, n_workers: int, limit: int | None):
     scratch.mkdir(parents=True, exist_ok=True)
     one = SP.get_one(scratch)
     OUT.mkdir(parents=True, exist_ok=True)
-    todo = [r for i, r in incl.iterrows() if i % n_workers == worker]
-    for r in todo[:limit]:
-        eid = r["eid"]
-        if _finished(eid) or (_cov_path(eid).exists() and (C.FEATURE_CACHE / f"{eid}.npz").exists()):
-            continue
-        try:
-            trials = trials_all[trials_all["eid"] == eid].reset_index(drop=True)
-            SP.session_features(one, eid, trials, cleanup=False)
-            cov = CV.session_covariates(one, eid, trials, G.session_prior_logodds(trials))
-            SP.purge_raw(scratch)
-            tmp = _cov_path(eid).with_suffix(".tmp")
-            cov.to_parquet(tmp)
-            tmp.rename(_cov_path(eid))          # atomic: the decode stage never sees a partial file
-            print(f"[fetched] {eid}", flush=True)
-        except Exception as e:  # keep the run alive; failures are retried on the next start
-            print(f"[error] {eid}: {type(e).__name__}: {e}", flush=True)
-            SP.purge_raw(scratch)
+    todo = [r["eid"] for i, r in incl.iterrows() if i % n_workers == worker][:limit]
+
+    def have(eid):
+        return _finished(eid) or (_cov_path(eid).exists() and (C.FEATURE_CACHE / f"{eid}.npz").exists())
+
+    # A session that fails (server error, network down) is retried after a growing pause,
+    # and the whole list is passed over again, so a network outage cannot empty the queue.
+    for sweep in range(6):
+        left = [e for e in todo if not have(e)]
+        if not left:
+            break
+        if sweep:
+            time.sleep(600)
+        for eid in left:
+            for attempt in range(4):
+                try:
+                    trials = trials_all[trials_all["eid"] == eid].reset_index(drop=True)
+                    SP.session_features(one, eid, trials, cleanup=False)
+                    cov = CV.session_covariates(one, eid, trials, G.session_prior_logodds(trials))
+                    SP.purge_raw(scratch)
+                    tmp = _cov_path(eid).with_suffix(".tmp")
+                    cov.to_parquet(tmp)
+                    tmp.rename(_cov_path(eid))   # atomic: the decode stage never sees a partial file
+                    print(f"[fetched] {eid}", flush=True)
+                    break
+                except Exception as e:
+                    print(f"[error] {eid} (sweep {sweep}, attempt {attempt}): {type(e).__name__}: {str(e)[:200]}",
+                          flush=True)
+                    SP.purge_raw(scratch)
+                    time.sleep(120 * (attempt + 1))
+    left = [e for e in todo if not have(e)]
+    print(f"fetch worker {worker} ended: {len(todo) - len(left)} of {len(todo)} sessions fetched; "
+          f"not fetched: {left}", flush=True)
 
 
 _D = {}
