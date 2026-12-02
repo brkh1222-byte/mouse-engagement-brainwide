@@ -6,9 +6,23 @@ The full text is `preregistration/prereg.md`. It is a draft and is **not committ
 
 **1. Is the power acceptable? (the main concern)**
 Mice are clearly disengaged on only 4.4% of trials. So only **137 of 459 sessions (71 mice)** have at least 30 disengaged and 30 engaged trials, and 128 of those (69 mice) also have the video needed for the movement control. That leaves 517 region-by-session units and 103 brain regions with 2 or more sessions (half of them with 3 or fewer).
-- **A (recommended): keep the rule.** Relaxing it after seeing the counts adds sessions whose decoders are tested on about 4 disengaged trials per fold. A null result is then reported honestly as "no effect large enough to detect". A simulated power analysis is running and will say how large that is.
-- B: lower the posterior threshold from 0.8 to 0.7 (160 sessions). More data, noisier labels.
-- C: lower the minimum to 20 trials per class (180 sessions, 89 mice). More data, but each decoder is tested on fewer disengaged trials.
+
+The whole study was simulated with made-up neurons and the real label sequences (no real brain data; updated 2 Dec 2026):
+- **The test is honest.** With no effect anywhere, 5.1% of single decodes pass the 5% level, and the full procedure reports a false region in about 1% of simulated studies (the allowed rate is 5%).
+- **It finds moderate effects, not small ones.** If one region in ten carries an effect:
+
+  | Size of the effect (decoding AUC; 0.5 is chance) | True regions found | With 2–3 sessions | With 4–7 sessions | With 8 or more | H1 supported |
+  |---|---|---|---|---|---|
+  | 0.58 (small) | 15% | 4% | 20% | 47% | 76% |
+  | 0.63 (moderate) | 62% | 38% | 90% | 100% | 99% |
+  | 0.72 (large) | 84% | 73% | 96% | 100% | 100% |
+
+- **What this means.** About half of the regions (57 of 107 in the simulation) have only 2–3 sessions. For those, and for small effects anywhere, "not significant" will mean "cannot tell", and the paper must say so. The draft now states this in §8.5.
+
+Options:
+- **A (recommended): keep the rule.** The power is adequate for moderate effects in the better-sampled regions, and H1 as a whole is very likely to be supported if such an effect exists. Relaxing the rule after seeing the counts adds sessions whose decoders are tested on about 4 disengaged trials per fold.
+- B: lower the posterior threshold from 0.8 to 0.7 (160 sessions). More data, noisier labels. Not simulated.
+- C: lower the minimum to 20 trials per class (180 sessions, 89 mice). More data, but each decoder is tested on fewer disengaged trials. Not simulated.
 
 **2. H2's sensory comparison group is thin.**
 H2 says engagement is more decodable in midbrain and frontal-motor regions (54 units) than in sensory cortex. Primary sensory areas alone give only 18 units, and three of the seven have none.
@@ -22,7 +36,7 @@ Steinmetz sessions are short (median 252 trials). With the 30-trial rule only 8 
 - B: keep 30 and accept that H3 is probably untestable.
 - C: make Steinmetz's own definition the primary label. More sessions, but H3 would then compare two different definitions of engagement.
 
-**4. The unpublished "Melin et al." IBL dataset.** Its topic is still unknown. The plan stays valid either way. Sending the drafted email to the Churchland lab before committing would remove the doubt.
+**4. The unpublished "Melin et al." IBL dataset.** Answered on 26 Nov 2026: it is Max Melin's own data, with a paper in preparation whose topic was not stated. The plan stays valid either way, and committing the pre-registration soon protects priority.
 
 ## What the plan says, in plain words
 

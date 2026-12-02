@@ -1,0 +1,2 @@
+eid,rep,subject,region,n_units,auc,effect,p,null_mean,null_sd,n_null_valid,n_dis,n_eng,T
+f8041c1e-5ef4-4ae6-afec-ed82d7a74dc1,4,ibl_witten_19,ORBm,13,0.4844344517468004,-0.015472008374193769,0.5771144278606966,0.5068012824238436,0.06087031797615713,200,59,392,508

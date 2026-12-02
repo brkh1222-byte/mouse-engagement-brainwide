@@ -186,3 +186,23 @@ Two detached instances of the whole-study simulation, 9 workers in total (they s
 2. Put the power numbers into `preregistration/prereg.md` and `notes/prereg_summary.md` (decision 1 there, "Is the power acceptable?", must be rewritten: the old numbers came from the faulty summary and the old folds). Commit the simulation results and notes (never `preregistration/`).
 3. Ask the researcher to approve the one-page summary. After their OK: `git add -f results/glmhmm_states.parquet preregistration/`, commit, push, then start `src.run_decoding` (the researcher wants all cores on the mouse project).
 4. Then the Steinmetz replication, figures and the rest of the paper.
+
+
+## Session note, 2 Dec 2026 (morning): step 1 finished, step 2 written. WAITING FOR THE RESEARCHER'S OK on the pre-registration
+
+Simulated data only. No real neural data touched. `preregistration/prereg.md` is still an uncommitted draft.
+
+### Done
+- Whole-study simulation finished (129 sessions, 539 region x session units): `results/power/study_classwise_summary.txt`.
+- Its zero-effect tail looked heavy (11 units at p = 1/201, 2.7 expected). Checked in two steps (decision D28): `scripts/calib_diag.py` (four variants) and `scripts/study_null_reps.py` (five more zero-effect realisations of the whole study). Result: unit level 5.1% at the 5% level; regions with Fisher p <= 0.05: 3.8%; any false region after Benjamini-Hochberg: about 1% of studies. **The test is kept unchanged.**
+- Power table recomputed against the replicated zero-effect realisations: `results/power/study_mixed_summary.csv` (use this one, not the mixed table inside `study_classwise_summary.txt`).
+- `preregistration/prereg.md` (draft): new §8.5 "Calibration and power" (robustness is now §8.6); §11 lists the simulation scripts; §10 no longer limits the run to 2 processes (seeds are per session).
+- `notes/prereg_summary.md`: decision 1 rewritten with the new numbers; decision 4 (Melin) marked as answered.
+- Tests: 17 passed.
+
+### Next (resume here)
+1. **Researcher:** read `notes/prereg_summary.md`, answer decisions 1-3, approve.
+2. After the OK: `git add -f results/glmhmm_states.parquet preregistration/`, commit, push. Then start `src.run_decoding` with several workers (the docstring says 2; the researcher wants all cores; check RAM per worker on the first sessions, the Mac has 16 GB, and disk: about 128 GB free).
+3. Then the Steinmetz replication, figures and the rest of the paper.
+4. Still open: reply to the Churchland lab (`notes/draft_reply_churchland.md`, the researcher sends it); whether to reword `notes/competition.md` (public, partly quotes a private email).
+5. The fly-connectome CPU sweep is still stopped.

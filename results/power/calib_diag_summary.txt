@@ -1,0 +1,5 @@
+258 session x repeat jobs
+V0: n 258, mean z +0.015, var z 1.046 (one-sided chi2 p 0.3065), null sd 0.069, P(p<=1/201) 0.004, P(p<=0.01) 0.008, P(p<=0.05) 0.054, P(p>=0.95) 0.058, KS p 0.698
+V1: n 258, mean z +0.016, var z 1.070 (one-sided chi2 p 0.2214), null sd 0.069, P(p<=1/201) 0.012, P(p<=0.01) 0.016, P(p<=0.05) 0.070, P(p>=0.95) 0.050, KS p 0.896
+V2: n 258, mean z -0.043, var z 0.872 (one-sided chi2 p 0.0656), null sd 0.119, P(p<=1/201) 0.004, P(p<=0.01) 0.004, P(p<=0.05) 0.031, P(p>=0.95) 0.050, KS p 0.696
+V3: n 258, mean z +0.087, var z 0.896 (one-sided chi2 p 0.1263), null sd 0.056, P(p<=1/201) 0.008, P(p<=0.01) 0.012, P(p<=0.05) 0.027, P(p>=0.95) 0.043, KS p 0.128

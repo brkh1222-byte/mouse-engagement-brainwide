@@ -1,0 +1,14 @@
+6 complete realisations of the study at zero effect (rep -1 = study_power.py), 3234 unit decodes
+unit level P(p<=0.0050) = 0.0096 (nominal 0.0050; 95% CI over sessions 0.0061-0.0134)
+unit level P(p<=0.0100) = 0.0133 (nominal 0.0100; 95% CI over sessions 0.0094-0.0174)
+unit level P(p<=0.0500) = 0.0510 (nominal 0.0498; 95% CI over sessions 0.0420-0.0602)
+unit level P(p<=0.1000) = 0.0918 (nominal 0.0995; 95% CI over sessions 0.0800-0.1035)
+KS against uniform: p = 0.134
+z of real AUC against null (reps >= 0): mean -0.021, variance 0.977
+rep -1: unit P(p<=0.05) 0.067, P(p<=0.01) 0.026; regions 107, Fisher p<=0.05 in 0.075, min Fisher p 0.0011, BH q<0.05 rejects 0
+rep 0: unit P(p<=0.05) 0.041, P(p<=0.01) 0.009; regions 107, Fisher p<=0.05 in 0.037, min Fisher p 0.0038, BH q<0.05 rejects 0
+rep 1: unit P(p<=0.05) 0.054, P(p<=0.01) 0.013; regions 107, Fisher p<=0.05 in 0.037, min Fisher p 0.0021, BH q<0.05 rejects 0
+rep 2: unit P(p<=0.05) 0.054, P(p<=0.01) 0.009; regions 107, Fisher p<=0.05 in 0.019, min Fisher p 0.0094, BH q<0.05 rejects 0
+rep 3: unit P(p<=0.05) 0.052, P(p<=0.01) 0.007; regions 107, Fisher p<=0.05 in 0.009, min Fisher p 0.045, BH q<0.05 rejects 0
+rep 4: unit P(p<=0.05) 0.039, P(p<=0.01) 0.015; regions 107, Fisher p<=0.05 in 0.019, min Fisher p 0.019, BH q<0.05 rejects 0
+resampled studies (2000; each session takes one realisation at random): regions with Fisher p<=0.05: 0.0384 (nominal 0.05); P(at least one BH rejection) = 0.0115 (nominal <= 0.05); mean BH rejections 0.011

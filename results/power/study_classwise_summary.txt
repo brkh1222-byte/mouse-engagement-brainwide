@@ -1,0 +1,25 @@
+scheme classwise: 129 sessions, 539 region x session units
+undefined decodes: 0 units in 0 sessions
+gain 0.0: units 539, median AUC 0.501, median effect -0.001, P(p<=0.05) 0.067, P(p<=0.01) 0.026
+gain 0.2: units 539, median AUC 0.579, median effect +0.074, P(p<=0.05) 0.306, P(p<=0.01) 0.141
+gain 0.3: units 539, median AUC 0.634, median effect +0.131, P(p<=0.05) 0.564, P(p<=0.01) 0.356
+gain 0.5: units 539, median AUC 0.723, median effect +0.218, P(p<=0.05) 0.776, P(p<=0.01) 0.614
+gain 0 unit p-values, KS against uniform: KstestResult(statistic=np.float64(0.03772418058132343), pvalue=np.float64(0.4167483145897307), statistic_location=np.float64(0.6666666666666666), statistic_sign=np.int8(-1))
+regions tested (>= 2 sessions with a defined decode): 107
+all regions at gain 0.0: Fisher p<=0.05 in 0.075; BH q<0.05 rejects 0 of 107
+all regions at gain 0.2: Fisher p<=0.05 in 0.682; BH q<0.05 rejects 65 of 107
+all regions at gain 0.3: Fisher p<=0.05 in 0.879; BH q<0.05 rejects 92 of 107
+all regions at gain 0.5: Fisher p<=0.05 in 0.972; BH q<0.05 rejects 104 of 107
+    gain  frac_true  power_per_region  P_H1_supported  false_discovery_prop  power_2-3_sess  power_4-7_sess  power_8+_sess
+0    0.2       0.05             0.151           0.529                 0.057           0.032           0.189          0.475
+1    0.2       0.10             0.159           0.778                 0.115           0.042           0.206          0.487
+2    0.2       0.25             0.242           0.984                 0.113           0.108           0.302          0.604
+3    0.2       0.50             0.418           1.000                 0.026           0.220           0.587          0.758
+4    0.3       0.05             0.554           0.920                 0.168           0.289           0.841          1.000
+5    0.3       0.10             0.650           0.993                 0.126           0.404           0.915          1.000
+6    0.3       0.25             0.771           1.000                 0.038           0.578           0.998          1.000
+7    0.3       0.50             0.833           1.000                 0.041           0.687           1.000          1.000
+8    0.5       0.05             0.808           0.980                 0.177           0.701           0.940          1.000
+9    0.5       0.10             0.845           1.000                 0.098           0.732           0.966          1.000
+10   0.5       0.25             0.897           1.000                 0.038           0.817           0.994          1.000
+11   0.5       0.50             0.954           1.000                 0.044           0.915           1.000          1.000
