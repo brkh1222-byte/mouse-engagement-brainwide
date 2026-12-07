@@ -1,0 +1,67 @@
+# Methods, explained in plain language
+
+These are study notes for the student. They are not paper text: write the paper in your own words. Each section points to the code that does the work.
+
+---
+
+## 1. The IBL task and data (src/ibl_sessions.py)
+
+* A head-fixed mouse sees a grating on the left or right of a screen and turns a wheel to move it to the centre. A correct turn gives water. Contrast varies from 100% down to 0%; at 0% the mouse can only guess.
+* **Blocks:** after the first 90 trials, the stimulus appears on one side 80% of the time for a stretch of trials (a "block"), then switches to the other side. A good mouse learns this and leans toward the likely side. This is the **block prior**.
+* The **Brain-Wide Map (BWM)** is 459 sessions from 139 mice, each with 1–2 Neuropixels probes (699 probes in total). We get the list from the IBL database by asking for every session with the tag `Brainwidemap`.
+* **ONE** is IBL's Python client. `one.load_dataset(eid, "_ibl_trials.table.pqt")` downloads one session's trial table. An `eid` is a session ID; a `pid` is a probe-insertion ID.
+* **Choice coding (checked in the data):** in IBL, `choice == -1` means the mouse reported "stimulus on the right". In our model `y = 1` means "right".
+
+## 2. GLM-HMM (src/glmhmm_core.py, src/glmhmm.py)
+
+* **Logistic regression (the GLM part):** P(choose right) = sigmoid(w · x). The inputs x are the stimulus, the previous choice, "win-stay/lose-switch" (previous choice × whether it was rewarded) and a constant (the bias). A big stimulus weight means "choices follow the stimulus". A big bias weight means "prefers one side whatever the stimulus".
+* **Hidden Markov model (the HMM part):** the mouse switches between a few hidden *states*. Each state has its own logistic regression. A transition matrix A gives the chance of switching state from one trial to the next. A[i,i] near 1 means states last many trials. The expected stay length is 1/(1 − A[i,i]) trials.
+* **Fitting with EM:** guess the parameters, then repeat two steps. (E) Work out how likely each state was on each trial (the *posterior*), using the forward-backward algorithm. (M) Refit each state's regression, weighting each trial by how likely it was in that state, and re-count the transitions. Every round makes the fit at least as good. We restart from several random starting points and keep the best fit.
+* **Priors (MAP):** a Gaussian prior on the weights stops them from growing huge. A Dirichlet prior on transitions stops any probability from being exactly zero. These are the same choices as in Ashwood et al. (2022).
+* **Global and per-mouse fits:** we first fit all mice pooled together. We then refit each mouse starting from the pooled answer. This keeps "state 1" meaning the same thing in every mouse.
+* **Choosing the number of states (cross-validation):** fit on 80% of the sessions, then measure how well the model predicts the held-out 20%. "Bits per trial vs K=1" is how much better each model predicts held-out choices than a single logistic regression. More states always fit the *training* data better, so only held-out scores are fair.
+* **Labels:** a trial is "engaged" if P(engaged state) > 0.8 and "disengaged" if it is < 0.2. Otherwise it gets no label and is left out.
+* **Testing the code:** `src/test_glmhmm_core.py` simulates fake mice with known states and checks that the fit recovers them. It recovered 94% of the hidden states and weights within about 0.3.
+* **Watch out:** in BWM sessions a "biased-left" state can simply mean the mouse is *using the left block prior well*. That is not disengagement. We check how states line up with blocks. We also fit a variant with the block side as an extra input (`--variant block`), so that "biased" must mean biased *beyond* what the block explains.
+
+## 3. Steinmetz 2019 behaviour (src/steinmetz.py)
+
+* There are 39 sessions from 10 mice. Data come from DANDI 000017 as NWB (HDF5) files. We stream only the trial table (a few kB) instead of downloading 14.7 GB.
+* There are three possible responses: left, right, or **no-go** (holding still). No-go is correct when there is no stimulus. Missing a visible stimulus is the typical sign of disengagement. So we use a **3-choice (softmax) GLM-HMM**: each state predicts P(left), P(right) and P(no-go).
+* The "engaged" state is the one with the highest predicted accuracy. There are no blocks, so the block confound does not exist here.
+
+## 4. Neural features (src/spikes.py)
+
+* **Spike sorting** turns raw voltage into clusters (putative neurons) and spike times. **Good units** are clusters that pass IBL's three quality metrics (`clusters.metrics.label == 1`).
+* **Brain region:** histology tells us where each recording channel was in the Allen atlas. The **Beryl** mapping groups the fine Allen labels into standard regions. "root" or "void" means the channel is outside the brain or unassigned; drop these.
+* **Pre-stimulus window:** we count spikes from 400 to 100 ms *before* the stimulus. The window ends 100 ms early so that no stimulus response can sneak in.
+* Checked against IBL's own loader (`brainbox.io.one.SpikeSortingLoader`) on one probe. See notes/plan_changes.md for the result.
+
+## 5. Covariates (src/covariates.py)
+
+* These are things that could make a region look as if it "predicts engagement" when it does not: block prior, wheel movement, face/whisker motion energy from the cameras, licking, and trial number (fatigue/satiety drift). Pupil is stored but not regressed out by default (decision for the pre-registration).
+* Before stimulus onset, IBL requires the mouse to hold the wheel still. So pre-stimulus wheel speed is near zero by design, and **whisker/face motion energy is the main movement control**.
+
+## 6. Planned for after the pre-registration (not run)
+
+* **Decoder:** L2-regularised logistic regression that predicts engaged vs disengaged from a region's spike counts on each trial. Nested cross-validation: the inner loop picks the regularisation strength, the outer loop measures performance on unseen trials.
+* **Session-permutation (pseudo-session) null (Findling et al. 2025; IBL BWM 2025):** engagement labels drift slowly within a session, and so does neural activity (for unrelated reasons). Shuffling trials would break the drift and make *any* slowly drifting neuron look predictive. Instead, we decode the **labels of other sessions** (or of simulated sessions) using the same neural data. The real score is compared with this null distribution.
+* **Stouffer's method:** turn each session's p-value into a z-score, add them and divide by √n. This gives one combined z per region.
+* **FDR (Benjamini–Hochberg):** with about 200 regions tested, about 10 would pass p < 0.05 by luck alone. BH controls the expected *fraction* of false discoveries among the regions we call significant.
+* **Spearman correlation (H3):** a rank correlation between region effect sizes in IBL and in Steinmetz. It asks "is the order the same?" and is robust to the two datasets having different scales.
+
+## 7. Check with 4 states (S7, behaviour only; src/glmhmm_k4.py)
+
+* **Why:** held-out likelihood kept improving from 3 to 4 states, and Mohammadi et al. 2025 found 4 states in IBL block sessions. So we asked: does the extra state change which trials count as "disengaged"?
+* **How states are turned into engaged/disengaged with 4 states:** for each mouse, a state counts as "engaged-type" if its stimulus weight is above the halfway point between the mouse's strongest and weakest stimulus weights. P(engaged) is the sum over engaged-type states, and the same 0.8/0.2 thresholds apply.
+* **What came out:**
+  * The 4-state model splits the old "engaged" state into **two high-stimulus-weight states with opposite side biases** (global stimulus weights 8.9 and 8.5; biases +1.4 and −0.8).
+  * It keeps **two low-stimulus-weight biased states** (stimulus weights 1.5 and 1.3; biases −1.8 and +1.7), as in Mohammadi et al. 2025.
+  * The engaged-but-biased states follow the block: engaged-left covers 54% of trials in left blocks vs 36% in right blocks.
+* **Agreement with the 3-state labels:** Cohen's κ = 0.55 on the 190,609 trials labelled by both models. This is only moderate agreement.
+  * Trials the 3-state model called engaged almost always stay engaged (150,128 of 158,304).
+  * But of the trials the 3-state model called *disengaged*, about 55% fall into an *engaged-type* state under K=4. These are mostly trials where the mouse still follows the stimulus but leans towards the block side.
+  * Only 215 sessions (vs 368) pass the 20/20 rule with the 4-state labels.
+* **What this means:** part of what the 3-state model calls "disengaged" is a mouse that is still engaged but using the block prior. This is why controlling for the block prior in decoding is essential, and why S7 should be reported next to the main result.
+* **Cohen's κ:** agreement between two labelings, corrected for the agreement you would get by chance. 1 = perfect, 0 = chance level. The 3-state vs block-aware 3-state comparison gave κ = 0.95.
+* **Caveat:** in 50 of 139 mice only one of the four states passes the halfway rule, so the mapping depends on the mouse. The rule is crude, which is one more reason to keep K=3 primary.

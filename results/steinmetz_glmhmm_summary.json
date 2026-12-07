@@ -1,0 +1,207 @@
+{
+  "n_sessions": 39,
+  "n_mice": 10,
+  "n_trials": 10050,
+  "choice_given_right_only_stimulus": {
+    "-1.0": 0.75,
+    "0.0": 0.22,
+    "1.0": 0.03
+  },
+  "global_W_[state][class(left,right)][input]": {
+    "state0": [
+      [
+        4.199,
+        2.192,
+        -0.073,
+        0.21,
+        -1.407
+      ],
+      [
+        1.835,
+        3.904,
+        -0.049,
+        0.199,
+        -0.767
+      ]
+    ],
+    "state1": [
+      [
+        1.679,
+        0.044,
+        0.152,
+        -0.033,
+        -1.305
+      ],
+      [
+        -0.108,
+        1.718,
+        0.055,
+        -0.082,
+        -1.495
+      ]
+    ],
+    "state2": [
+      [
+        0.511,
+        0.292,
+        -0.06,
+        0.458,
+        -3.33
+      ],
+      [
+        0.153,
+        0.555,
+        0.02,
+        0.234,
+        -3.038
+      ]
+    ]
+  },
+  "inputs": [
+    "contrast_left",
+    "contrast_right",
+    "prev_choice",
+    "wsls",
+    "bias"
+  ],
+  "global_predicted_accuracy_per_state": [
+    0.786,
+    0.648,
+    0.159
+  ],
+  "global_choice_probs_examples": {
+    "L0.0_R0.0": {
+      "state0": {
+        "nogo": 0.585,
+        "left": 0.143,
+        "right": 0.272
+      },
+      "state1": {
+        "nogo": 0.669,
+        "left": 0.181,
+        "right": 0.15
+      },
+      "state2": {
+        "nogo": 0.923,
+        "left": 0.033,
+        "right": 0.044
+      }
+    },
+    "L0.0_R0.25": {
+      "state0": {
+        "nogo": 0.13,
+        "left": 0.13,
+        "right": 0.74
+      },
+      "state1": {
+        "nogo": 0.511,
+        "left": 0.143,
+        "right": 0.346
+      },
+      "state2": {
+        "nogo": 0.9,
+        "left": 0.039,
+        "right": 0.062
+      }
+    },
+    "L0.0_R1.0": {
+      "state0": {
+        "nogo": 0.0,
+        "left": 0.006,
+        "right": 0.993
+      },
+      "state1": {
+        "nogo": 0.05,
+        "left": 0.015,
+        "right": 0.935
+      },
+      "state2": {
+        "nogo": 0.784,
+        "left": 0.059,
+        "right": 0.157
+      }
+    },
+    "L0.25_R0.0": {
+      "state0": {
+        "nogo": 0.169,
+        "left": 0.582,
+        "right": 0.249
+      },
+      "state1": {
+        "nogo": 0.502,
+        "left": 0.392,
+        "right": 0.105
+      },
+      "state2": {
+        "nogo": 0.907,
+        "left": 0.045,
+        "right": 0.048
+      }
+    },
+    "L1.0_R0.0": {
+      "state0": {
+        "nogo": 0.0,
+        "left": 0.995,
+        "right": 0.005
+      },
+      "state1": {
+        "nogo": 0.05,
+        "left": 0.941,
+        "right": 0.009
+      },
+      "state2": {
+        "nogo": 0.833,
+        "left": 0.108,
+        "right": 0.059
+      }
+    }
+  },
+  "global_A": [
+    [
+      0.9829,
+      0.0155,
+      0.0016
+    ],
+    [
+      0.0076,
+      0.9369,
+      0.0555
+    ],
+    [
+      0.0125,
+      0.1239,
+      0.8637
+    ]
+  ],
+  "expected_dwell_trials": [
+    58.5,
+    15.9,
+    7.3
+  ],
+  "occupancy_argmax": {
+    "0": 0.5738,
+    "1": 0.2756,
+    "2": 0.1505
+  },
+  "label_fractions": {
+    "unlabelled": 0.3938,
+    "disengaged": 0.3175,
+    "engaged": 0.2887
+  },
+  "mice_where_state0_not_most_accurate_after_refit": 1,
+  "sessions_meeting_inclusion_rule": 32,
+  "disengaged_fraction_by_included_flag": {
+    "false": 0.994,
+    "true": 0.281
+  },
+  "accuracy_by_state": {
+    "0": 0.821,
+    "1": 0.675,
+    "2": 0.211
+  },
+  "nogo_rate_by_state": {
+    "0": 0.21,
+    "1": 0.318,
+    "2": 0.802
+  }
+}

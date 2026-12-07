@@ -3,14 +3,18 @@
 Work top to bottom. Tick boxes as tasks complete. Read PROPOSAL.md and CLAUDE.md first.
 
 ## Phase 0: Setup
-- [ ] **T0.1** Create `environment.yml`: python 3.11, ONE-api, ibllib/brainbox, ssm or dynamax (JAX), scikit-learn, numpy, pandas, statsmodels, matplotlib, iblatlas and pynwb. Also create `src/config.py`.
+- [x] **T0.1** Create `environment.yml`: python 3.11, ONE-api, ibllib/brainbox, ssm or dynamax (JAX), scikit-learn, numpy, pandas, statsmodels, matplotlib, iblatlas and pynwb. Also create `src/config.py`.
+  *Done 2026-12-05:* working env is a project-local `.venv` (Python 3.14, versions in `requirements-lock.txt`); conda was not available, so `environment.yml` (py3.11) is untested.
 
 ## Phase 1: Checks, behaviour and pre-registration
-- [ ] **T1.1 Competition check.** Search bioRxiv, arXiv and IBL publications for Melin et al. 2026 and any brain-wide engagement or GLM-HMM Neuropixels analysis. Summarise in `notes/competition.md`. **Flag if overlapping.**
-- [ ] **T1.2** Write `src/ibl_sessions.py`: connect with ONE (public credentials), list the Brainwidemap sessions, and download trials tables into `data/ibl/trials/`.
+- [x] **T1.1 Competition check.** Search bioRxiv, arXiv and IBL publications for Melin et al. 2026 and any brain-wide engagement or GLM-HMM Neuropixels analysis. Summarise in `notes/competition.md`. **Flag if overlapping.**
+- [x] **T1.2** Write `src/ibl_sessions.py`: connect with ONE (public credentials), list the Brainwidemap sessions, and download trials tables into `data/ibl/trials/`.
   *Done when:* about 459 sessions are listed.
-- [ ] **T1.3** Write `src/glmhmm.py` to fit a 3-state GLM-HMM (Ashwood 2022 design) across mice and label trials.
+  *Done 2026-12-05:* 459 sessions / 699 insertions / 139 mice listed; all 459 trials tables cached.
+- [x] **T1.3** Write `src/glmhmm.py` to fit a 3-state GLM-HMM (Ashwood 2022 design) across mice and label trials.
+  *Changed 2026-12-05:* own numpy GLM-HMM (`src/glmhmm_core.py`, tested by `src/test_glmhmm_core.py`) instead of ssm/dynamax; added a block-aware sensitivity variant (`--variant block`).
   *Done when:* states reproduce Ashwood's engaged/biased pattern; `results/glmhmm_states.parquet` and a figure exist.
+  *Done 2026-12-05:* engaged (stimulus weight 8.5) + biased-left/right (stimulus 1.8, bias ±1.8) across 459 sessions; figure `results/figures/glmhmm_ibl.png`. Caveats: K=4 still beats K=3 on held-out data, and the biased states follow the block (see notes/plan_changes.md).
 - [ ] **T1.4 PRE-REGISTRATION.** Write `preregistration/prereg.md` covering:
   - the hypotheses H1–H3;
   - the pre-stimulus window;
@@ -18,10 +22,12 @@ Work top to bottom. Tick boxes as tasks complete. Read PROPOSAL.md and CLAUDE.md
   - covariates, decoder, null and multiple-comparison method.
 
   **The student reviews it; commit and push before any neural decoding.**
+  *Status 2026-12-05:* full DRAFT written (not committed). Open items are marked [STUDENT DECIDE].
 
 ## Phase 2: Neural features
 - [ ] **T2.1** Write `src/spikes.py` to get pre-stimulus spike counts per good unit and per region (Beryl atlas), using ONE/brainbox. Cache per session.
 - [ ] **T2.2** Write `src/covariates.py` for block side, wheel speed, whisker motion energy and trial number.
+  *Status 2026-12-05:* T2.1 and T2.2 code written and tested on 3 sessions (features cached only). The full 459-session extraction has not been run yet: it takes about 5–10 min per session, mostly downloading. Use `--delete-raw`.
 
 ## Phase 3: Decoding
 - [ ] **T3.1** Write `src/decode.py`: per region × session, nested-CV L2 logistic decoding of engagement with covariates, plus the session-permutation null. Test it on 10 sessions first.
@@ -30,6 +36,9 @@ Work top to bottom. Tick boxes as tasks complete. Read PROPOSAL.md and CLAUDE.md
 
 ## Phase 4: Replication
 - [ ] **T4.1** Write `src/steinmetz.py` to load Steinmetz 2019 (DANDI 000017 or Figshare), fit the GLM-HMM and decode the same way.
+  *Changed 2026-12-05:* use a 3-choice (left/right/no-go) GLM-HMM, since no-go is a valid response in that task (see notes/plan_changes.md). Split into **T4.1a** (behaviour: trial streaming + GLM-HMM) and **T4.1b** (neural loading + decoding; only after the prereg is committed).
+  - [x] **T4.1a** done 2026-12-05: 39 sessions / 10 mice / 10,050 trials; `results/steinmetz_glmhmm_states.parquet`, `results/figures/glmhmm_steinmetz.png`.
+  - [ ] **T4.1b** neural part (after the prereg is committed).
 - [ ] **T4.2** Compute the cross-dataset Spearman correlation over shared regions, with a figure.
 
 ## Phase 5: Write-up

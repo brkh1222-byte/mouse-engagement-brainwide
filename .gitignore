@@ -12,3 +12,9 @@ venv/
 *.nwb
 *.npy
 *.avro
+
+# Exception (2026-12-05): behaviour-only state labels, compressed CSV copies of results/*states*.parquet
+!results/*states*.csv.gz
+
+# Run logs contain local absolute paths
+results/*.log

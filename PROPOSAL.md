@@ -35,12 +35,15 @@ This project:
 | IBL Brain-Wide Map 2025, *Nature*, doi:10.1038/s41586-025-09235-0 | Brain-wide encoding of stimulus, choice, feedback and movement | No latent engagement states |
 | IBL prior paper 2025, *Nature*, doi:10.1038/s41586-025-09226-1 | Brain-wide encoding of the block prior | Not engagement |
 | Ashwood et al. 2022, *Nat Neurosci* | GLM-HMM states from IBL behaviour | No neural data |
-| Yin, Melin et al. 2025, *Neuron* | Engagement states in widefield imaging (dorsal cortex) | No Neuropixels; no subcortical regions |
+| Yin, Melin et al. 2025, *Neuron* 113:3048, doi:10.1016/j.neuron.2025.06.001 | GLM-HMM engagement states with cortex-wide widefield imaging in an **auditory** decision task (corrected 2026-12-05) | No Neuropixels; no subcortical regions; not the IBL task |
+| Mohammadi, Ashwood, IBL, Pillow 2025, *Nat Commun*, doi:10.1038/s41467-025-66738-0 | Behaviour-only GLM-HMM on IBL biased-block sessions: best with 4 states; biased states track the block (added 2026-12-05) | No neural data; shows the block confound is real |
 | Steinmetz et al. 2019, *Nature* | Brain-wide engagement signals (42 regions) | Engagement defined by task epoch, not GLM-HMM; never compared with IBL |
 
 **Gap:** No region-by-region Neuropixels map of GLM-HMM engagement state controls for block prior and movement, and none has been tested for cross-lab replication.
 
 **Competition note:** the IBL server lists a protected-dataset tag "2026_Q2_Melin_et_al", which hints at an upcoming IBL paper. Task T1.1 checks bioRxiv for it before work starts.
+
+**Competition check result (2026-12-05, see notes/competition.md):** no published direct competitor. The Melin tag is still private; it probably belongs to a paper from Max Melin's dissertation ("Behavioral state, movements, and decision-making across timescales", Churchland lab), which may use chronic IBL recordings. Partial overlap with H1 is possible. **Angle adjustment:** the main contributions are (i) the *block-prior-controlled* region map across all 459 BWM sessions and (ii) the *cross-lab replication* in Steinmetz 2019. Neither is likely to be covered by the Melin paper.
 
 ## 4. Hypotheses (pre-registered before decoding)
 
@@ -57,7 +60,7 @@ This project:
 
 ## 6. Method
 
-1. **Behavioural states:** fit a 3-state GLM-HMM (ssm or dynamax) to all IBL sessions, with regressors for stimulus, previous choice, previous reward and bias. Label trials with posterior > 0.8. Do the same for Steinmetz (or define disengagement as late-session miss runs, as a sensitivity check).
+1. **Behavioural states:** fit a 3-state GLM-HMM (own tested numpy implementation, `src/glmhmm_core.py`; changed 2026-12-05 because `ssm` does not build on Python 3.14) to all IBL sessions, with regressors for stimulus, previous choice, previous reward and bias. Label trials with posterior > 0.8. Do the same for Steinmetz with a 3-choice (left/right/no-go) GLM-HMM, because no-go is a valid response there (changed 2026-12-05); late-session miss runs serve as a sensitivity check. A block-aware IBL variant (block side as an input) is a sensitivity check for the block confound.
 2. **Neural features:** pre-stimulus spike counts per region (e.g., −400 to −100 ms before stimulus onset) per trial, via ONE / brainbox.
 3. **Covariates:** block side (prior), wheel speed, whisker motion energy, trial number.
 4. **Decoding:** per region × session, run L2-logistic decoding of engagement state from population activity, with nested cross-validation and covariates regressed out or included as nuisance. Use the IBL "session-permutation" null approach, which gives correct significance despite slow drifts.

@@ -1,0 +1,38 @@
+# Conda environment for mouse-engagement-brainwide.
+#   conda env create -f environment.yml && conda activate engagement
+#
+# Status (2026-12-05): conda/mamba were NOT available on the development Mac, so this
+# file has not been tested as a conda env. The environment that WAS installed and
+# used for every result so far is a project-local venv on Python 3.14:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements-lock.txt
+# requirements-lock.txt holds the exact versions (pip freeze) of that working venv.
+# Note: on Python 3.14, ibllib pulls opencv-python-headless, which compiles from
+# source (~20 min). On Python 3.11 (below) prebuilt wheels exist.
+#
+# GLM-HMM: we use our own numpy implementation (src/glmhmm_core.py, tested by
+# src/test_glmhmm_core.py). `ssm` (Linderman lab) needs Cython builds and is not
+# maintained for new Pythons. `dynamax` (JAX) is listed as an optional cross-check.
+name: engagement
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=1.26
+  - scipy>=1.11
+  - pandas>=2.1
+  - pyarrow>=14
+  - scikit-learn>=1.4
+  - statsmodels>=0.14
+  - matplotlib>=3.8
+  - h5py>=3.10
+  - requests
+  - pip
+  - pip:
+      - ONE-api>=3.0          # IBL data access (Alyx + file store)
+      - ibllib>=3.0           # includes brainbox (spike-sorting loaders, etc.)
+      - iblatlas>=1.0         # Allen/Beryl region mapping, Swanson flatmaps
+      - pynwb>=2.6            # Steinmetz 2019 NWB files (DANDI 000017)
+      - remfile               # stream parts of remote NWB/HDF5 files
+      - dandi                 # optional: DANDI command-line downloads
+      - jax                   # optional: only for dynamax cross-check
+      - dynamax               # optional: JAX GLM-HMM cross-check

@@ -1,0 +1,180 @@
+{
+  "K": 4,
+  "inputs": [
+    "stimulus",
+    "prev_choice",
+    "wsls",
+    "bias"
+  ],
+  "global_W_ordered_by_stimulus_weight": {
+    "state0": {
+      "stimulus": 8.912,
+      "prev_choice": 0.125,
+      "wsls": 0.379,
+      "bias": 1.43
+    },
+    "state1": {
+      "stimulus": 8.451,
+      "prev_choice": 0.306,
+      "wsls": 0.294,
+      "bias": -0.782
+    },
+    "state2": {
+      "stimulus": 1.459,
+      "prev_choice": 0.242,
+      "wsls": 0.455,
+      "bias": -1.805
+    },
+    "state3": {
+      "stimulus": 1.297,
+      "prev_choice": 0.287,
+      "wsls": 0.286,
+      "bias": 1.703
+    }
+  },
+  "global_A": [
+    [
+      0.9362,
+      0.0259,
+      0.0033,
+      0.0347
+    ],
+    [
+      0.0177,
+      0.9562,
+      0.0196,
+      0.0065
+    ],
+    [
+      0.0061,
+      0.0682,
+      0.9213,
+      0.0044
+    ],
+    [
+      0.1051,
+      0.0111,
+      0.0063,
+      0.8775
+    ]
+  ],
+  "expected_dwell_trials": [
+    15.7,
+    22.8,
+    12.7,
+    8.2
+  ],
+  "occupancy_argmax": {
+    "0": 0.6273,
+    "1": 0.2808,
+    "2": 0.0669,
+    "3": 0.025
+  },
+  "accuracy_by_state": {
+    "0": 0.861,
+    "1": 0.824,
+    "2": 0.601,
+    "3": 0.443
+  },
+  "mice_by_number_of_engaged_type_states": {
+    "1": 50,
+    "2": 85,
+    "3": 4
+  },
+  "fraction_of_mice_with_state_k_engaged_type": {
+    "state0": 1.0,
+    "state1": 0.64,
+    "state2": 0.029,
+    "state3": 0.0
+  },
+  "k4_state_vs_k3_state_rowfrac": {
+    "0": {
+      "biased_left": 0.047,
+      "biased_right": 0.045,
+      "engaged": 0.908
+    },
+    "1": {
+      "biased_left": 0.273,
+      "biased_right": 0.187,
+      "engaged": 0.539
+    },
+    "2": {
+      "biased_left": 0.489,
+      "biased_right": 0.456,
+      "engaged": 0.055
+    },
+    "3": {
+      "biased_left": 0.533,
+      "biased_right": 0.41,
+      "engaged": 0.057
+    }
+  },
+  "label_fractions_k4": {
+    "engaged": 0.7339,
+    "unlabelled": 0.1979,
+    "disengaged": 0.0682
+  },
+  "label_crosstab_k3_rows_vs_k4_cols": {
+    "disengaged": {
+      "disengaged": 17785,
+      "engaged": 22069,
+      "unlabelled": 12415
+    },
+    "engaged": {
+      "disengaged": 627,
+      "engaged": 150128,
+      "unlabelled": 7549
+    },
+    "unlabelled": {
+      "disengaged": 1710,
+      "engaged": 44259,
+      "unlabelled": 38396
+    }
+  },
+  "cohen_kappa_k3_vs_k4_on_trials_labelled_in_both": 0.551,
+  "n_trials_labelled_in_both": 190609,
+  "sessions_meeting_inclusion_rule_k4": 215,
+  "k4_state_by_block_rowfrac": {
+    "0": {
+      "left_block": 0.625,
+      "right_block": 0.626
+    },
+    "1": {
+      "left_block": 0.28,
+      "right_block": 0.285
+    },
+    "2": {
+      "left_block": 0.069,
+      "right_block": 0.066
+    },
+    "3": {
+      "left_block": 0.027,
+      "right_block": 0.022
+    }
+  },
+  "k4_kind_by_block_rowfrac": {
+    "dis_L": {
+      "left_block": 0.074,
+      "right_block": 0.044
+    },
+    "dis_R": {
+      "left_block": 0.048,
+      "right_block": 0.066
+    },
+    "eng_L": {
+      "left_block": 0.543,
+      "right_block": 0.363
+    },
+    "eng_R": {
+      "left_block": 0.336,
+      "right_block": 0.527
+    }
+  },
+  "k3_disengaged_trials_by_k4_kind": {
+    "eng_L": 0.31,
+    "eng_R": 0.241,
+    "dis_L": 0.234,
+    "dis_R": 0.215
+  },
+  "note": "k4_kind = engaged-type/disengaged-type (per-mouse midpoint rule) x sign of that state's bias weight (R = rightward, L = leftward)"
+}

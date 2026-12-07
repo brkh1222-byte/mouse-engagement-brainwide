@@ -1,0 +1,71 @@
+# Plan changes log
+
+Every change to PROPOSAL.md / TASKS.md or to the planned method, with date and reason.
+(Changes after the pre-registration is committed go in dated amendments inside preregistration/, not here.)
+
+## 2026-12-05 (Claude, on behalf of the student; the student must review all of these)
+
+1. **Environment: Python 3.14 venv instead of a Python 3.11 conda env.** conda/mamba are not installed on the Mac, and the only Python is 3.14.7. A project-local `.venv` was created; nothing global was changed. `environment.yml` still specifies 3.11 for anyone with conda (untested), and `requirements-lock.txt` pins the versions that were actually used. ibllib 4.1.1 installed on 3.14 after compiling opencv from source.
+2. **GLM-HMM library: own numpy implementation (src/glmhmm_core.py) instead of `ssm`.** `ssm` needs a Cython build and does not support Python 3.14. dynamax 1.0.3 installs but was not needed. The own implementation passed a parameter-recovery test on simulated data (src/test_glmhmm_core.py: 94% state recovery, weights within ~0.3).
+3. **Session count confirmed:** 459 sessions / 699 insertions / 139 mice carry the `Brainwidemap` tag on openalyx (checked 2026-12-05). PROPOSAL.md already said 459/699, so no change was needed.
+4. **ONE login:** ONE-api 3.6 requires the username to be given explicitly (`intbrainlab` / `international`). It also warns that "the shared public account will be retired soon". If it stops working, register a free personal account (see src/config.py).
+5. **PROPOSAL.md correction (prior-work table):** Yin, Melin et al. 2025 (Neuron 113:3048) used widefield imaging in an **auditory** task, not IBL dorsal-cortex imaging of the visual task. Corrected the row and added the DOI.
+6. **Competition (T1.1):** an unreleased IBL paper by Melin (tag `2026_Q2_Melin_et_al`; dissertation "Behavioral state, movements, and decision-making across timescales") may overlap with H1. Mohammadi et al. 2025 shows that biased states in block sessions follow the block. Consequences: (a) the block-prior control and the Steinmetz replication are now stated as the main contributions in PROPOSAL.md §3; (b) a block-aware GLM-HMM variant was added as a pre-registered sensitivity analysis. See notes/competition.md.
+7. **Steinmetz GLM-HMM uses 3 choices (left/right/no-go), not 2.** In Steinmetz's task, no-go is a valid response (correct when there is no stimulus), and misses are the main sign of disengagement. A 2-choice model would throw that information away. TASKS T4.1 was updated.
+8. **Steinmetz data access:** the trial tables are streamed from the DANDI 000017 NWB files (remfile + h5py) instead of downloading 14.7 GB. Spikes will be streamed or downloaded later in the same way.
+9. **Phase 2 started before the pre-registration (authorised by the student via the coordinator, 2026-12-05):** src/spikes.py and src/covariates.py were written and tested on a few sessions. **Only features were cached; no engagement decoder was fitted, and no spike counts were compared with engagement labels.** Our spike loader matched IBL's `SpikeSortingLoader` exactly on one probe (same 96 good units, 100% identical atlas IDs).
+10. **Pre-stimulus wheel speed is near zero by design.** IBL requires a quiescence period before stimulus onset, so whisker-pad motion energy (left/right cameras) and licks are the main movement covariates. This is noted in the prereg.
+11. **SSL certificates:** the python.org Python 3.14 has no CA bundle installed, so iblatlas atlas downloads failed with `CERTIFICATE_VERIFY_FAILED`. Workaround: `export SSL_CERT_FILE=$(.venv/bin/python -c "import certifi;print(certifi.where())")`. The Allen atlas files (~37 MB) were saved by iblatlas to `~/Downloads/ONE/openalyx.internationalbrainlab.org/histology/` (iblatlas default location, outside the project).
+12. **GLM-HMM M-step changed from L-BFGS to Newton's method (speed).** The first full run took ~4.5 s per EM iteration and was stopped. Newton steps on the 4–5 weights are exact for this convex problem; both recovery tests still pass. The convergence rule is now relative (Δ < 1e-7·|log-posterior|, max 500 iterations).
+13. **Bug fixed before any result was used:** `np.random.shuffle` on a pandas Arrow string array, used to make CV folds, can silently duplicate entries. Session IDs are now converted to a plain numpy object array first (src/glmhmm.py, src/steinmetz.py). The affected Steinmetz run was stopped and rerun.
+14. **IBL GLM-HMM result relevant to the plan (behaviour only):**
+    * Held-out gain over K=1: K=2 0.057, K=3 0.084, **K=4 0.095** bits/trial (5 folds; all folds agree). K=3 is kept, as pre-specified (Ashwood design). But K=4 is better, as in Mohammadi et al. 2025. Recommend reporting a K=4 sensitivity analysis (student to decide in the prereg).
+    * **Biased states follow the block:** biased-left covers 20% of trials in left blocks vs 10% in right blocks; biased-right covers 9% vs 16%. In the block-aware variant this almost disappears (17% vs 14%; 9% vs 11%). Engaged/disengaged labels agree closely between the two variants (Cohen's κ = 0.95 on trials labelled in both), so engagement itself is not just the block. Block-prior control in decoding remains mandatory.
+    * 16 of 139 mice had their state order swapped after the per-mouse refit. They were relabelled by their weights, and in every mouse the engaged state has the largest stimulus weight.
+    * Disengaged labels increase towards the end of sessions (17% in the first fifth vs 24% in the last fifth). This is why the session-permutation null (which keeps the time structure) is required.
+15. **Steinmetz states differ from IBL states:** the Steinmetz disengaged state is a *no-go* state, while IBL's are *biased* states. Steinmetz states 0 and 1 alternate quickly. The prereg now proposes engaged = state 0, disengaged = state 2 (no-go state) for Steinmetz, marked [STUDENT DECIDE].
+16. **Compute estimate for the full Phase 2 extraction:** ~5–10 min per session (mostly download; ~0.2–1 GB per probe, deleted after counting with `--delete-raw`) → roughly 40–75 h for all 459 sessions on this Mac/network. Not run yet; can run unattended or on a cloud machine.
+
+## 2026-12-05, round 2
+
+17. **Full Phase 2 extraction started** as a detached background job: `nohup caffeinate -i .venv/bin/python -u src/run_features.py > results/spikes_run.log 2>&1 &`.
+    * It skips cached sessions, so the job can resume.
+    * It runs one session at a time and retries temporary errors (HTTP 429) after a pause.
+    * It sets SSL_CERT_FILE itself.
+    * It writes failures to `data/ibl/features_failures.csv`.
+    * It stops if free disk space falls below 15 GB.
+    * `caffeinate -i` keeps the Mac from idle-sleeping while the job runs.
+    * Features only; it never loads engagement labels.
+18. **Cache cleanup extended:** the first launch (log kept as `results/spikes_run_first_attempt.log`; 3 sessions OK) showed that the covariate source files (wheel, camera motion energy and timestamps, pupil features) add about 45 MB per session to the ONE cache, roughly 20 GB in total. The job was stopped between sessions, cleanup was extended to these files, and the job was relaunched. It resumed from cache.
+19. **K=4 check (S7, behaviour only):** κ = 0.55 vs the K=3 labels, and about 55% of K=3 "disengaged" trials are "engaged but block-biased" under K=4. Recorded in methods_explained.md §7. The prereg recommendation is to keep K=3 primary and report S7 next to H1.
+20. **Git-trackable labels:** the state tables are also written as `results/*states*.csv.gz` (8 significant digits; at most 5e-8 relative difference from the parquet). `.gitignore` has an explicit exception `!results/*states*.csv.gz`. glmhmm.py, steinmetz.py and glmhmm_k4.py now write these automatically.
+21. **prereg.md:** a "Recommended default" line was added under each [STUDENT DECIDE] marker; the markers were kept. Pupil/trial-number handling and the Steinmetz good-unit fallback are now marked too.
+
+## 2026-12-06, round 3 (feature-run failures)
+
+22. **Failure analysis (round-1 run, 52 sessions attempted):** `features_failures.csv` had 16 rows, but only 4 were real failures. All 4 were `ALFMultipleRevisionsFound("2024-05-06", "2024-03-12")` when loading `clusters.metrics.pqt`. The other 12 rows were not failures: features were saved, but some covariate source data do not exist on the server.
+    * 11 sessions: no right-camera motion energy.
+    * 3 sessions: no camera or lick data at all.
+    * Some sessions: no lick data.
+    * The round-1 CSV is archived as `data/ibl/features_failures_round1_full.csv`. The 12 missing-data sessions are now listed in `data/ibl/features_missing_covariates.csv`, kept separate from real failures.
+23. **Revision fix (src/spikes.py):** the round-1 code requested no revision, so it was not guaranteed that spikes, metrics and channels came from the same spike sorting. Now each probe's sorting revision is chosen once, following the BWM code (`brainwidemap/bwm_loading.py::load_good_units` calls `SpikeSortingLoader.load_spike_sorting(revision="2024-05-06")`). The rule: the pinned 2024-05-06 revision if it exists (it is also the latest one seen), else the latest available. Every spike-sorting file is then loaded with that revision.
+    * The revision is recorded in each session's cache: a `revision` column in `<eid>_units.parquet` and `revisions` (collection@revision) in `<eid>_spikecounts.npz`.
+    * Covariates (`src/covariates.py`): if a file exists in several revisions and none is the default, the latest is loaded.
+24. **Audit of the sessions cached before the fix (in run_features.py, at start-up):** for each session, it checked which revision ONE had actually given for each of the 5 spike-sorting files.
+    * 55 of 57 sessions used 2024-05-06 for every file. They were kept, and the `revision` column was added.
+    * 2 sessions (1eac875c, 90e74228) had a channel-location file whose revision could not be determined unambiguously. They were deleted and are being recomputed.
+25. **Test of the fix on 3 previously failed sessions** (separate process, log `results/spikes_fixtest.log`): all 3 OK (218, 146, 119 good units; all from pykilosort@2024-05-06).
+26. **Open item: trials-table revision.** Our cached trial tables are the current default revision (2025-03-03). The BWM paper code loads trials "last before 2024-07-10" (`MODIFIED_BEFORE`). Spot check on 3 sessions: choice, contrasts, feedback, probabilityLeft are identical, so the GLM-HMM inputs are unaffected. 0–7 trials per session differ in event times (stimOn_times, firstMovement_times, feedback_times). For the pre-stimulus windows, using the newer (corrected) times is defensible. The student should decide and state which revision is used.
+27. **Covariate availability (first 57 cached sessions; available = non-missing in >90% of trials):**
+
+    | Covariate | Sessions with it |
+    |---|---|
+    | wheel | 100% |
+    | left-camera motion energy | 94.7% |
+    | licks | 91.2% |
+    | right-camera motion energy | 78.9% |
+    | pupil | 75.4% |
+    | left motion energy + wheel | 94.7% |
+    | all five | 68.4% |
+
+    Added a [STUDENT DECIDE] item to prereg §5. Recommended default: the primary model uses block + wheel + left-camera motion energy. Sessions without left-camera data (~5%) are left out of the primary analysis and analysed wheel-only as a sensitivity analysis. A further sensitivity model adds right-camera motion energy and licks where available. Reason: pre-stimulus wheel speed is near zero by task design, so wheel alone is a weak movement control. The running extraction job was not touched.

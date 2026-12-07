@@ -1,0 +1,87 @@
+{
+  "variant": "ashwood",
+  "inputs": [
+    "stimulus",
+    "prev_choice",
+    "wsls",
+    "bias"
+  ],
+  "stimulus_sd": 0.49202065848513077,
+  "n_sessions": 459,
+  "n_mice": 139,
+  "n_trials": 294938,
+  "global_W": {
+    "engaged": {
+      "stimulus": 8.534,
+      "prev_choice": 0.471,
+      "wsls": 0.153,
+      "bias": 0.07
+    },
+    "biased_left": {
+      "stimulus": 1.763,
+      "prev_choice": 0.175,
+      "wsls": 0.503,
+      "bias": -1.77
+    },
+    "biased_right": {
+      "stimulus": 1.778,
+      "prev_choice": 0.129,
+      "wsls": 0.399,
+      "bias": 1.787
+    }
+  },
+  "global_A": [
+    [
+      0.9662,
+      0.0167,
+      0.0171
+    ],
+    [
+      0.0554,
+      0.9432,
+      0.0014
+    ],
+    [
+      0.0556,
+      0.0013,
+      0.9432
+    ]
+  ],
+  "expected_dwell_trials": [
+    29.6,
+    17.6,
+    17.6
+  ],
+  "occupancy_argmax": {
+    "engaged": 0.726,
+    "biased_left": 0.1523,
+    "biased_right": 0.1218
+  },
+  "label_fractions": {
+    "engaged": 0.5367,
+    "unlabelled": 0.286,
+    "disengaged": 0.1772
+  },
+  "mice_relabelled_vs_global": 16,
+  "sessions_meeting_inclusion_rule": 368,
+  "inclusion_rule": ">= 20 engaged and >= 20 disengaged trials",
+  "state_by_block_rowfrac": {
+    "biased_left": {
+      "left_block": 0.204,
+      "right_block": 0.098
+    },
+    "biased_right": {
+      "left_block": 0.086,
+      "right_block": 0.161
+    },
+    "engaged": {
+      "left_block": 0.71,
+      "right_block": 0.741
+    }
+  },
+  "accuracy_by_state": {
+    "biased_left": 0.738,
+    "biased_right": 0.69,
+    "engaged": 0.863
+  }
+}
