@@ -80,7 +80,9 @@ ANALYSES = {
                               require=["whisker_me_left", "pupil_diameter"]),
     "S4_thr07": dict(labels="main", thr=0.7, cov=BASE_COV, require=["whisker_me_left"]),
     "S4_thr09": dict(labels="main", thr=0.9, cov=BASE_COV, require=["whisker_me_left"]),
-    "S5_one_side": dict(labels="main", thr=0.8, cov=BASE_COV, require=["whisker_me_left"], subset="one_side"),
+    # S5 (amendment A8): 50/50 block + left-likely blocks, and 50/50 block + right-likely blocks
+    "S5_left": dict(labels="main", thr=0.8, cov=BASE_COV, require=["whisker_me_left"], subset="left"),
+    "S5_right": dict(labels="main", thr=0.8, cov=BASE_COV, require=["whisker_me_left"], subset="right"),
     "S6_pseudo_null": dict(labels="main", thr=0.8, cov=BASE_COV, require=["whisker_me_left"], null="pseudo"),
     "S7_k4": dict(labels="k4", thr=0.8, cov=BASE_COV, require=["whisker_me_left"]),
     "S9_right_me_licks": dict(labels="main", thr=0.8, cov=BASE_COV + ["whisker_me_right", "lick_count"],
@@ -227,8 +229,10 @@ def load_session(eid: str, lab_tab: pd.DataFrame, spec: Spec):
     fm = trl["firstMovement_times"].to_numpy(float)
     move_in_win = (fm >= so + C.PRESTIM_WINDOW[0]) & (fm <= so + C.PRESTIM_WINDOW[1])
     valid = np.isfinite(so) & ~move_in_win & np.isfinite(Z).all(1) & ~np.isnan(row)
-    if spec.subset == "one_side":
-        raise NotImplementedError("S5 subset is implemented with the sensitivity analyses")
+    if spec.subset is not None:                       # S5 (amendment A8)
+        pl = seq["probabilityLeft"].to_numpy(float)
+        side = 0.8 if spec.subset == "left" else 0.2
+        valid &= np.isclose(pl, 0.5) | np.isclose(pl, side)
     X_all = np.full((len(tr), counts.shape[1]), np.nan)
     ok = ~np.isnan(row)
     X_all[ok] = counts[row[ok].astype(int)]
@@ -239,6 +243,8 @@ def load_session(eid: str, lab_tab: pd.DataFrame, spec: Spec):
         if len(cols) >= C.MIN_UNITS_PER_REGION:
             regions[reg] = cols
     return dict(eid=eid, subject=seq["subject"].iat[0], T=len(tr), trial=tr, p=seq["p"].to_numpy(),
+                stimulus=seq["stimulus"].to_numpy(float),
+                stim_right=seq["contrastRight"].notna().to_numpy() & seq["contrastLeft"].isna().to_numpy(),
                 valid=valid, n_move_excl=int(move_in_win.sum()), Z=Z, X=np.sqrt(X_all), regions=regions,
                 n_units_total=int(keep.sum())), None
 
@@ -271,6 +277,79 @@ def pick_donors(sess: dict, use: np.ndarray, pool: dict, spec: Spec):
     return cands
 
 
+# ----------------------------------------------------------------------------- S6 pseudo-sessions
+_MOUSE = {}
+
+
+def mouse_model(subject):
+    """Per-mouse GLM-HMM (main design) from results/glmhmm_per_mouse.csv, states ordered
+    (engaged, biased-left, biased-right). The initial-state distribution was not saved, so the
+    stationary distribution of A is used (amendment A9)."""
+    if not _MOUSE:
+        pm = pd.read_csv(C.RESULTS / "glmhmm_per_mouse.csv").set_index("subject")
+        for subj, r in pm.iterrows():
+            W = np.array([[r[f"w_{st}_{inp}"] for inp in ("stimulus", "prev_choice", "wsls", "bias")]
+                          for st in ("eng", "bl", "br")])
+            A = np.array([[r[f"A_{a}{b}"] for b in range(3)] for a in range(3)])
+            ev, evec = np.linalg.eig(A.T)
+            pi = np.real(evec[:, np.argmin(np.abs(ev - 1))]); pi = pi / pi.sum()
+            _MOUSE[subj] = (W, A, pi)
+    return _MOUSE[subject]
+
+
+def simulate_choices(W, A, pi, stimulus, stim_right, n, rng):
+    """Run the GLM-HMM forward n times on the real stimulus sequence. prev_choice and wsls are
+    built from the simulated choices and simulated feedback (correct = choice on stimulus side).
+    Returns y (n, T): 1 = rightward."""
+    T = len(stimulus)
+    y = np.zeros((n, T))
+    z = np.array([rng.choice(3, p=pi) for _ in range(n)])
+    prev_c = np.zeros(n); prev_fb = np.zeros(n)
+    cumA = np.cumsum(A, 1)
+    for t in range(T):
+        if t > 0:
+            u = rng.random(n)
+            z = np.minimum((u[:, None] > cumA[z]).sum(1), 2)
+        x = np.column_stack([np.full(n, stimulus[t]), prev_c, prev_c * prev_fb, np.ones(n)])
+        eta = (x * W[z]).sum(1)
+        yt = (rng.random(n) < 1 / (1 + np.exp(-eta))).astype(float)
+        y[:, t] = yt
+        c = 2 * yt - 1
+        prev_fb = np.where((yt == 1) == stim_right[t], 1.0, -1.0)
+        prev_c = c
+    return y
+
+
+def pseudo_session_labels(sess, use, spec, n_max=MAX_DONORS, max_tries=10):
+    """Up to n_max pseudo-label sequences for the target session that meet 20/20 on its usable trials.
+    Each: simulate choices from the mouse's own GLM-HMM on the real stimuli, then label them with the
+    same model's posterior and the same threshold as the real labels."""
+    from glmhmm_core import GLMHMM, Batch
+    W, A, pi = mouse_model(sess["subject"])
+    m = GLMHMM(3, 4, C.GLMHMM_PRIOR_SIGMA, C.GLMHMM_DIRICHLET_ALPHA, W=W, A=A, pi=pi)
+    rng = np.random.default_rng(int(hashlib.sha1(("pseudo" + sess["eid"]).encode()).hexdigest()[:8], 16))
+    out = []
+    for _ in range(max_tries):
+        ys = simulate_choices(W, A, pi, sess["stimulus"], sess["stim_right"], n_max, rng)
+        X = np.empty((n_max, len(sess["stimulus"]), 4))
+        X[:, :, 0] = sess["stimulus"]
+        c = 2 * ys - 1
+        fb = np.where((ys == 1) == sess["stim_right"][None, :], 1.0, -1.0)
+        X[:, 0, 1:3] = 0.0
+        X[:, 1:, 1] = c[:, :-1]
+        X[:, 1:, 2] = (c * fb)[:, :-1]
+        X[:, :, 3] = 1.0
+        gamma, _ = m.posteriors(Batch(X, ys, np.ones(ys.shape, bool)))
+        for g in gamma[:, :, 0]:
+            lab = label_codes(g, spec.thr)
+            d = lab[use]
+            if (d == 1).sum() >= spec.min_trials and (d == 0).sum() >= spec.min_trials:
+                out.append(lab)
+                if len(out) == n_max:
+                    return out
+    return out
+
+
 # ----------------------------------------------------------------------------- one session
 def run_session(eid: str, spec: Spec, lab_tab: pd.DataFrame, pool: dict, out_dir, max_null=None):
     t0 = time.time()
@@ -287,19 +366,23 @@ def run_session(eid: str, spec: Spec, lab_tab: pd.DataFrame, pool: dict, out_dir
         return dict(info, status="skipped", reason="fewer than 20 engaged / 20 disengaged usable trials")
     if not sess["regions"]:
         return dict(info, status="skipped", reason="no region with >= 5 good units")
-    donors = pick_donors(sess, use, pool, spec)
-    if max_null is not None:
-        donors = donors[:max_null]
     seed = C.RANDOM_SEED
     Z, X = sess["Z"], sess["X"]
+    donor_masks = []
+    if spec.null == "pseudo":                        # S6: generative pseudo-sessions (amendment A9)
+        null_labels = pseudo_session_labels(sess, use, spec, n_max=MAX_DONORS if max_null is None else max_null)
+        donors = [f"pseudo{i}" for i in range(len(null_labels))]
+    else:
+        donors = pick_donors(sess, use, pool, spec)
+        if max_null is not None:
+            donors = donors[:max_null]
+        null_labels = [pool[d][1][:sess["T"]] for d in donors]
+    for dl in null_labels:
+        m = use & (dl >= 0)
+        donor_masks.append((m, dl[m]))
     # covariate-only AUC (same for all regions of the session)
     cov_auc = nested_cv_auc(Z[real], lab[real], None, seed=seed)
     rows, nulls = [], {}
-    donor_masks = []
-    for d in donors:
-        dl = pool[d][1][:sess["T"]]
-        m = use & (dl >= 0)
-        donor_masks.append((m, dl[m]))
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", ConvergenceWarning)
         for reg, cols in sorted(sess["regions"].items()):

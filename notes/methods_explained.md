@@ -82,3 +82,16 @@ These are study notes for the student. They are not paper text: write the paper 
 * **What this means:** part of what the 3-state model calls "disengaged" is a mouse that is still engaged but using the block prior. This is why controlling for the block prior in decoding is essential, and why S7 should be reported next to the main result.
 * **Cohen's κ:** agreement between two labelings, corrected for the agreement you would get by chance. 1 = perfect, 0 = chance level. The 3-state vs block-aware 3-state comparison gave κ = 0.95.
 * **Caveat:** in 50 of 139 mice only one of the four states passes the halfway rule, so the mapping depends on the mouse. The rule is crude, which is one more reason to keep K=3 primary.
+
+## 8. Sensitivity analyses S5 and S6 (src/decode.py; amendments A8, A9)
+
+* **S5, decoding within one block side:** IBL mice adapt to 80/20 blocks, and a "biased-left" state can partly be the mouse sensibly following a left block. S5 keeps only the 50/50 block plus the blocks of one side (run once for the left side and once for the right). Within one side, a biased state cannot be the mouse following the *opposite* block. A region "survives" S5 if it is significant on both sides.
+* **S6, pseudo-session null:** instead of borrowing labels from other mice, we let the mouse's own fitted GLM-HMM play the session again on the same stimuli. Its states switch randomly with the fitted transition probabilities, and its choices follow the fitted weights. We then label these simulated choices exactly like the real ones. These labels look like real engagement sequences for this mouse and this stimulus order, but are unrelated to its brain activity. This is the IBL Brain-Wide Map's own "pseudo-session" idea, applied to engagement labels.
+
+## 9. Steinmetz neural features (src/steinmetz_features.py)
+
+* The NWB files are read in pieces over the internet. Only spike times, the unit and electrode tables, and the behaviour traces are fetched, never the large waveform arrays.
+* **Good units:** Steinmetz's own manual-curation flag (`phy_annotations >= 2`: "good" or "unsorted", not multi-unit), as the dataset documentation recommends.
+* **Region of a unit:** the brain area of the electrode channel where the unit's waveform is largest. It is translated to the same Beryl atlas level as IBL. Some Steinmetz labels are coarser than Beryl (e.g. "ACA" instead of ACAd/ACAv). Those cannot be placed and are excluded, as pre-registered.
+* **Covariates:** wheel speed, face-video motion energy (Steinmetz has a single camera filming the face), licks, pupil area, all in the same pre-stimulus window.
+

@@ -39,7 +39,7 @@ Work top to bottom. Tick boxes as tasks complete. Read PROPOSAL.md and CLAUDE.md
 - [ ] **T4.1** Write `src/steinmetz.py` to load Steinmetz 2019 (DANDI 000017 or Figshare), fit the GLM-HMM and decode the same way.
   *Changed 2026-12-05:* use a 3-choice (left/right/no-go) GLM-HMM, since no-go is a valid response in that task (see notes/plan_changes.md). Split into **T4.1a** (behaviour: trial streaming + GLM-HMM) and **T4.1b** (neural loading + decoding; only after the prereg is committed).
   - [x] **T4.1a** done 2026-12-05: 39 sessions / 10 mice / 10,050 trials; `results/steinmetz_glmhmm_states.parquet`, `results/figures/glmhmm_steinmetz.png`.
-  - [ ] **T4.1b** neural part (after the prereg is committed).
+  - [ ] **T4.1b** neural part (after the prereg is committed). *Status 2026-12-07:* feature extraction running (`src/steinmetz_features.py`, log `results/steinmetz_features.log`); decoding waits for the IBL primary run.
 - [ ] **T4.2** Compute the cross-dataset Spearman correlation over shared regions, with a figure.
 
 ## Phase 5: Write-up
