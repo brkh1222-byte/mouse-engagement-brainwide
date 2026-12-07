@@ -42,13 +42,30 @@ These are study notes for the student. They are not paper text: write the paper 
 * These are things that could make a region look as if it "predicts engagement" when it does not: block prior, wheel movement, face/whisker motion energy from the cameras, licking, and trial number (fatigue/satiety drift). Pupil is stored but not regressed out by default (decision for the pre-registration).
 * Before stimulus onset, IBL requires the mouse to hold the wheel still. So pre-stimulus wheel speed is near zero by design, and **whisker/face motion energy is the main movement control**.
 
-## 6. Planned for after the pre-registration (not run)
+## 6. Decoding engagement from pre-stimulus activity (src/decode.py; prereg §4–7, amendments A1–A7)
 
-* **Decoder:** L2-regularised logistic regression that predicts engaged vs disengaged from a region's spike counts on each trial. Nested cross-validation: the inner loop picks the regularisation strength, the outer loop measures performance on unseen trials.
-* **Session-permutation (pseudo-session) null (Findling et al. 2025; IBL BWM 2025):** engagement labels drift slowly within a session, and so does neural activity (for unrelated reasons). Shuffling trials would break the drift and make *any* slowly drifting neuron look predictive. Instead, we decode the **labels of other sessions** (or of simulated sessions) using the same neural data. The real score is compared with this null distribution.
-* **Stouffer's method:** turn each session's p-value into a z-score, add them and divide by √n. This gives one combined z per region.
-* **FDR (Benjamini–Hochberg):** with about 200 regions tested, about 10 would pass p < 0.05 by luck alone. BH controls the expected *fraction* of false discoveries among the regions we call significant.
-* **Spearman correlation (H3):** a rank correlation between region effect sizes in IBL and in Steinmetz. It asks "is the order the same?" and is robust to the two datasets having different scales.
+**The question for one region in one session:** can we tell, from this region's spike counts just *before* the stimulus appears, whether the mouse is in the engaged or the disengaged state on that trial, beyond what block prior and movement already tell us?
+
+* **Trials used:** trials with a choice, a confident label (P(engaged) > 0.8 or < 0.2), a valid stimulus time, no first movement inside the window, and no missing covariate. Sessions need ≥ 20 trials of each label. Regions need ≥ 5 good units (root/void excluded).
+* **Features:** each unit's spike count in [−0.4, −0.1] s before stimulus onset, square-rooted. Square-rooting makes count noise roughly the same size for slow and fast neurons.
+* **Removing the confounds ("residualisation"):** block prior and movement could change both neural activity and the engagement label. For each unit we fit a straight-line regression: counts ≈ intercept + block indicators + wheel speed + whisker motion energy. Then we keep only what is left over (the residual). The decoder therefore only sees activity that the covariates cannot explain.
+* **Decoder:** L2-regularised logistic regression. It finds a weighted sum of the residual counts that best separates engaged from disengaged trials. "L2" pulls the weights towards zero, which protects against overfitting with many neurons and few trials. "Balanced" means each class counts equally, even though engaged trials are more common.
+* **Nested cross-validation (no peeking):** the trials are split into 5 parts. Each part is the test set once; the other 4 parts are used for training.
+  * Inside the training set, a second 3-way split picks the regularisation strength C (13 values from 0.001 to 1000).
+  * The residualisation regression and the z-scoring are fitted on training trials only, then applied unchanged to the test trials.
+  * So the test trials never influence any choice the model makes. This is checked in `src/test_decode.py`: on pure noise the average AUC is 0.4965 ± 0.0046 (150 repeats), i.e. no leakage.
+* **Score, ROC AUC:** the probability that a randomly chosen engaged trial gets a higher decoder score than a randomly chosen disengaged trial. 0.5 = chance, 1 = perfect.
+* **Why not just compare with 0.5? The session-permutation null.** Engagement comes in long stretches (dwell ~18–30 trials), and disengagement piles up late in sessions. Neural activity also drifts slowly over a session (electrode drift, satiety, ...). A decoder can then "predict" engagement just by reading the time in the session.
+  * To measure this, we run the exact same pipeline on the same neural data, but with the label sequences of up to 200 *other* mice's sessions, laid over this session from trial 1 onward.
+  * Those labels have the same kind of slow structure but no real link to this brain. The AUC they reach is the drift-only baseline. In the 10-session test the null sits above 0.5, as expected (numbers in the handback).
+  * p = (1 + number of null AUCs ≥ real AUC) / (1 + number of nulls).
+  * Effect size = real AUC − median null AUC.
+* **Covariate-only AUC:** the same decoder, given only block prior and movement (no neurons). It shows how much of engagement is already predictable without the brain.
+* **Combining sessions and regions (aggregation step):**
+  * Stouffer's method turns each session's p into a z-score; z values are summed and divided by √n, giving one combined z per region (regions in ≥ 3 sessions).
+  * Benjamini–Hochberg FDR at q = 0.05 controls the expected fraction of false discoveries among the significant regions.
+  * H2 compares region effect sizes of the two pre-registered groups (Mann–Whitney U).
+  * H3 compares the order of region effect sizes between IBL and Steinmetz (Spearman).
 
 ## 7. Check with 4 states (S7, behaviour only; src/glmhmm_k4.py)
 

@@ -3,7 +3,7 @@
 What this does, in plain words
 ------------------------------
 * ONE ("Open Neurophysiology Environment") is IBL's client for their database
-  (Alyx) and file store. We log in with the public read-only account.
+  (Alyx) and file store. It logs in with the account set up on this machine (ONE.setup()).
 * Every BWM session carries the dataset tag "Brainwidemap". Asking Alyx for all
   sessions with that tag gives the official list (459 sessions, 139 mice).
 * For each session we download the `trials` table: one row per trial with the
@@ -36,13 +36,10 @@ TRIAL_COLUMNS = [
 
 
 def connect():
-    """Return a ONE object logged in to the public IBL database."""
+    """Return a ONE object using the locally configured account (see ONE.setup()).
+    The data cache stays inside the project (data/one_cache)."""
     from one.api import ONE
-    warnings.filterwarnings("ignore", message=".*shared public account.*")
-    return ONE(base_url=C.ONE_BASE_URL,
-               username=os.environ.get("ONE_USER", C.ONE_PUBLIC_USER),
-               password=os.environ.get("ONE_PASS", C.ONE_PUBLIC_PASS),
-               silent=True, cache_dir=str(C.ONE_CACHE))
+    return ONE(base_url=C.ONE_BASE_URL, silent=True, cache_dir=str(C.ONE_CACHE))
 
 
 def list_bwm_sessions(one) -> pd.DataFrame:

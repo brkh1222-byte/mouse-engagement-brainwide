@@ -30,8 +30,9 @@ Work top to bottom. Tick boxes as tasks complete. Read PROPOSAL.md and CLAUDE.md
   *Status 2026-12-05:* T2.1 and T2.2 code written and tested on 3 sessions (features cached only). The full 459-session extraction has not been run yet: it takes about 5–10 min per session, mostly downloading. Use `--delete-raw`.
 
 ## Phase 3: Decoding
-- [ ] **T3.1** Write `src/decode.py`: per region × session, nested-CV L2 logistic decoding of engagement with covariates, plus the session-permutation null. Test it on 10 sessions first.
-- [ ] **T3.2** Full run (H100 optional), then region aggregation (Stouffer + FDR) into `results/region_effects.csv`.
+- [x] **T3.1** Write `src/decode.py`: per region × session, nested-CV L2 logistic decoding of engagement with covariates, plus the session-permutation null. Test it on 10 sessions first.
+  *Status 2026-12-07:* done. 10-session test passed (src/test_decode.py; results/decode/primary_test10). Full primary run launched 17:00 (results/decode_queue.log).
+- [ ] **T3.2** Full run on the Mac (8 cores shared with another job; no H100 available, 2026-12-07), then region aggregation (Stouffer + FDR) into `results/region_effects.csv`.
 - [ ] **T3.3** Brain map figure (iblatlas swanson/flatmap).
 
 ## Phase 4: Replication

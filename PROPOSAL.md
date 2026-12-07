@@ -6,7 +6,7 @@
 **Adult mentor / co-author:** [to be confirmed]
 **Field:** Systems neuroscience
 **Planned duration:** 4 weeks
-**Compute:** CPU is sufficient; an H100 speeds up the many decoders
+**Compute:** CPU is sufficient; an H100 speeds up the many decoders *(2026-12-07: no H100 is available; all decoding runs on the 8-core Mac, see notes/plan_changes.md #30)*
 **Status:** Proposal, Nov 2026
 
 ---

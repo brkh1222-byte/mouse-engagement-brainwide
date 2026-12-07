@@ -69,3 +69,19 @@ Every change to PROPOSAL.md / TASKS.md or to the planned method, with date and r
     | all five | 68.4% |
 
     Added a [STUDENT DECIDE] item to prereg §5. Recommended default: the primary model uses block + wheel + left-camera motion energy. Sessions without left-camera data (~5%) are left out of the primary analysis and analysed wheel-only as a sensitivity analysis. A further sensitivity model adds right-camera motion energy and licks where available. Reason: pre-stimulus wheel speed is near zero by task design, so wheel alone is a weak movement control. The running extraction job was not touched.
+
+## 2026-12-07, after the pre-registration commit (14f3621)
+
+28. **ONE login:** the shared public login (`intbrainlab`) was removed from `src/config.py` and `src/ibl_sessions.py`. `connect()` now calls `ONE(base_url=..., silent=True, cache_dir=data/one_cache)` without credentials, so ONE uses the account configured on this machine (the student's personal openalyx account, stored in `~/.one`, outside the repository). Tested: 459 BWM sessions and 699 insertions are listed. Note: CLAUDE.md still says "with the public credentials"; the student may want to update that line.
+29. **Decoding started (T3.1).** `src/decode.py`, `src/test_decode.py`, `src/aggregate.py` were written to prereg §4–7. Interpretation details are in `preregistration/amendments.md` (A1–A7).
+30. **No H100.** The student confirmed that no H100 GPU is available. All decoding runs on this Mac (8 cores, shared with another CPU job at nice 15, so ≤ 6 worker processes). TASKS T3.2 wording updated ("H100 optional" removed), PROPOSAL compute line annotated. Order of runs: primary → S7 (K=4, reported next to H1) → analyses needed for H2/H3 → the rest. If the sensitivity analyses would take more than ~5 days, a reduced design is proposed in preregistration/amendments.md first.
+31. **10-session test and full launch (2026-12-07).**
+    * Checks in `src/test_decode.py`: pure-noise AUC 0.4965 ± 0.0046 (150 repeats); preprocessing uses training rows only; residualisation removes a covariate-only signal (AUC 0.914 → 0.488); a weak real signal is found (0.753).
+    * On the 9 test sessions that qualified (44 region × session pairs), i.i.d.-shuffled labels give a mean AUC of 0.4986 (range 0.468–0.530). The session-permutation null medians average 0.642 (range 0.533–0.785), well above 0.5, as expected from slow drift shared with the label time structure.
+    * Speed under load: 0.69 s per nested-CV decode per worker.
+    * Workload estimate (decodes = pairs × (donors + 2)):
+      * primary 264,701 decodes, about 8.5 h wall time with 6 workers;
+      * S7 80,722; S1 268,272; S10 276,995; S9 260,581; S3 260,878; S4 (0.7) 288,201; S4 (0.9) 189,445.
+      * These 8 together come to about 61 h. S5 and S6 add about 15 h more, so the IBL total is about 3 days, under the 5-day limit. No reduced design is needed.
+    * Queue launched: `nohup caffeinate -i bash src/run_decode_queue.sh > results/decode_queue.log 2>&1 &` (primary, then S7, S1, S10, S9, S3, S4 0.7, S4 0.9; aggregation after each).
+    * The 9 test sessions were copied into results/decode/primary (deterministic code, same seed).

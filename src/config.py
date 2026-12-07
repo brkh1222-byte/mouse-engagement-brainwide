@@ -22,13 +22,10 @@ for _d in (IBL_TRIALS_DIR, IBL_FEATURES_DIR, ONE_CACHE, STEINMETZ_DIR, FIGURES):
     _d.mkdir(parents=True, exist_ok=True)
 
 # ---------------------------------------------------------------- IBL access
-# Public read-only credentials published by IBL. ONE warns (Dec 2026) that this
-# shared account "will be retired soon": if login fails, register a personal
-# account at https://openalyx.internationalbrainlab.org/signup and put the
-# username/password in environment variables ONE_USER / ONE_PASS instead.
+# ONE uses the account configured on this machine (ONE.setup(); stored in ~/.one, not in
+# this repository). Since 2026-12-07 that is the student's personal openalyx account.
+# No credentials are kept in the code.
 ONE_BASE_URL = "https://openalyx.internationalbrainlab.org"
-ONE_PUBLIC_USER = "intbrainlab"
-ONE_PUBLIC_PASS = "international"
 BWM_TAG = "Brainwidemap"                  # 459 sessions / 699 insertions / 139 mice (checked 2026-12-05)
 
 # ---------------------------------------------------------------- GLM-HMM (behaviour)
