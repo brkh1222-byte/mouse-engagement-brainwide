@@ -1,0 +1,14 @@
+coarse_label,kind,steinmetz_units,steinmetz_sessions,beryl_children,ibl_units,ibl_sessions,steinmetz_finer_units,nested_removed
+TH,coarse (above Beryl),1257,8,AD AM AV CL CM Eth IAD IAM IGL IMD IntG LD LGd LGv LH LP MD MG MH PCN PF PIL PO POL PP PR PT PVT PoT RE RH RT SGN SMT SPA SPF SubG VAL VM VPL VPLpc VPM VPMpc Xi,11218,172,4591,
+MB,coarse (above Beryl),874,6,APN AT CLI CUN DR DT EW IC IF III IPN IV LT MA3 MPT MRN MT NB NOT NPC OP PAG PBG PN PPN PPT Pa4 RL RN RPF RR SAG SCm SCs SNc SNr VTA VTN,9041,172,3377,
+ACA,coarse (above Beryl),841,11,ACAd ACAv,560,25,0,
+ORB,coarse (above Beryl),813,5,ORBl ORBm ORBvl,1179,19,122,
+RSP,coarse (above Beryl),770,9,RSPagl RSPd RSPv,1156,46,0,
+SSp,coarse (above Beryl),515,5,SSp-bfd SSp-ll SSp-m SSp-n SSp-tr SSp-ul SSp-un,1612,74,0,
+LS,coarse (above Beryl),405,3,LSc LSr LSv,1431,34,547,
+COA,coarse (above Beryl),316,1,COAa COAp,137,17,0,
+OLF,coarse (above Beryl),263,3,AOB AON DP MOB NLOT PAA PIR TR,1656,61,106,COA TT
+AUD,coarse (above Beryl),246,1,AUDd AUDp AUDpo AUDv,596,12,0,
+CA,coarse (above Beryl),193,1,CA1 CA2 CA3,2797,154,1969,
+TT,coarse (above Beryl),181,4,TTd TTv,270,12,0,
+EP,coarse (above Beryl),91,1,EPd EPv,324,24,52,

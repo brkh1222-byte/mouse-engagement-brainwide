@@ -52,7 +52,18 @@ def main():
                          steinmetz_units=len(g), steinmetz_sessions=g.session.nunique(),
                          beryl_children=" ".join(kids), ibl_units=len(ib), ibl_sessions=ib.eid.nunique(),
                          steinmetz_finer_units=len(fin)))
-    out = pd.DataFrame(rows).sort_values("steinmetz_units", ascending=False)
+    out = pd.DataFrame(rows)
+    # A10-list (2026-12-10): nested coarse labels -> a Beryl region goes to the SMALLEST coarse pool containing it.
+    kidsets = {r.coarse_label: set(r.beryl_children.split()) for r in out.itertuples() if r.beryl_children}
+    for i, r in out.iterrows():
+        mine = kidsets.get(r.coarse_label, set())
+        inner = set().union(*[k for a, k in kidsets.items() if a != r.coarse_label and k < mine]) if mine else set()
+        kids = sorted(mine - inner)
+        ib = ibl[ibl.beryl.isin(kids)]
+        out.loc[i, "nested_removed"] = " ".join(sorted(a for a, k in kidsets.items() if a != r.coarse_label and k < mine))
+        out.loc[i, "beryl_children"] = " ".join(kids)
+        out.loc[i, ["ibl_units", "ibl_sessions", "steinmetz_finer_units"]] = [len(ib), ib.eid.nunique(), st.beryl.isin(kids).sum()]
+    out = out.sort_values("steinmetz_units", ascending=False)
     out.to_csv(C.RESULTS / "region_pooling_A10.csv", index=False)
     print(out.to_string(index=False))
 
