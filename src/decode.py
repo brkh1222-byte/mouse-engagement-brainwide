@@ -88,6 +88,9 @@ ANALYSES = {
     "S9_right_me_licks": dict(labels="main", thr=0.8, cov=BASE_COV + ["whisker_me_right", "lick_count"],
                               require=["whisker_me_left", "whisker_me_right", "lick_count"]),
     "S10_wheel_only": dict(labels="main", thr=0.8, cov=["block", "wheel_speed"], require=[]),
+    # A10 / A10-list: primary pipeline, but each "region" is one pooled coarse label (union of its Beryl
+    # children, from results/region_pooling_A10.csv). Used only for the H3 comparison with Steinmetz.
+    "A10_pooled": dict(labels="main", thr=0.8, cov=BASE_COV, require=["whisker_me_left"], regions="a10_pools"),
 }
 
 
@@ -100,6 +103,7 @@ class Spec:
     require: list
     null: str = "donor"
     subset: str | None = None
+    regions: str = "beryl"            # "beryl" (default) or "a10_pools" (amendment A10)
     min_trials: int = C.MIN_TRIALS_PER_STATE
     extra: dict = field(default_factory=dict)
 
@@ -203,6 +207,18 @@ def covariate_matrix(cov: pd.DataFrame, names: list) -> np.ndarray:
     return np.column_stack(cols)
 
 
+_A10 = {}
+
+
+def a10_pools() -> dict:
+    """Coarse label -> set of Beryl regions pooled into it (A10-list, smallest-pool rule applied)."""
+    if not _A10:
+        t = pd.read_csv(C.RESULTS / "region_pooling_A10.csv")
+        t = t[t["kind"] == "coarse (above Beryl)"]
+        _A10.update({r.coarse_label: set(str(r.beryl_children).split()) for r in t.itertuples()})
+    return _A10
+
+
 def load_session(eid: str, lab_tab: pd.DataFrame, spec: Spec):
     """Return dict with per-trial arrays aligned to the session's GLM-HMM trial sequence,
     or (None, reason)."""
@@ -238,10 +254,16 @@ def load_session(eid: str, lab_tab: pd.DataFrame, spec: Spec):
     X_all[ok] = counts[row[ok].astype(int)]
     regions = {}
     keep = ~units["beryl"].isin(EXCLUDED_REGIONS)
-    for reg, idx in units[keep].groupby("beryl").groups.items():
-        cols = units.index.get_indexer(idx)
-        if len(cols) >= C.MIN_UNITS_PER_REGION:
-            regions[reg] = cols
+    if spec.regions == "a10_pools":
+        for label, kids in a10_pools().items():
+            cols = np.flatnonzero(units["beryl"].isin(kids).to_numpy())
+            if len(cols) >= C.MIN_UNITS_PER_REGION:
+                regions[label] = cols
+    else:
+        for reg, idx in units[keep].groupby("beryl").groups.items():
+            cols = units.index.get_indexer(idx)
+            if len(cols) >= C.MIN_UNITS_PER_REGION:
+                regions[reg] = cols
     return dict(eid=eid, subject=seq["subject"].iat[0], T=len(tr), trial=tr, p=seq["p"].to_numpy(),
                 stimulus=seq["stimulus"].to_numpy(float),
                 stim_right=seq["contrastRight"].notna().to_numpy() & seq["contrastLeft"].isna().to_numpy(),
