@@ -18,3 +18,9 @@ venv/
 
 # Run logs contain local absolute paths
 results/*.log
+
+# Per-session decode outputs stay on iMac A (null .npz files, test folders); only sessions.csv is tracked
+results/decode/**
+!results/decode/*/
+!results/decode/*/sessions.csv
+results/decode/*_test*/

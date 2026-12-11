@@ -1,0 +1,22 @@
+{
+  "analysis": "S9_right_me_licks",
+  "n_sessions": 336,
+  "n_pairs": 1841,
+  "n_regions_any": 232,
+  "n_regions_included": 167,
+  "n_significant": 0,
+  "significant_regions": [],
+  "H1_supported": false,
+  "H2": {
+    "U": 39.0,
+    "p": 0.7636659522108438,
+    "n_A": 12,
+    "n_B": 8,
+    "median_A": 0.02947594557070623,
+    "median_B": 0.03697357525306323,
+    "supported": false
+  },
+  "mean_pair_auc": 0.6651366180937869,
+  "mean_pair_null_median": 0.6346214740680483,
+  "mean_pair_effect": 0.030515144025738572
+}

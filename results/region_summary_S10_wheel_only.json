@@ -1,0 +1,22 @@
+{
+  "analysis": "S10_wheel_only",
+  "n_sessions": 360,
+  "n_pairs": 1966,
+  "n_regions_any": 235,
+  "n_regions_included": 174,
+  "n_significant": 0,
+  "significant_regions": [],
+  "H1_supported": false,
+  "H2": {
+    "U": 53.0,
+    "p": 0.592297588892016,
+    "n_A": 14,
+    "n_B": 8,
+    "median_A": 0.034949835464661475,
+    "median_B": 0.03442090007305709,
+    "supported": false
+  },
+  "mean_pair_auc": 0.6712906102602937,
+  "mean_pair_null_median": 0.638541425824203,
+  "mean_pair_effect": 0.03274918443609067
+}

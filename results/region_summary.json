@@ -1,0 +1,22 @@
+{
+  "analysis": "primary",
+  "n_sessions": 342,
+  "n_pairs": 1880,
+  "n_regions_any": 233,
+  "n_regions_included": 168,
+  "n_significant": 0,
+  "significant_regions": [],
+  "H1_supported": false,
+  "H2": {
+    "U": 44.0,
+    "p": 0.6327538302770501,
+    "n_A": 12,
+    "n_B": 8,
+    "median_A": 0.031027810291352327,
+    "median_B": 0.03219004787646226,
+    "supported": false
+  },
+  "mean_pair_auc": 0.6677035575933009,
+  "mean_pair_null_median": 0.6364300847381872,
+  "mean_pair_effect": 0.031273472855113706
+}

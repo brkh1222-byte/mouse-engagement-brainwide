@@ -1,0 +1,16 @@
+{
+  "analysis": "A10_pooled",
+  "n_sessions": 275,
+  "n_pairs": 521,
+  "n_regions_any": 13,
+  "n_regions_included": 13,
+  "n_significant": 1,
+  "significant_regions": [
+    "MB"
+  ],
+  "H1_supported": true,
+  "H2": null,
+  "mean_pair_auc": 0.6760827563847123,
+  "mean_pair_null_median": 0.6473299501371149,
+  "mean_pair_effect": 0.028752806247597365
+}

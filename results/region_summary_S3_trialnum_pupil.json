@@ -1,0 +1,22 @@
+{
+  "analysis": "S3_trialnum_pupil",
+  "n_sessions": 331,
+  "n_pairs": 1812,
+  "n_regions_any": 232,
+  "n_regions_included": 167,
+  "n_significant": 0,
+  "significant_regions": [],
+  "H1_supported": false,
+  "H2": {
+    "U": 62.0,
+    "p": 0.15269508613161864,
+    "n_A": 12,
+    "n_B": 8,
+    "median_A": 0.01772271286313104,
+    "median_B": 0.005021205692770335,
+    "supported": false
+  },
+  "mean_pair_auc": 0.6113961868326006,
+  "mean_pair_null_median": 0.5995459504163821,
+  "mean_pair_effect": 0.01185023641621846
+}

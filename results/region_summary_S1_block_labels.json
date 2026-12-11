@@ -1,0 +1,25 @@
+{
+  "analysis": "S1_block_labels",
+  "n_sessions": 342,
+  "n_pairs": 1877,
+  "n_regions_any": 235,
+  "n_regions_included": 164,
+  "n_significant": 2,
+  "significant_regions": [
+    "RSPd",
+    "MRN"
+  ],
+  "H1_supported": true,
+  "H2": {
+    "U": 53.0,
+    "p": 0.19222830832737953,
+    "n_A": 12,
+    "n_B": 7,
+    "median_A": 0.0351053900649374,
+    "median_B": 0.017568758707830343,
+    "supported": false
+  },
+  "mean_pair_auc": 0.6812658539610174,
+  "mean_pair_null_median": 0.6487845071929462,
+  "mean_pair_effect": 0.03248134676807118
+}

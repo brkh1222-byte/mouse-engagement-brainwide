@@ -1,0 +1,4 @@
+coarse_label,kind,steinmetz_units,steinmetz_sessions,beryl_children,ibl_units,ibl_sessions,steinmetz_finer_units
+ACA,coarse (above Beryl),413,2,ACAd ACAv,560,25,0
+TH,coarse (above Beryl),256,1,AD AM AV CL CM Eth IAD IAM IGL IMD IntG LD LGd LGv LH LP MD MG MH PCN PF PIL PO POL PP PR PT PVT PoT RE RH RT SGN SMT SPA SPF SubG VAL VM VPL VPLpc VPM VPMpc Xi,11218,172,368
+LS,coarse (above Beryl),139,1,LSc LSr LSv,1431,34,435

@@ -1,0 +1,22 @@
+{
+  "analysis": "S4_thr09",
+  "n_sessions": 279,
+  "n_pairs": 1539,
+  "n_regions_any": 225,
+  "n_regions_included": 155,
+  "n_significant": 0,
+  "significant_regions": [],
+  "H1_supported": false,
+  "H2": {
+    "U": 45.0,
+    "p": 0.4184726522187822,
+    "n_A": 12,
+    "n_B": 7,
+    "median_A": 0.03595653950726408,
+    "median_B": 0.04276106149777675,
+    "supported": false
+  },
+  "mean_pair_auc": 0.6829039158939068,
+  "mean_pair_null_median": 0.6461038163869927,
+  "mean_pair_effect": 0.03680009950691423
+}

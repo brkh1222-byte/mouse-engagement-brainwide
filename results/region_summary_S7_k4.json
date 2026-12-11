@@ -1,0 +1,24 @@
+{
+  "analysis": "S7_k4",
+  "n_sessions": 195,
+  "n_pairs": 1064,
+  "n_regions_any": 209,
+  "n_regions_included": 127,
+  "n_significant": 1,
+  "significant_regions": [
+    "MD"
+  ],
+  "H1_supported": true,
+  "H2": {
+    "U": 13.0,
+    "p": 0.8481518481518482,
+    "n_A": 10,
+    "n_B": 4,
+    "median_A": 0.03838866735939998,
+    "median_B": 0.06199369024932292,
+    "supported": false
+  },
+  "mean_pair_auc": 0.693723747168908,
+  "mean_pair_null_median": 0.6406211607607648,
+  "mean_pair_effect": 0.053102586408143096
+}

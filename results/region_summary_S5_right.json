@@ -1,0 +1,22 @@
+{
+  "analysis": "S5_right",
+  "n_sessions": 268,
+  "n_pairs": 1474,
+  "n_regions_any": 225,
+  "n_regions_included": 151,
+  "n_significant": 0,
+  "significant_regions": [],
+  "H1_supported": false,
+  "H2": {
+    "U": 54.0,
+    "p": 0.3392156862745098,
+    "n_A": 12,
+    "n_B": 8,
+    "median_A": 0.023348739005909988,
+    "median_B": 0.025782915426005547,
+    "supported": false
+  },
+  "mean_pair_auc": 0.6825523999748929,
+  "mean_pair_null_median": 0.6576516729240474,
+  "mean_pair_effect": 0.024900727050845617
+}

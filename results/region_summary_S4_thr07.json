@@ -1,0 +1,26 @@
+{
+  "analysis": "S4_thr07",
+  "n_sessions": 364,
+  "n_pairs": 2017,
+  "n_regions_any": 235,
+  "n_regions_included": 173,
+  "n_significant": 3,
+  "significant_regions": [
+    "MS",
+    "IP",
+    "RSPd"
+  ],
+  "H1_supported": true,
+  "H2": {
+    "U": 54.0,
+    "p": 0.3392156862745098,
+    "n_A": 12,
+    "n_B": 8,
+    "median_A": 0.041473727939944555,
+    "median_B": 0.03435079856824507,
+    "supported": false
+  },
+  "mean_pair_auc": 0.6587823178358787,
+  "mean_pair_null_median": 0.6257822000514036,
+  "mean_pair_effect": 0.03300011778447528
+}
