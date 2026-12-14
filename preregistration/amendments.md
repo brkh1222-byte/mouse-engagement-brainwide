@@ -115,3 +115,28 @@ A10-list. **The coarse-label list, plus two rule changes the student decided on 
       * **Consequence:** a unit in a pooled Beryl region (e.g. VPM) counts in both its fine region and its pool (TH). The pooled comparisons are therefore not independent of the fine ones. H3 reports fine and pooled regions in separate rows, and any count of agreeing regions is reported both with and without the pools.
     * **Change 2: nested labels go to the smallest pool.** COA (COAa, COAp) and TT (TTd, TTv) lie inside OLF. A Beryl region goes only to the most specific coarse label that contains it, so OLF pools AOB AON DP MOB NLOT PAA PIR TR (plus OLF-labelled units), not COAa, COAp, TTd or TTv.
     * **Unchanged:** IBL H1/H2 and their FDR (Beryl only); the decoder, donor null, p-values and Stouffer + BH-FDR for the pools as in A10. The FDR family for H3 now includes the 13 pooled regions.
+
+## 2026-12-14: Steinmetz decoding details (clarifications; written before any Steinmetz decode was run)
+
+A11. **Clarifications for the Steinmetz analysis (H3, S2, S8), decided under the student's delegated authority.** None of these was chosen after seeing a Steinmetz neural result: no Steinmetz decode existed when this was written. The IBL primary and A10_pooled aggregates exist on disk. They are used only as fixed inputs to the H3 correlation and played no part in these choices.
+    * **Code:** `src/decode_steinmetz.py` reuses the IBL decoder functions unchanged (`nested_cv_auc`: residualisation, z-scoring, nested 5×3 CV, C grid, balanced L2 logistic, seed). Aggregation uses the same `aggregate.py` functions (Stouffer, ≥ 3 sessions, BH-FDR q = 0.05), with a **separate FDR family for Steinmetz** (§7).
+    * **Trials:** all trials of the session in order, *including no-go trials*. No-go is a valid response in this task, and the disengaged state is the no-go state (§3), so no-go trials are not dropped. No first-movement exclusion: §4 states it for IBL only. A trial is usable if `visual_stimulus_time` is finite, the covariates are finite and spike counts exist.
+    * **Covariates:** wheel speed and face motion energy (§5; no block). The §5 availability rule (> 90% non-missing) is applied to each of them. Steinmetz S9 (licks added) and S3 (trial number and pupil added) are defined in the code as `ST_S9` and `ST_S3`, and are run after the primary, S2 and S8.
+    * **Labels:**
+      * primary: engaged = P(state 0) > 0.8, disengaged = P(state 2) > 0.8, others unlabelled (§3);
+      * S8: engaged = P(state 0) > 0.8, disengaged = P(state 0) < 0.2.
+      * State indices are used as fitted. In one mouse the per-mouse refit makes a state other than 0 the most accurate (`steinmetz_glmhmm_summary.json`). §3 defines the labels by state index, so this mouse is not relabelled.
+      * Behaviour-only check reproduces the §4 counts: 23 / 39 sessions qualify under the primary rule and 32 / 39 under S8.
+    * **S2 (miss-run labels):**
+      * A *miss* is a no-go trial with a stimulus shown (left or right contrast > 0).
+      * Disengaged = trials inside runs of ≥ 3 consecutive misses, plus the trials after the `included == False` cut-off.
+      * The *cut-off* is read literally: it exists only if the session ends with `included == False`. It is the first trial of that final block, which runs to the session end. In 28 / 39 sessions `included == False` also occurs in short blocks mid-session. Those trials are not counted as disengaged on that ground, because §3 says "after the cut-off".
+      * Engaged = all other trials with a left or right response. Remaining trials (correct no-go on zero contrast, isolated misses, misses in runs of 1–2) are unlabelled.
+    * **Null:** the donor rule of §7, A1 and A2 within Steinmetz. Donors are sessions from *other mice* whose full label sequence (under the same rule) meets 20/20 and is at least as long as the target. The truncated labels must meet 20/20 on the target's usable trials. All qualifying donors are used (fewer than 200 exist). A pair with no qualifying donor gets no p-value and is reported (A6).
+    * **Regions (A10 and A10-list):** Beryl regions with ≥ 5 good units (root, void and `unmapped:*` excluded), plus each of the 13 coarse-label pools. A pool contains the units labelled with that coarse label plus the units in its Beryl children (after the smallest-pool rule), with ≥ 5 units. All are in one Steinmetz FDR family, with pooled regions marked.
+    * **H3:**
+      * IBL effect sizes: from `region_effects.csv` (primary) for Beryl regions and from `region_effects_A10_pooled.csv` for pools. Steinmetz effects from the matching Steinmetz analysis.
+      * Shared regions: included (≥ 3 sessions) in both datasets.
+      * Spearman ρ with a one-sided permutation test (10,000 permutations of region labels, seed `RANDOM_SEED`).
+      * The confirmatory H3 uses fine and pooled regions together. As A10-list requires, the same test is also reported on Beryl regions only. Fewer than 8 shared regions → descriptive only (§7).
+      * S2 and S8 repeat H3 with the Steinmetz effects from those analyses.
