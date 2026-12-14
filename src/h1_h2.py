@@ -18,7 +18,12 @@ H2 (prereg §1, §7; exploratory): one-sided Mann-Whitney U, region effect sizes
 S7 (K=4 labels) is reported next to H1, as prereg §3 requires. It uses the same code on
 results/region_effects_S7_k4.csv. It is a sensitivity analysis, not a test of H1.
 
-Run:  python src/h1_h2.py
+Amendment A13 (2026-12-15): `python src/h1_h2.py --a13` does the same from the mid-p tables
+(results/region_effects_A13.csv, results/region_effects_S7_k4_A13.csv; written by
+`aggregate.py --p-method a13_midp`) and writes results/h1_h2_summary_A13.json. That file also holds
+the registered-formula H1 (reported alongside, as A13 requires) and checks that H2 is unchanged.
+
+Run:  python src/h1_h2.py [--a13]
 """
 from __future__ import annotations
 
@@ -100,9 +105,11 @@ def h2(reg: pd.DataFrame) -> dict:
 
 
 def main():
-    reg = pd.read_csv(C.RESULTS / "region_effects.csv")
-    s7 = pd.read_csv(C.RESULTS / "region_effects_S7_k4.csv")
-    stored = json.loads((C.RESULTS / "region_summary.json").read_text())
+    a13 = "--a13" in sys.argv[1:]
+    suf = "_A13" if a13 else ""
+    reg = pd.read_csv(C.RESULTS / f"region_effects{suf}.csv")
+    s7 = pd.read_csv(C.RESULTS / f"region_effects_S7_k4{suf}.csv")
+    stored = json.loads((C.RESULTS / f"region_summary{suf}.json").read_text())
     s7_res = h1(s7)
     s7_res["any_region_q_below_0.05"] = s7_res.pop("supported")   # S7 does not test H1, so no "supported" key
     out = dict(
@@ -114,17 +121,36 @@ def main():
         note_rounding=("check_* differences of ~1e-6 come from the 6-significant-digit rounding of "
                        "stouffer_z/p_region/q_fdr in the CSV, not from a different computation."),
     )
+    if a13:
+        reg0 = pd.read_csv(C.RESULTS / "region_effects.csv")
+        s70 = h1(pd.read_csv(C.RESULTS / "region_effects_S7_k4.csv"))
+        s70["any_region_q_below_0.05"] = s70.pop("supported")
+        h2_0 = h2(reg0)
+        out = dict(
+            out,
+            source=("results/region_effects_A13.csv (IBL primary, amendment A13 mid-p); S7 from "
+                    "results/region_effects_S7_k4_A13.csv"),
+            amendment="A13 (preregistration/amendments.md, 2026-12-15): mid-p session p-values; post-hoc "
+                      "correction of the -inf veto, made after the registered results were seen. Primary for H1.",
+            H1_registered_formula=h1(reg0),
+            S7_k4_registered_formula=s70,
+            H2_identical_to_registered=bool(np.isclose(out["H2"]["U"], h2_0["U"]) and
+                                            np.isclose(out["H2"]["p"], h2_0["p"]) and
+                                            out["H2"]["group_A_included"] == h2_0["group_A_included"] and
+                                            out["H2"]["group_B_included"] == h2_0["group_B_included"]),
+        )
     out["agrees_with_region_summary_json"] = bool(
         out["H1"]["supported"] == stored["H1_supported"]
         and out["H1"]["n_significant"] == stored["n_significant"]
         and np.isclose(out["H2"]["p"], stored["H2"]["p"]) and np.isclose(out["H2"]["U"], stored["H2"]["U"]))
-    (C.RESULTS / "h1_h2_summary.json").write_text(json.dumps(out, indent=2))
+    (C.RESULTS / f"h1_h2_summary{suf}.json").write_text(json.dumps(out, indent=2))
     print(json.dumps({k: (v if k != "H1" and k != "S7_k4_next_to_H1" else
                           {x: v[x] for x in ("n_regions_tested", "n_significant", "significant_regions", "min_q",
                                              "supported", "any_region_q_below_0.05", "check_p_region_max_abs_diff",
                                              "check_q_fdr_max_abs_diff")
                            if x in v})
-                      for k, v in out.items() if k not in ("source", "prereg", "note_rounding")}, indent=2))
+                      for k, v in out.items() if k not in ("source", "prereg", "note_rounding", "H1_registered_formula",
+                                                         "S7_k4_registered_formula")}, indent=2))
 
 
 if __name__ == "__main__":
