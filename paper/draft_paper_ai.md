@@ -6,7 +6,7 @@
 > (1) check that venue's rules on AI-written text and disclose AI use as it requires;
 > (2) make sure you understand and can defend every sentence, and rewrite the text in your own words;
 > (3) check every number against `paper/numbers_provenance.md` and the result files it names.
-> All 14 references were checked against Crossref, DataCite or the publisher's page on 15 December 2026. For reference [13] only the bibliographic record could be confirmed, not the abstract, so it is cited for its topic only. "Confirmatory" means pre-registered (commit 14f3621, 7 December 2026) or fixed in a dated amendment before the analysis ran. "Exploratory" means chosen or interpreted after seeing results. Figures 3 and 4 are placeholders for files that are being made separately.
+> All 14 references were checked against Crossref, DataCite or the publisher's page on 15 December 2026. For reference [13] only the bibliographic record could be confirmed, not the abstract, so it is cited for its topic only. "Confirmatory" means pre-registered (commit 14f3621, 7 December 2026) or fixed in a dated amendment before the analysis ran. "Exploratory" means chosen or interpreted after seeing results.
 
 **Abstract.** Mice doing perceptual decision tasks switch between hidden strategies. A hidden Markov model with a choice model in each state (GLM-HMM) can infer these states from behaviour alone. Here we asked whether pre-stimulus activity in individual brain regions predicts the GLM-HMM engagement state across the International Brain Laboratory (IBL) Brain-Wide Map, after controlling for the block prior and movement. We also asked whether the region ranking replicates in an independent dataset (Steinmetz et al., 2019). Hypotheses, decoder, null distribution and tests were pre-registered before any neural data were related to the labels. In each region and session, an L2-regularised logistic decoder was trained on pre-stimulus spike counts ([−0.4, −0.1] s before stimulus onset), with block prior, wheel speed and whisker motion energy regressed out. Each result was compared with a session-permutation null that keeps the slow time structure of the labels. In the primary IBL analysis (342 sessions, 118 mice, 168 regions), no region passed false-discovery-rate correction (smallest q = 0.18; H1 not supported). In the pre-registered four-state sensitivity analysis, which separates "engaged but block-biased" trials from disengaged ones, one region passed: the mediodorsal thalamus (MD; 9 sessions, q = 0.009). Effect sizes in midbrain/frontal regions were no larger than in primary sensory cortex (Mann–Whitney p = 0.63; H2 not supported). IBL and Steinmetz region effects did not correlate positively (Spearman ρ = −0.20 over 24 shared regions, p = 0.83; H3 not supported). Across all 16 replication variants, ρ ranged from −0.58 to +0.16 (all p ≥ 0.28). The dorsal retrosplenial cortex was the most consistent region: it ranked first in the primary analysis and passed correction in 4 of 10 sensitivity analyses, but not in the primary one. We also report a property of the pre-registered aggregation rule that biases it against well-sampled regions. Our results do not support a robust, replicable region-level map of pre-stimulus engagement signals once block prior, movement and slow drift are controlled.
 
@@ -153,9 +153,9 @@ With 39 sessions from 10 mice, the donor rule leaves few donors in Steinmetz (me
 | NOD | 4 | 2.22 | 0.238 | 0.101 | – | – | – |
 | MD | 14 | 1.91 | 0.238 | 0.054 | 9 | **0.009** | 0.146 |
 
-![Figure 3 (placeholder)](../results/figures/brainmap_engagement.png)
+![Figure 3](../results/figures/brainmap_engagement.png)
 
-**Figure 3 (placeholder; made separately, T3.3).** Brain map of region effect sizes (real AUC − median null AUC) in the primary IBL analysis. *Caption to be checked against the final figure.*
+**Figure 3.** Brain map of region effect sizes (mean over sessions of real AUC − median session-permutation null AUC) on a Swanson flatmap, Beryl regions, block prior and movement regressed out. (A) Primary K = 3 analysis: 168 regions tested, none with q < 0.05; the six highest-z regions are labelled (smallest q = 0.18). (B) S7, K = 4, reported next to H1: 127 regions tested; one, MD, has q < 0.05 (q = 0.009, 9 sessions). Grey: not tested. (C) K = 3 vs K = 4 effects for the 125 regions in both (Spearman ρ = 0.44); the two analyses share neurons and partly overlapping labels, so they are not independent.
 
 ### 3.2 A property of the pre-registered aggregation: z = −∞
 
@@ -233,9 +233,9 @@ Twelve Group-A and eight Group-B regions passed inclusion. Their median effects 
 | S9 (donor) | additional | 24 | −0.076 | 0.648 | 16 | −0.041 | 0.570 |
 | S3 (donor) | additional | 24 | 0.046 | 0.407 | 16 | 0.156 | 0.281 |
 
-![Figure 4 (placeholder)](../results/figures/h3_ibl_vs_steinmetz.png)
+![Figure 4](../results/figures/h3_ibl_vs_steinmetz.png)
 
-**Figure 4 (placeholder; made separately, T4.2).** IBL vs Steinmetz region effect sizes over shared regions (confirmatory H3 set). *Caption to be checked against the final figure.*
+**Figure 4.** IBL vs Steinmetz region effect sizes. (A) Confirmatory H3 set, 16 Beryl regions plus 8 A10 pooled labels (*): ρ = −0.20, one-sided permutation p = 0.83. (B) Beryl regions only: ρ = −0.13, p = 0.69, 16 regions. (C) ρ for all eight Steinmetz analyses, fine + pooled and Beryl-only; none is positive and significant. Pooled labels share units with their Beryl children, so panel A points are not independent.
 
 ## 4. Discussion
 
