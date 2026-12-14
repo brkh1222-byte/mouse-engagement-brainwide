@@ -123,3 +123,23 @@ Every change to PROPOSAL.md / TASKS.md or to the planned method, with date and r
       * The Steinmetz data were streamed from the DANDI draft version.
       * No mentor is recorded in amendments.md yet.
     * TASKS T5.1 ticked. T3.3 and T4.2 figures are being made on another branch and are referenced as placeholders.
+
+## 2026-12-15 (Claude; figures, H1/H2 record, post-hoc checks; no new decoding)
+
+42. **Figures, the H1/H2 record and exploratory checks.** Everything uses only committed result files. No decoder was run, no data were downloaded (except iblatlas's ~0.8 MB Swanson flatmap files), and prereg.md was not touched. Python: the `.venv` of the Desktop copy (`research-plan` branch; Python 3.11.17, iblatlas 1.3.1, matplotlib 3.11.2); only its packages were used, not its code or results.
+    * **H1/H2** (`src/h1_h2.py` → `results/h1_h2_summary.json`): recomputed from `results/region_effects.csv` as prereg §7 specifies. The script checks that the result matches `region_summary.json`.
+      * H1 not supported: 0 of 168 regions with q < 0.05; smallest q = 0.18.
+      * H2 not supported: U = 44, one-sided p = 0.63, n_A = 12, n_B = 8. ORBm and ORBvl (2 sessions each) and SSp-n (1 session) are not tested.
+      * S7 next to H1: MD, q = 0.009.
+    * **Figures** (colour-blind-safe; every colour also has text or marker shape):
+      * `results/figures/brainmap_engagement.png` (`src/plot_brainmap.py`; T3.3): K=3 and K=4 Swanson maps plus a K=3 vs K=4 scatter (ρ = 0.44, 125 regions).
+      * `results/figures/h3_ibl_vs_steinmetz.png` (`src/plot_h3.py`; T4.2).
+      * `results/figures/sensitivity_overview.png` (`src/plot_sensitivity.py`).
+      * Shared style in `src/plot_style.py`.
+    * **Problem found: the "−inf veto".**
+      * A session whose real AUC is at or below every null AUC gets p = 1, and Φ⁻¹(0) = −∞ then forces its region to p_region = 1.
+      * IBL primary: 26 of 168 tested regions are affected, among them MRN, CA1, CP, DG, VISp and PAG. Steinmetz ST_primary: 13 of 24.
+      * This follows the prereg formula literally. A mid-p fix would be a deviation for the student to decide (notes/next_steps.md §2a). Nothing was changed.
+    * **Exploratory, post-hoc** (`src/exploratory_posthoc.py` → `results/exploratory/posthoc_checks.json`; seconds of CPU): veto audit, a region t-test (0 regions at q < 0.05 in the primary analysis), Steinmetz donor resolution, an H3 reliability/attenuation ceiling (≈ 0), within-IBL stability, H3 with other IBL label sets, and H3 power. The findings and the proposed follow-ups (not run) are in `notes/next_steps.md`.
+    * **Notes:** TASKS.md was ticked (T1.4, T2.1, T2.2, T3.2, T3.3, T4.1/T4.1b, T4.2). methods_explained.md has new §10–12 and an A10 update note in §9.
+    * **Wording to correct (left as written):** #34 "348 sessions" vs 344 done / 342 aggregated in `results/decode/primary/sessions.csv`. #40: 5 of 23 ST_primary sessions were skipped (no donor), and 18 were analysed.
