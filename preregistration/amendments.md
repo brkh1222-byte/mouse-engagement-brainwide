@@ -140,3 +140,17 @@ A11. **Clarifications for the Steinmetz analysis (H3, S2, S8), decided under the
       * Spearman ρ with a one-sided permutation test (10,000 permutations of region labels, seed `RANDOM_SEED`).
       * The confirmatory H3 uses fine and pooled regions together. As A10-list requires, the same test is also reported on Beryl regions only. Fewer than 8 shared regions → descriptive only (§7).
       * S2 and S8 repeat H3 with the Steinmetz effects from those analyses.
+
+## 2026-12-14: simulated-label null for Steinmetz (decided by the student; written before any Steinmetz decode was run)
+
+A12. **Addition (does not replace the pre-registered null).**
+    * **Problem found before any Steinmetz decode:** with 39 sessions from 10 mice, the §7 donor rule leaves few donors per session (behaviour-only count over qualifying sessions): primary rule median 2 (min 0, max 5); S8 median 8 (0–16); S2 median 1 (0–3). The smallest possible session p is then about 0.33 (S2: 0.5). The effect sizes (real AUC − median null AUC) rest on 1–2 null decodes.
+    * **Decision (the student, 2026-12-14):** the donor-null analyses (`ST_primary`, `ST_S8`, `ST_S2`) run exactly as pre-registered and stay **the confirmatory Steinmetz results**, H3 included. Next to them, the same analyses are run with a simulated-label null (`ST_primary_pseudo`, `ST_S8_pseudo`, `ST_S2_pseudo`), in the same way as IBL S6 (A9). Both are reported, with the donor counts.
+    * **Simulated-label null:**
+      * Each mouse's own 3-choice GLM-HMM is run forward on the session's real stimuli, 200 qualifying sequences per session (at most 2,000 drawn; seeded per session).
+      * Hidden states follow the Markov chain. Choices are drawn from the state's softmax model. prev_choice and wsls come from the simulated choices and simulated feedback. The reward rule is: L > R → left; R > L → right; both zero → no-go; equal non-zero → left/right rewarded with p = 0.5, no-go not rewarded. On real data this rule reproduces feedback on 100% of the 9,378 determined trials; on the 672 equal non-zero trials, 52.9% of left/right choices were rewarded and no-go never was.
+      * The simulated choices are labelled like the real ones: posteriors from the same mouse model, same rule. For S2, the miss-run rule is applied to the simulated choices, while the *real* `included == False` cut-off is kept. That makes the null share real label information, so it is conservative.
+      * Sequences that do not meet 20/20 on the target's usable trials are discarded.
+    * **Per-mouse parameters:** steinmetz.py had not saved the weights. `src/steinmetz_refit_params.py` repeats the original fit (same code, seed and order of random draws) and writes `results/steinmetz_glmhmm_params.npz`. The refitted models reproduce the stored posteriors exactly (max difference 0 in all 39 sessions). The saved initial-state distribution is used, so A9's stationary-distribution approximation is not needed.
+    * **Behaviour-only check of the simulator** (200 simulations per session, all 39 sessions): mean no-go rate real 0.343 vs simulated 0.334; accuracy on determined trials 0.697 vs 0.700.
+    * **Everything else** (trials, labels, covariates, regions incl. A10 pools, decoder, p-value, Stouffer, Steinmetz FDR, H3 test) is as in A11.
