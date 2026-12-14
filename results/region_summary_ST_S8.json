@@ -1,0 +1,22 @@
+{
+  "analysis": "ST_S8",
+  "n_sessions": 31,
+  "n_pairs": 309,
+  "n_regions_any": 64,
+  "n_regions_included": 34,
+  "n_significant": 0,
+  "significant_regions": [],
+  "H1_supported": false,
+  "H2": {
+    "U": 2.0,
+    "p": 0.7142857142857142,
+    "n_A": 6,
+    "n_B": 1,
+    "median_A": 0.07029548576820521,
+    "median_B": 0.08859172667934172,
+    "supported": false
+  },
+  "mean_pair_auc": 0.7150136016865054,
+  "mean_pair_null_median": 0.6206686831369784,
+  "mean_pair_effect": 0.09434491854952705
+}

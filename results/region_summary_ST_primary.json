@@ -1,0 +1,22 @@
+{
+  "analysis": "ST_primary",
+  "n_sessions": 18,
+  "n_pairs": 176,
+  "n_regions_any": 49,
+  "n_regions_included": 24,
+  "n_significant": 0,
+  "significant_regions": [],
+  "H1_supported": false,
+  "H2": {
+    "U": 0.0,
+    "p": 1.0,
+    "n_A": 5,
+    "n_B": 1,
+    "median_A": 0.048642961701744224,
+    "median_B": 0.1325273879759283,
+    "supported": false
+  },
+  "mean_pair_auc": 0.7609673276349153,
+  "mean_pair_null_median": 0.6816206431934995,
+  "mean_pair_effect": 0.07934668444141586
+}

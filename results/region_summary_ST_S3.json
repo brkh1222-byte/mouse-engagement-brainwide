@@ -1,0 +1,22 @@
+{
+  "analysis": "ST_S3",
+  "n_sessions": 18,
+  "n_pairs": 176,
+  "n_regions_any": 49,
+  "n_regions_included": 24,
+  "n_significant": 0,
+  "significant_regions": [],
+  "H1_supported": false,
+  "H2": {
+    "U": 5.0,
+    "p": 0.16666666666666666,
+    "n_A": 5,
+    "n_B": 1,
+    "median_A": 0.01905150317085193,
+    "median_B": 0.010889326659216261,
+    "supported": false
+  },
+  "mean_pair_auc": 0.5984125456952298,
+  "mean_pair_null_median": 0.5708797024948736,
+  "mean_pair_effect": 0.027532843200356073
+}

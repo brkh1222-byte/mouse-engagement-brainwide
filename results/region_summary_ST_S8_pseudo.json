@@ -1,0 +1,36 @@
+{
+  "analysis": "ST_S8_pseudo",
+  "n_sessions": 32,
+  "n_pairs": 323,
+  "n_regions_any": 65,
+  "n_regions_included": 36,
+  "n_significant": 13,
+  "significant_regions": [
+    "pool:TH",
+    "LGd",
+    "pool:CA",
+    "MOs",
+    "pool:LS",
+    "CA1",
+    "VPL",
+    "pool:MB",
+    "VISl",
+    "SCs",
+    "MRN",
+    "CA3",
+    "POST"
+  ],
+  "H1_supported": true,
+  "H2": {
+    "U": 4.0,
+    "p": 0.42857142857142855,
+    "n_A": 6,
+    "n_B": 1,
+    "median_A": 0.05875777726835241,
+    "median_B": 0.04373349945824073,
+    "supported": false
+  },
+  "mean_pair_auc": 0.7108757919682525,
+  "mean_pair_null_median": 0.6480605549861376,
+  "mean_pair_effect": 0.06281523698211498
+}
