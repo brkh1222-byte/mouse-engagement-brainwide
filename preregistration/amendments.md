@@ -154,3 +154,100 @@ A12. **Addition (does not replace the pre-registered null).**
     * **Per-mouse parameters:** steinmetz.py had not saved the weights. `src/steinmetz_refit_params.py` repeats the original fit (same code, seed and order of random draws) and writes `results/steinmetz_glmhmm_params.npz`. The refitted models reproduce the stored posteriors exactly (max difference 0 in all 39 sessions). The saved initial-state distribution is used, so A9's stationary-distribution approximation is not needed.
     * **Behaviour-only check of the simulator** (200 simulations per session, all 39 sessions): mean no-go rate real 0.343 vs simulated 0.334; accuracy on determined trials 0.697 vs 0.700.
     * **Everything else** (trials, labels, covariates, regions incl. A10 pools, decoder, p-value, Stouffer, Steinmetz FDR, H3 test) is as in A11.
+
+## 2026-12-15: mid-p session p-values for the Stouffer step (post-hoc correction of a formula defect; written before any corrected aggregation was computed)
+
+A13. **Deviation (changes the session p-value of §7; everything else unchanged).**
+    * **Timing, stated honestly.** This amendment is written **after** the registered results were
+      seen: H1 not supported (0 of 168 IBL regions with q < 0.05, smallest q 0.181), H2 and H3 not
+      supported, S7 MD q = 0.009, and the exploratory checks of plan_changes #41–42
+      (`results/exploratory/posthoc_checks.json`), which include a per-region t-test on session
+      effects (0 regions with q < 0.05 in primary; smallest q 0.07, CP). The defect below was found
+      while drafting and plotting those results. It is therefore a **post-hoc correction**. It is
+      not a change chosen for its result: the corrected aggregation has **not** been computed for
+      any analysis when this is committed (the per-pair null files it needs are on iMac A and are not
+      on this machine), and its outcome is unknown to the student and to Claude.
+    * **The defect.** §7 sets the session p = (1 + #{null AUC ≥ real AUC}) / (1 + n_null) and the
+      region z = Σ Φ⁻¹(1 − p_s) / √n. When the real AUC is at or below every null AUC, p_s = 1 and
+      Φ⁻¹(0) = −∞. One such session then sets the region's z to −∞ (p_region = 1, q = 1), however
+      the region's other sessions behave. This is a property of the formula, not of the data: with
+      n_null donors and no true effect, each session has probability about 1/(n_null + 1) of p = 1,
+      so the chance of a veto grows with the number of sessions. It hits the best-sampled regions:
+      26 of 168 primary IBL regions (MRN 74 sessions, CA1 67, CP 49, DG 48, CA3 33, PAG 30, …),
+      17–27 regions in every other IBL analysis, and 13 of 24 regions in ST_primary (where sessions
+      have 1–5 donors). The prereg's intention ("Stouffer z across sessions", one-sided) cannot be
+      met by a statistic that is −∞ for a region because of one session.
+    * **The fix: Lancaster's mid-p.** For each region × session with n_null ≥ 1:
+
+      p_mid = ( #{null AUC > real AUC} + 0.5 · #{null AUC = real AUC} + 0.5 ) / ( n_null + 1 )
+
+      * Read as a permutation p-value, the registered p counts the real AUC itself as one of the
+        n_null + 1 values and asks "what fraction are ≥ the real one". The mid-p counts values that
+        are strictly larger in full and values that are exactly equal (the real one itself, and any
+        exact ties) by half. This is the standard mid-p correction for discrete p-values
+        (Lancaster, H. O. 1961, "Significance tests in discrete distributions", *Journal of the
+        American Statistical Association* 56, 223–234; citation checked against zbMATH and
+        reference lists on 2026-12-15, the issue number is not yet checked).
+      * It always lies strictly between 0 and 1: smallest 0.5/(n_null + 1), largest
+        (n_null + 0.5)/(n_null + 1). So Φ⁻¹(1 − p_mid) is always finite and no session can veto a
+        region.
+      * With no true effect and no ties, p_mid takes the values 0.5/(n+1), 1.5/(n+1), …,
+        (n+0.5)/(n+1) with equal probability. That set is symmetric around 0.5, so the session z has
+        mean exactly 0, as Stouffer's method assumes. (The registered p has mean (n+2)/(2(n+1)) > 0.5.)
+      * The discrete session z has variance slightly below 1 (strongly so when n_null is 1–2, e.g.
+        Steinmetz donor nulls: with 1 donor the session z is ±0.67). The Stouffer test is therefore
+        somewhat conservative, never anti-conservative, under this correction. Low-donor Steinmetz
+        analyses remain weak tests.
+      * The registered p and p_mid differ only by 0.5/(n_null + 1) when there are no exact ties
+        (p_mid = p − 0.5/(n_null + 1)). For n_null = 200 that is 0.0025.
+    * **Alternatives considered and rejected:**
+      * Dropping sessions with p = 1: removes exactly the sessions that count against an effect, so
+        it is biased towards significance.
+      * Ad-hoc shrinkage such as (1 + #≥)/(2 + n_null): avoids −∞ but has no standard justification
+        and keeps the upward bias of the registered p.
+      * Another combination rule (Fisher, mean z, a t-test of effects): changes more than the defect
+        requires. The t-test has already been looked at (exploratory), so it must not become primary.
+    * **Unchanged (identical to §7, A6, A10, A11):** pairs with n_null = 0 are excluded; the ≥ 3
+      session inclusion rule; Stouffer's formula (one-sided, unweighted); p_region = 1 − Φ(z);
+      BH-FDR at q = 0.05 over included regions, with the same families (IBL per analysis; Steinmetz
+      separate); the H1 rule (≥ 1 IBL region with q < 0.05); region effect sizes; H2; H3. Ties are
+      compared with exact equality, as the registered "≥" is. Null AUCs that are NaN (none are
+      expected) are treated as in the registered formula (they count in n_null but are never > or
+      = the real AUC), and their number is reported. A NaN real AUC stops the run.
+    * **Status (decided by the student, conveyed by the coordinator on 2026-12-15):**
+      * The A13 (mid-p) aggregation is the **primary** analysis for **H1** and for **every FDR-based
+        result**: all IBL sensitivity analyses (S1, S3, S4 0.7 and 0.9, S5 left and right, S6, S7,
+        S9, S10), A10_pooled and all Steinmetz analyses (ST_primary, ST_S8, ST_S2, their `_pseudo`
+        versions, ST_S9, ST_S3). This replaces the earlier suggestion in `notes/next_steps.md` §2a
+        that the registered result stays primary.
+      * The registered-formula results are **always reported alongside** (same tables and figures,
+        or directly next to them), with the number of vetoed regions.
+      * The paper must call A13 a post-hoc correction made after the results were seen, and give
+        both H1 outcomes. If they disagree, both are stated, and neither is hidden.
+      * **H2 and H3 are unchanged.** They use region effect sizes and the inclusion flag, which do not
+        depend on the session p. The driver checks this (below); if any of their inputs differed,
+        H3 would be recomputed and reported as an A13 variant next to the registered one.
+    * **Procedure, fixed now:**
+      * Code: `src/aggregate.py --p-method a13_midp` (the default stays the registered formula, so the
+        committed outputs remain reproducible). The mid-p is computed from the per-pair null AUCs in
+        `<eid>_null.npz` and the real AUC in `<eid>.parquet`.
+      * Driver: `src/run_a13.py`. Before any corrected aggregation it checks, for every analysis,
+        that (a) the copied per-session files cover exactly the sessions marked done in the committed
+        `results/decode/<analysis>/sessions.csv`, (b) the registered p recomputed from the null `.npz`
+        files equals the p stored in the `.parquet` files, and (c) the registered aggregation of the
+        copied files reproduces the committed `results/region_effects*.csv` (every cell, as written
+        at 6 significant digits). If any check fails, it stops without writing A13 outputs.
+      * **Outputs to be regenerated (new files; no committed file is overwritten):**
+        * `results/region_effects_A13.csv`, `results/region_summary_A13.json` (IBL primary);
+        * `results/region_effects_<a>_A13.csv`, `results/region_summary_<a>_A13.json` for
+          a ∈ {S1_block_labels, S3_trialnum_pupil, S4_thr07, S4_thr09, S5_left, S5_right,
+          S6_pseudo_null, S7_k4, S9_right_me_licks, S10_wheel_only, A10_pooled, ST_primary, ST_S8,
+          ST_S2, ST_primary_pseudo, ST_S8_pseudo, ST_S2_pseudo, ST_S9, ST_S3};
+        * `results/h1_h2_summary_A13.json` (H1 under A13, registered H1 next to it, H2 recomputed
+          and checked to be unchanged, S7 next to H1);
+        * `results/a13_comparison.csv` and `results/a13_run_report.json` (per analysis: regions
+          tested, vetoed under the registered formula, significant under each formula, the
+          verification results, and whether the H3 inputs changed);
+        * `results/h3_summary_A13.json` and `results/h3_pairs_A13.csv` only if an H3 input changed;
+        * `results/figures/brainmap_engagement_A13.png` and
+          `results/figures/sensitivity_overview_A13.png`.
