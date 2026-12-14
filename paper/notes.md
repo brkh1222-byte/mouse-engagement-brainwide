@@ -149,3 +149,30 @@ counts, H2 exact p, z = −inf counts) come from `paper/verify_results.py` → `
 - TASKS.md: T1.4, T2.1, T2.2, T3.2, T4.1b and T4.2 still show as open although done. README status still says "Proposal stage". The student should update them.
 - Decide whether to add an amendment about the z = −inf property (exploratory re-aggregation on iMac A).
 - Before submission, re-run the competition check (the `2026_Q2_Melin_et_al` tag).
+
+## 7. Preprint conversion (paper/main.tex, 2026-12-15)
+- Every result number in `paper/main.tex` is a macro written by `paper/fill_results.py` into
+  `paper/results_macros.tex` from the files in `results/` (same sources as `numbers_provenance.md`).
+  Re-run `python3 paper/fill_results.py` after any change to `results/`; it also rewrites
+  `paper/biorxiv_abstract.txt` from the LaTeX abstract.
+- A13 (post-hoc mid-p correction): `fill_results.py` fills the A13 macros only when
+  `results/region_effects_A13.csv`, `results/region_summary_A13.json` and
+  `results/h1_h2_summary_A13.json` all exist (other analyses: `region_effects_A13_<analysis>.csv`).
+  Until then every A13 number prints as "[TBD: A13 pending]". The A13 code path was compile-tested
+  in a scratch copy with invented A13 files (never committed).
+- The mid-p formula in Methods, (#null > real + 0.5·#ties + 0.5)/(1 + n_null), is copied from
+  `notes/next_steps.md` §2a. Check it against the committed text of amendment A13.
+- Ethics wording checked 2026-12-15 against the full texts in Europe PMC:
+  IBL 2025 (PMC12408349, Methods: approvals by the UCL AWERB under Home Office licences, the IACUCs of
+  Princeton, CSHL, UCLA, U. Washington and UC Berkeley, the NYU University Animal Welfare Committee,
+  and DGAV for the Champalimaud Foundation); Steinmetz et al. 2019 (PMC6913580, Methods: "conducted
+  according to the UK Animals Scientific Procedures Act (1986) and under personal and project licenses
+  released by the Home Office following appropriate ethics review").
+- **Correction to the draft:** the DANDI API (2026-12-15) gives the licence of dandiset 000017 as
+  CC-BY-4.0, not CC0 as the draft said. The most recent published version is 0.240329.1926.
+- Figures in `paper/figures/` are made by `paper/make_figures.py` (runs `src/plot_*.py` unchanged,
+  redirects the output; the Steinmetz GLM-HMM and H3 figures get a 2 x 2 panel arrangement for print).
+  They show the same data as `results/figures/`.
+- Numbers in main.tex that are not results (design or registration facts): 699 probe insertions
+  (prereg §2), the smallest attainable Steinmetz session p of about 0.33 (A12), "about a fifth" of
+  Steinmetz units with coarse labels (A10-list), window, thresholds and fold counts (prereg).

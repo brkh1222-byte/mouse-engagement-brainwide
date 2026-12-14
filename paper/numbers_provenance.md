@@ -125,3 +125,13 @@ not from results, and are marked as such. Rounding: 3 decimals unless the source
 - Commit hashes (14f3621 etc.): `git log`.
 - Dates of amendments: `preregistration/amendments.md`.
 - Reference metadata: Crossref / DataCite / JMLR (checked 2026-12-15).
+
+## Preprint (paper/main.tex)
+
+`paper/main.tex` takes every result number from `paper/results_macros.tex`, which
+`paper/fill_results.py` writes from the files listed above (one macro per number; tables as macro rows).
+The script derives the same counts as `verify_results.py` (included regions, q < 0.05, z = −∞, session
+and mouse counts from `results/decode/*/sessions.csv`). Two numbers are new in the preprint and come
+from `results/exploratory/posthoc_checks.json` → E1_minus_inf_veto.primary: the median number of
+sessions of vetoed regions (14.5) and of the other regions (6); and E5 → S7_k4 (ρ = 0.44, n = 125,
+Fig. 3C, also printed in the figure).
