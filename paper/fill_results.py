@@ -520,7 +520,7 @@ if a13_ready:
         put("AthHoneSentence",
             f"no region passed false-discovery-rate correction (smallest $q = {m:.3f}$, {region_list(mr)})")
         put("AthSigDetail", "none")
-    s7p = first_existing("region_effects_A13_S7_k4.csv")
+    s7p = first_existing("region_effects_S7_k4_A13.csv", "region_effects_A13_S7_k4.csv")
     if s7p:
         e7 = effects(path=s7p)
         put("AthSevenNsig", len(sig(e7)))
@@ -531,9 +531,14 @@ if a13_ready:
             put(n, TBD_A13)
     rows13 = []
     labels = dict(IBL_SENS)
-    files = sorted(glob.glob(os.path.join(R, "region_effects_A13_*.csv")))
-    tags = [("primary", a13_eff)] + [(os.path.basename(p)[len("region_effects_A13_"):-4], p) for p in files
-                                     if not p.endswith("_primary.csv")]
+    # src/aggregate.py --p-method a13_midp writes region_effects_<analysis>_A13.csv;
+    # the older guess region_effects_A13_<analysis>.csv is still accepted.
+    tags = [("primary", a13_eff)]
+    for p in sorted(glob.glob(os.path.join(R, "region_effects_*_A13.csv"))):
+        tags.append((os.path.basename(p)[len("region_effects_"):-len("_A13.csv")], p))
+    for p in sorted(glob.glob(os.path.join(R, "region_effects_A13_*.csv"))):
+        if not p.endswith("_primary.csv"):
+            tags.append((os.path.basename(p)[len("region_effects_A13_"):-4], p))
     for tag, p in tags:
         ee = effects(path=p)
         sg13 = sig(ee)
