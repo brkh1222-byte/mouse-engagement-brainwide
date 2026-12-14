@@ -11,6 +11,9 @@ For each Steinmetz analysis:
   * Fewer than 8 shared regions -> reported as underpowered, descriptive only.
 
 Run:  .venv/bin/python src/h3.py [ST_primary ST_S8 ...]   -> results/h3_summary.json, results/h3_pairs.csv
+      .venv/bin/python src/h3.py --a13 [...]  reads the amendment-A13 tables (*_A13.csv) and writes
+      results/h3_summary_A13.json, results/h3_pairs_A13.csv. A13 changes only session p-values, so
+      H3's inputs (effects, inclusion) should not change; src/run_a13.py runs this only if they do.
 """
 from __future__ import annotations
 
@@ -29,9 +32,9 @@ N_PERM = 10_000
 MIN_SHARED = 8
 
 
-def ibl_effects():
-    fine = pd.read_csv(C.RESULTS / "region_effects.csv")
-    pool = pd.read_csv(C.RESULTS / "region_effects_A10_pooled.csv")
+def ibl_effects(suf=""):
+    fine = pd.read_csv(C.RESULTS / f"region_effects{suf}.csv")
+    pool = pd.read_csv(C.RESULTS / f"region_effects_A10_pooled{suf}.csv")
     pool["region"] = "pool:" + pool["region"]
     return pd.concat([fine.assign(pooled=False), pool.assign(pooled=True)], ignore_index=True)
 
@@ -57,20 +60,22 @@ def h3(ibl, st, rng):
 
 
 def main():
-    names = sys.argv[1:] or ["ST_primary", "ST_S8", "ST_S2", "ST_primary_pseudo", "ST_S8_pseudo",
+    args = sys.argv[1:]
+    suf = "_A13" if "--a13" in args else ""
+    names = [x for x in args if x != "--a13"] or ["ST_primary", "ST_S8", "ST_S2", "ST_primary_pseudo", "ST_S8_pseudo",
                              "ST_S2_pseudo", "ST_S9", "ST_S3"]
-    ibl = ibl_effects()
+    ibl = ibl_effects(suf)
     summary, pairs = {}, []
     for a in names:
-        f = C.RESULTS / f"region_effects_{a}.csv"
+        f = C.RESULTS / f"region_effects_{a}{suf}.csv"
         if not f.exists():
             continue
         rng = np.random.default_rng(C.RANDOM_SEED)       # same permutations for every analysis
         summary[a], m = h3(ibl, pd.read_csv(f), rng)
         pairs.append(m.assign(steinmetz_analysis=a))
-    (C.RESULTS / "h3_summary.json").write_text(json.dumps(summary, indent=2))
+    (C.RESULTS / f"h3_summary{suf}.json").write_text(json.dumps(summary, indent=2))
     if pairs:
-        pd.concat(pairs).to_csv(C.RESULTS / "h3_pairs.csv", index=False, float_format="%.6g")
+        pd.concat(pairs).to_csv(C.RESULTS / f"h3_pairs{suf}.csv", index=False, float_format="%.6g")
     print(json.dumps({a: {k: {x: v[x] for x in ("n_shared", "rho", "p_perm_one_sided", "underpowered",
                                                    "supported")} for k, v in s.items()}
                       for a, s in summary.items()}, indent=2))

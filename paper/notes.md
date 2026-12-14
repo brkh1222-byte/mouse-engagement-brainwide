@@ -148,6 +148,7 @@ counts, H2 exact p, z = −inf counts) come from `paper/verify_results.py` → `
 - Figures T3.3 (brain map) and T4.2 (IBL vs Steinmetz scatter) are being made on another branch: `results/figures/brainmap_engagement.png`, `results/figures/h3_ibl_vs_steinmetz.png`.
 - TASKS.md: T1.4, T2.1, T2.2, T3.2, T4.1b and T4.2 still show as open although done. README status still says "Proposal stage". The student should update them.
 - Decide whether to add an amendment about the z = −inf property (exploratory re-aggregation on iMac A).
+  - *Update 2026-12-15:* done as amendment A13 (mid-p; primary for H1 and all FDR results, registered results reported alongside; see plan_changes #43). Code is ready (`src/run_a13.py`); it has not been run, because the per-pair files from iMac A are not on this machine yet.
 - Before submission, re-run the competition check (the `2026_Q2_Melin_et_al` tag).
 
 ## 7. Preprint conversion (paper/main.tex, 2026-12-15)

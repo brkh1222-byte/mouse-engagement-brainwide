@@ -12,7 +12,11 @@ A10_pooled (pooled coarse labels, used only for H3) is not an H1 analysis and is
 
 Inputs:  results/region_effects[_<analysis>].csv, results/region_summary[_<analysis>].json
 Output:  results/figures/sensitivity_overview.png
-Run:     python src/plot_sensitivity.py
+Run:     python src/plot_sensitivity.py [--a13]
+         --a13: amendment A13 version from the *_A13 tables (mid-p session p-values); writes
+         results/figures/sensitivity_overview_A13.png. Panel A then also shows, per analysis, how many
+         regions are significant under the registered formula, and panel B marks cells that the
+         registered formula vetoed (z = -inf).
 """
 from __future__ import annotations
 
@@ -46,8 +50,12 @@ ANALYSES = [  # (file suffix, short label)
 ]
 
 
+A13 = "--a13" in sys.argv[1:]
+SUF = "_A13" if A13 else ""
+
+
 def load(suffix):
-    s = f"_{suffix}" if suffix else ""
+    s = (f"_{suffix}" if suffix else "") + SUF
     reg = pd.read_csv(C.RESULTS / f"region_effects{s}.csv")
     summ = json.loads((C.RESULTS / f"region_summary{s}.json").read_text())
     return reg[reg.included].set_index("region"), summ
@@ -77,7 +85,9 @@ def main():
     for yi, l, nt, ns in zip(y, labels, n_test, n_sig):
         sm = data[l][1]
         h2 = sm.get("H2") or {}
-        ax.text(nt + 3, yi, f"{ns} / {nt} sig.;  {sm['n_sessions']} sessions;  H2 p = {h2.get('p', np.nan):.2f}",
+        extra = (f" (registered {sm['registered_formula']['n_significant']}; "
+                 f"{sm['registered_formula']['n_regions_vetoed']} vetoed)") if A13 else ""
+        ax.text(nt + 3, yi, f"{ns} / {nt} sig.{extra};  {sm['n_sessions']} sessions;  H2 p = {h2.get('p', np.nan):.2f}",
                 va="center", fontsize=7.5, color=S.INK)
     ax.set_yticks(y)
     ax.set_yticklabels(labels)
@@ -102,6 +112,8 @@ def main():
                 ax.add_patch(Rectangle((j, yy), 0.94, 0.9, facecolor=col, edgecolor=S.INK if sig else "white",
                                        lw=1.6 if sig else 0.5))
                 txt = f"q<.05\n{q:.3f}" if sig else f"{q:.2f}"
+                if A13 and np.isneginf(reg.at[r, "stouffer_z_registered"]):
+                    txt += "\nreg: veto"
                 ink = "white" if norm(max(q, 0.005)) < 0.5 else S.INK
                 ax.text(j + 0.47, yy + 0.45, txt, ha="center", va="center", fontsize=6.8, color=ink,
                         fontweight="bold" if sig else "normal")
@@ -129,15 +141,18 @@ def main():
         f"{r} ({len(v)}: {', '.join(v)})" for r, v in counts.items() if len(v) > 1) or "none")
     s5l, s5r = data["S5 50/50 + left blocks"][0], data["S5 50/50 + right blocks"][0]
     s5_both = ", ".join(sorted(set(s5l.index[s5l.significant]) & set(s5r.index[s5r.significant])))
-    a10 = json.loads((C.RESULTS / "region_summary_A10_pooled.json").read_text())
+    a10 = json.loads((C.RESULTS / f"region_summary_A10_pooled{SUF}.json").read_text())
     fig.text(0.01, 0.015,
              f"{counts_text}. S5 on both block sides (A8 rule): {s5_both or 'no region'}. "
              f"Not shown: A10_pooled (13 pooled coarse labels, used only for H3): "
              f"{', '.join(a10['significant_regions']) or 'none'} has q < 0.05 there.\n"
              "Each analysis has its own FDR family and its own set of sessions/trials, so q-values are not directly "
              "comparable across columns.", fontsize=7.5, color=S.INK2)
-    fig.suptitle("IBL sensitivity analyses (prereg §8): which regions survive FDR?", x=0.01, ha="left", fontsize=11)
-    out = C.FIGURES / "sensitivity_overview.png"
+    fig.suptitle("IBL sensitivity analyses (prereg §8): which regions survive FDR?"
+                 + (" Amendment A13 (mid-p session p-values; post-hoc correction of the -inf veto). "
+                    "'reg: veto' = z = -inf under the registered formula." if A13 else ""),
+                 x=0.01, ha="left", fontsize=11 if not A13 else 9.5)
+    out = C.FIGURES / f"sensitivity_overview{SUF}.png"
     fig.savefig(out)
     print(out, sig_regions)
 
