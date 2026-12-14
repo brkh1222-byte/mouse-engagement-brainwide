@@ -1,0 +1,243 @@
+{
+  "source": "results/region_effects.csv (IBL primary); S7 from results/region_effects_S7_k4.csv",
+  "prereg": "preregistration/prereg.md \u00a71, \u00a77 (H1 confirmatory; H2 directional, exploratory)",
+  "H1": {
+    "n_regions_tested": 168,
+    "n_significant": 0,
+    "significant_regions": [],
+    "min_q": 0.18064657482042484,
+    "smallest_q_regions": [
+      {
+        "region": "RSPd",
+        "n_sessions": 16,
+        "stouffer_z": 3.03935,
+        "p_region": 0.0011854461767202731,
+        "q": 0.18064657482042484,
+        "effect": 0.0862689
+      },
+      {
+        "region": "MS",
+        "n_sessions": 3,
+        "stouffer_z": 2.85519,
+        "p_region": 0.002150554462147915,
+        "q": 0.18064657482042484,
+        "effect": 0.200447
+      },
+      {
+        "region": "DCO",
+        "n_sessions": 8,
+        "stouffer_z": 1.85586,
+        "p_region": 0.03173675785780345,
+        "q": 0.2384010069686598,
+        "effect": 0.0729901
+      },
+      {
+        "region": "GRN",
+        "n_sessions": 10,
+        "stouffer_z": 1.86454,
+        "p_region": 0.03112295488952503,
+        "q": 0.2384010069686598,
+        "effect": 0.0621487
+      },
+      {
+        "region": "GU",
+        "n_sessions": 3,
+        "stouffer_z": 1.91388,
+        "p_region": 0.027817745217878748,
+        "q": 0.2384010069686598,
+        "effect": 0.0785067
+      },
+      {
+        "region": "MD",
+        "n_sessions": 14,
+        "stouffer_z": 1.91419,
+        "p_region": 0.02779794151796988,
+        "q": 0.2384010069686598,
+        "effect": 0.0537339
+      },
+      {
+        "region": "SPVO",
+        "n_sessions": 5,
+        "stouffer_z": 1.92599,
+        "p_region": 0.02705281124910969,
+        "q": 0.2384010069686598,
+        "effect": 0.116394
+      },
+      {
+        "region": "SI",
+        "n_sessions": 11,
+        "stouffer_z": 1.93924,
+        "p_region": 0.0262360605261684,
+        "q": 0.2384010069686598,
+        "effect": 0.0684874
+      },
+      {
+        "region": "VAL",
+        "n_sessions": 6,
+        "stouffer_z": 1.97428,
+        "p_region": 0.02417495687585792,
+        "q": 0.2384010069686598,
+        "effect": 0.0836676
+      },
+      {
+        "region": "MDRN",
+        "n_sessions": 5,
+        "stouffer_z": 2.03026,
+        "p_region": 0.021165058915050442,
+        "q": 0.2384010069686598,
+        "effect": 0.074185
+      }
+    ],
+    "supported": false,
+    "check_included_flag_matches": true,
+    "check_p_region_max_abs_diff": 1.2044770411612227e-06,
+    "check_q_fdr_max_abs_diff": 2.7421169369601373e-06
+  },
+  "H2": {
+    "test": "one-sided Mann-Whitney U, effect(Group A) > effect(Group B), included regions only",
+    "U": 44.0,
+    "p": 0.6327538302770501,
+    "alpha": 0.05,
+    "supported": false,
+    "n_A": 12,
+    "n_B": 8,
+    "median_A": 0.0310278,
+    "median_B": 0.03219005,
+    "prob_A_greater": 0.4583333333333333,
+    "group_A_included": {
+      "APN": 0.0360885,
+      "SCm": 0.0238848,
+      "SCs": 0.0512367,
+      "MOp": 0.0325405,
+      "ORBl": 0.0604244,
+      "MOs": 0.025557,
+      "ACAd": 0.027145,
+      "ACAv": 0.0323817,
+      "ILA": 0.0125927,
+      "MRN": 0.0267229,
+      "PAG": 0.0367191,
+      "PL": 0.0296739
+    },
+    "group_B_included": {
+      "SSp-ll": 0.069917,
+      "SSp-m": 0.0592983,
+      "SSp-ul": 0.0325407,
+      "AUDp": 0.0286953,
+      "SSp-bfd": -0.0117846,
+      "SSp-tr": 0.0318394,
+      "SSp-un": -0.0239139,
+      "VISp": 0.0490895
+    },
+    "group_A_not_included": [
+      "ORBm",
+      "ORBvl"
+    ],
+    "group_B_not_included": [
+      "SSp-n"
+    ],
+    "group_A_not_included_n_sessions": {
+      "ORBm": 2,
+      "ORBvl": 2
+    },
+    "group_B_not_included_n_sessions": {
+      "SSp-n": 1
+    }
+  },
+  "S7_k4_next_to_H1": {
+    "n_regions_tested": 127,
+    "n_significant": 1,
+    "significant_regions": [
+      "MD"
+    ],
+    "min_q": 0.009014393484290683,
+    "smallest_q_regions": [
+      {
+        "region": "MD",
+        "n_sessions": 9,
+        "stouffer_z": 3.80473,
+        "p_region": 7.097947625425734e-05,
+        "q": 0.009014393484290683,
+        "effect": 0.146126
+      },
+      {
+        "region": "PoT",
+        "n_sessions": 6,
+        "stouffer_z": 2.67581,
+        "p_region": 0.00372744471361115,
+        "q": 0.13265032572931154,
+        "effect": 0.132871
+      },
+      {
+        "region": "SSp-tr",
+        "n_sessions": 3,
+        "stouffer_z": 2.62843,
+        "p_region": 0.004289000396353204,
+        "q": 0.13265032572931154,
+        "effect": 0.177296
+      },
+      {
+        "region": "PYR",
+        "n_sessions": 5,
+        "stouffer_z": 2.4892,
+        "p_region": 0.00640154599868213,
+        "q": 0.13265032572931154,
+        "effect": 0.151192
+      },
+      {
+        "region": "CA3",
+        "n_sessions": 19,
+        "stouffer_z": 2.40493,
+        "p_region": 0.008087781921258695,
+        "q": 0.13265032572931154,
+        "effect": 0.0697805
+      },
+      {
+        "region": "SPVO",
+        "n_sessions": 5,
+        "stouffer_z": 2.40318,
+        "p_region": 0.008126592502508814,
+        "q": 0.13265032572931154,
+        "effect": 0.145929
+      },
+      {
+        "region": "VM",
+        "n_sessions": 5,
+        "stouffer_z": 2.39386,
+        "p_region": 0.008336055579665163,
+        "q": 0.13265032572931154,
+        "effect": 0.109096
+      },
+      {
+        "region": "LD",
+        "n_sessions": 5,
+        "stouffer_z": 2.35862,
+        "p_region": 0.00917151408272984,
+        "q": 0.13265032572931154,
+        "effect": 0.137877
+      },
+      {
+        "region": "VISa",
+        "n_sessions": 14,
+        "stouffer_z": 2.34693,
+        "p_region": 0.00946440529358521,
+        "q": 0.13265032572931154,
+        "effect": 0.0860219
+      },
+      {
+        "region": "RSPagl",
+        "n_sessions": 9,
+        "stouffer_z": 2.30997,
+        "p_region": 0.010444907537741067,
+        "q": 0.13265032572931154,
+        "effect": 0.102908
+      }
+    ],
+    "check_included_flag_matches": true,
+    "check_p_region_max_abs_diff": 1.290743017606788e-06,
+    "check_q_fdr_max_abs_diff": 2.468067239053129e-06,
+    "any_region_q_below_0.05": true,
+    "note": "sensitivity analysis (prereg \u00a73, \u00a78); not a test of H1"
+  },
+  "note_rounding": "check_* differences of ~1e-6 come from the 6-significant-digit rounding of stouffer_z/p_region/q_fdr in the CSV, not from a different computation.",
+  "agrees_with_region_summary_json": true
+}
