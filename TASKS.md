@@ -48,4 +48,5 @@ Work top to bottom. Tick boxes as tasks complete. Read PROPOSAL.md and CLAUDE.md
   *Done:* correlation 2026-12-14 (`src/h3.py` → `results/h3_summary.json`; H3 not supported, ρ = −0.20, p = 0.83, 24 shared regions); figure 2026-12-15 (`src/plot_h3.py` → `results/figures/h3_ibl_vs_steinmetz.png`).
 
 ## Phase 5: Write-up
-- [ ] **T5.1** Write `paper/notes.md` with bullet results and deviations from the pre-registration. **The student writes the paper text personally.**
+- [x] **T5.1** Write `paper/notes.md` with bullet results and deviations from the pre-registration. **The student writes the paper text personally.**
+  *Status 2026-12-15:* `paper/notes.md` written (bullet results: confirmatory, amendments, exploratory, deviations, issues found). H1 not supported (0/168 regions q < 0.05; S7 K=4: MD q = 0.009), H2 not supported (p = 0.633), H3 not supported (ρ = −0.20, p = 0.83). At the student's explicit request an **AI-drafted** manuscript was also made (`paper/draft_paper_ai.md` / `.html`, labelled as AI-drafted, with an AI-use statement), plus `paper/numbers_provenance.md` and `paper/verify_results.py`. The student must check, understand and rewrite it in their own words before any submission. Figures T3.3/T4.2 are referenced as placeholders (made on another branch).

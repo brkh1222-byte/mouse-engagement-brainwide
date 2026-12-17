@@ -1,7 +1,7 @@
 """Amendment A13 driver: re-aggregate every IBL and Steinmetz analysis with mid-p session p-values.
 
 What it does, in order (see preregistration/amendments.md, A13):
-  1. Checks that the decode folder holds every analysis (default /Users/berkh/research/mouse-incoming/decode,
+  1. Checks that the decode folder holds every analysis (default results/decode,
      a copy of iMac A's results/decode/<analysis>/<eid>.parquet + <eid>_null.npz).
   2. Verification, for every analysis, before any A13 output is written:
        a. the .parquet files cover exactly the sessions marked "done" in the committed
@@ -40,7 +40,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import aggregate as A  # noqa: E402
 import config as C  # noqa: E402
 
-DEFAULT_DECODE = Path("/Users/berkh/research/mouse-incoming/decode")
+DEFAULT_DECODE = C.RESULTS / "decode"  # unpack first: tar -xzf results/decode_per_session.tar.gz -C results
 IBL = ["primary", "S1_block_labels", "S3_trialnum_pupil", "S4_thr07", "S4_thr09", "S5_left", "S5_right",
        "S6_pseudo_null", "S7_k4", "S9_right_me_licks", "S10_wheel_only", "A10_pooled"]
 STEINMETZ = ["ST_primary", "ST_S8", "ST_S2", "ST_primary_pseudo", "ST_S8_pseudo", "ST_S2_pseudo", "ST_S9", "ST_S3"]
@@ -150,7 +150,7 @@ def main():
         die(f"analyses missing or empty in {dd}: {missing}")
 
     # ---- 2. verification (everything in memory; nothing written yet)
-    report = dict(started=t0, decode_dir=str(dd), git_head=git_head(), verification={}, analyses={})
+    report = dict(started=t0, decode_dir=os.path.relpath(dd, C.RESULTS.parent), git_head=git_head(), verification={}, analyses={})
     results = {}
     failures = []
     for x in ALL:

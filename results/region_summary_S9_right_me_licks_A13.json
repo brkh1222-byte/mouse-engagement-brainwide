@@ -1,0 +1,62 @@
+{
+  "analysis": "S9_right_me_licks",
+  "n_sessions": 336,
+  "n_pairs": 1841,
+  "n_regions_any": 232,
+  "n_regions_included": 167,
+  "n_significant": 2,
+  "significant_regions": [
+    "RSPd",
+    "CP"
+  ],
+  "H1_supported": true,
+  "H2": {
+    "U": 39.0,
+    "p": 0.7636659522108438,
+    "n_A": 12,
+    "n_B": 8,
+    "median_A": 0.02947594557070623,
+    "median_B": 0.03697357525306323,
+    "supported": false
+  },
+  "mean_pair_auc": 0.6651366180937869,
+  "mean_pair_null_median": 0.6346214740680483,
+  "mean_pair_effect": 0.030515144025738572,
+  "p_method": "a13_midp (amendment A13: (#null > real + 0.5 #ties + 0.5) / (n_null + 1))",
+  "registered_formula": {
+    "n_significant": 0,
+    "significant_regions": [],
+    "n_regions_vetoed": 26,
+    "vetoed_regions": [
+      "CP",
+      "LSr",
+      "MRN",
+      "PAG",
+      "PIR",
+      "VISl",
+      "VISa",
+      "RSPagl",
+      "DG",
+      "CA3",
+      "PL",
+      "SSp-tr",
+      "ProS",
+      "CA1",
+      "BMA",
+      "LGd",
+      "VISpm",
+      "SSp-bfd",
+      "PARN",
+      "SSp-un",
+      "VPL",
+      "LSc",
+      "CEA",
+      "COAp",
+      "CENT3",
+      "ENTl"
+    ]
+  },
+  "n_pairs_p1_registered": 32,
+  "n_null_auc_nan": 0,
+  "check_registered_p_from_npz_equals_stored": true
+}

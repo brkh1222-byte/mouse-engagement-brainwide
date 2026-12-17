@@ -60,11 +60,11 @@ def panel_text(d, title):
     lines = [f"{title}: {len(d)} regions tested, {len(sig)} with q < 0.05 (BH-FDR)"]
     if "significant_registered" in d:                  # A13 table: registered result alongside
         reg_sig = d[d.significant_registered.astype(bool)].region.tolist()
-        lines[0] += (f"; registered formula: {len(reg_sig)} with q < 0.05"
+        lines[0] += (f"\nRegistered formula: {len(reg_sig)} with q < 0.05"
                      f"{' (' + ', '.join(reg_sig) + ')' if reg_sig else ''}, "
                      f"{int(np.isneginf(d.stouffer_z_registered).sum())} regions vetoed (z = -inf)")
     if len(sig):
-        lines.append("Significant: " + ", ".join(f"{r.region} (q = {r.q_fdr:.3f}, {r.n_sessions} sessions)"
+        lines.append("Significant: " + ", ".join(f"{r.region} (q = {r.q_fdr:.{4 if 0.0495 <= r.q_fdr < 0.05 else 3}f}, {r.n_sessions} sessions)"
                                                  for r in sig.itertuples()))
     else:
         top = d.sort_values("stouffer_z", ascending=False).head(N_TOP)
@@ -127,7 +127,7 @@ def main():
 
     fig = plt.figure(figsize=(14, 9.5))
     gs = fig.add_gridspec(2, 2, width_ratios=[2.6, 1], hspace=0.28, wspace=0.12, left=0.02, right=0.97,
-                          top=0.90, bottom=0.12)
+                          top=0.87 if a13 else 0.90, bottom=0.12)
     ax1, ax2 = fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[1, 0])
     draw_map(ax1, k3, br, "A  Primary (K=3 GLM-HMM)")
     draw_map(ax2, k4, br, "B  S7 (K=4 GLM-HMM), reported next to H1")

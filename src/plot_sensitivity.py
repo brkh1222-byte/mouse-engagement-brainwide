@@ -5,7 +5,7 @@ Panels
      H2 Mann-Whitney p (only the primary one is the pre-registered H2 test; the rest are descriptive).
   B  Grid: every region that reaches q < 0.05 in at least one analysis (rows) x analyses (columns).
      Cell shade = BH q-value within that analysis (darker = smaller); the q-value is printed in every
-     cell, significant cells are outlined and marked "q<.05"; "n/t" = not tested in that analysis.
+     cell, significant cells are outlined and bold; "n/t" = not tested in that analysis.
 
 Each analysis has its own FDR family, so q-values are comparable only roughly across columns.
 A10_pooled (pooled coarse labels, used only for H3) is not an H1 analysis and is listed in the footnote.
@@ -16,7 +16,7 @@ Run:     python src/plot_sensitivity.py [--a13]
          --a13: amendment A13 version from the *_A13 tables (mid-p session p-values); writes
          results/figures/sensitivity_overview_A13.png. Panel A then also shows, per analysis, how many
          regions are significant under the registered formula, and panel B marks cells that the
-         registered formula vetoed (z = -inf).
+         registered formula vetoed (z = -inf) with a dagger.
 """
 from __future__ import annotations
 
@@ -111,9 +111,9 @@ def main():
                 sig = bool(reg.at[r, "significant"])
                 ax.add_patch(Rectangle((j, yy), 0.94, 0.9, facecolor=col, edgecolor=S.INK if sig else "white",
                                        lw=1.6 if sig else 0.5))
-                txt = f"q<.05\n{q:.3f}" if sig else f"{q:.2f}"
+                txt = f"{q:.3f}" if sig else f"{q:.2f}"
                 if A13 and np.isneginf(reg.at[r, "stouffer_z_registered"]):
-                    txt += "\nreg: veto"
+                    txt += "\u2020"
                 ink = "white" if norm(max(q, 0.005)) < 0.5 else S.INK
                 ax.text(j + 0.47, yy + 0.45, txt, ha="center", va="center", fontsize=6.8, color=ink,
                         fontweight="bold" if sig else "normal")
@@ -150,7 +150,7 @@ def main():
              "comparable across columns.", fontsize=7.5, color=S.INK2)
     fig.suptitle("IBL sensitivity analyses (prereg §8): which regions survive FDR?"
                  + (" Amendment A13 (mid-p session p-values; post-hoc correction of the -inf veto). "
-                    "'reg: veto' = z = -inf under the registered formula." if A13 else ""),
+                    "\u2020 = vetoed (z = -inf) under the registered formula." if A13 else ""),
                  x=0.01, ha="left", fontsize=11 if not A13 else 9.5)
     out = C.FIGURES / f"sensitivity_overview{SUF}.png"
     fig.savefig(out)

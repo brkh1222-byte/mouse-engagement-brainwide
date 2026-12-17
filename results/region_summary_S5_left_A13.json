@@ -1,0 +1,64 @@
+{
+  "analysis": "S5_left",
+  "n_sessions": 286,
+  "n_pairs": 1553,
+  "n_regions_any": 224,
+  "n_regions_included": 152,
+  "n_significant": 3,
+  "significant_regions": [
+    "RSPd",
+    "SGN",
+    "DG"
+  ],
+  "H1_supported": true,
+  "H2": {
+    "U": 55.0,
+    "p": 0.04153199741435036,
+    "n_A": 12,
+    "n_B": 6,
+    "median_A": 0.03560466390944774,
+    "median_B": 0.006064307544643937,
+    "supported": true
+  },
+  "mean_pair_auc": 0.6835313395820312,
+  "mean_pair_null_median": 0.6549022198714457,
+  "mean_pair_effect": 0.02862911971058564,
+  "p_method": "a13_midp (amendment A13: (#null > real + 0.5 #ties + 0.5) / (n_null + 1))",
+  "registered_formula": {
+    "n_significant": 1,
+    "significant_regions": [
+      "RSPd"
+    ],
+    "n_regions_vetoed": 25,
+    "vetoed_regions": [
+      "DG",
+      "PAG",
+      "MRN",
+      "PL",
+      "SI",
+      "SIM",
+      "SCm",
+      "LSr",
+      "ACAd",
+      "AId",
+      "PO",
+      "MV",
+      "SSp-tr",
+      "RN",
+      "CEA",
+      "VISpm",
+      "CUL4 5",
+      "AON",
+      "PB",
+      "PRNc",
+      "LGv",
+      "VPL",
+      "CENT3",
+      "ACB",
+      "RR"
+    ]
+  },
+  "n_pairs_p1_registered": 27,
+  "n_null_auc_nan": 0,
+  "check_registered_p_from_npz_equals_stored": true
+}
