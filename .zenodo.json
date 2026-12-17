@@ -1,0 +1,43 @@
+{
+  "title": "Code, pre-registration and results for “Searching the mouse brain for pre-stimulus signatures of disengagement”",
+  "upload_type": "software",
+  "description": "<p>Research compendium for the preprint <em>Searching the mouse brain for pre-stimulus signatures of disengagement</em>.</p><p>It contains the analysis code and tests, the pre-registration (7 December 2026) and its dated amendments, the region-level result tables, the figures, the manuscript (PDF and LaTeX source), and the per-session decoder outputs (real and null AUCs) needed to recompute the region statistics. The neural recordings are not included; they are public as the International Brain Laboratory Brain-Wide Map and DANDI dandiset 000017.</p><p>Licences: code under MIT (see LICENSE). Files in results/ are derived from the two CC BY 4.0 datasets and remain subject to their attribution terms.</p><p>An AI assistant (Claude, Anthropic) wrote the analysis code under the author's direction; see the paper's AI-use statement.</p>",
+  "creators": [
+    {
+      "name": "Jadamba, Berkh",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "mouse",
+    "Neuropixels",
+    "neural decoding",
+    "GLM-HMM",
+    "engagement",
+    "brain-wide map",
+    "pre-registration",
+    "replication"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1038/s41586-025-09235-0",
+      "relation": "isDerivedFrom",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.48324/dandi.000017/0.240329.1926",
+      "relation": "isDerivedFrom",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.1038/s41586-019-1787-x",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    }
+  ]
+}

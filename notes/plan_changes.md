@@ -103,3 +103,66 @@ Every change to PROPOSAL.md / TASKS.md or to the planned method, with date and r
 38. **A10 pooled IBL decode (2026-12-10).** New analysis `A10_pooled` in `src/decode.py`: the primary spec, with each "region" being one coarse label's pool (union of the session's good units in its Beryl children from `results/region_pooling_A10.csv`, ≥ 5 units). Checks on 3 sessions (capped null, scratch output deleted): where a pool contains a single Beryl region with the same units, the real AUC and trial count are identical to the primary run (ACA/ACAd, CA/CA3, SSp/SSp-tr). Multi-region pools take the union, including sub-threshold units (e.g. ACAd 19 + ACAv 1 = 20). This check compared values without displaying them. Full run: 521 region × session pairs, about 20 CPU-h, launched 19:21 with 2 workers at nice 10 (`src/run_a10_pooled.sh`, log `results/decode_A10_pooled.log`). It runs next to the macBshare queue, so H3 does not wait for the sensitivity analyses. Aggregated with `aggregate.py --analysis A10_pooled` (H1/H2 fields are not meaningful there). Steinmetz-side pooling goes into the Steinmetz decoder (not yet written).
 39. **All IBL decoding finished (2026-12-12 00:00).** S4_thr07 (2026-12-10 23:58), S4_thr09 (12-11 04:45), S5_left (09:41), S5_right (14:40), A10_pooled (14:19), S6_pseudo_null (12-12 00:00). Every analysis was aggregated with exit 0, and no session errored in any of them. Committed: `results/region_effects*.csv`, `results/region_summary*.json` and each analysis's `results/decode/<a>/sessions.csv`. Per-session null `.npz` files (83 MB) and test folders stay on iMac A (git-ignored). Remaining compute: Steinmetz decoding (H3, S2, S8), whose code is not written yet.
 40. **Steinmetz decoding and H3 (2026-12-14).** Amendments A11 (implementation details) and A12 (simulated-label null, run in addition to the pre-registered donor null) were committed before any Steinmetz decode ran. `src/steinmetz_refit_params.py` recovered the per-mouse GLM-HMM weights (`results/steinmetz_glmhmm_params.npz`; posteriors match the stored ones exactly). `src/decode_steinmetz.py` ran 8 analyses via `src/run_steinmetz_queue.sh` (8 workers, 18:13–22:16): ST_primary, ST_S8, ST_S2 (donor null, confirmatory), ST_primary_pseudo, ST_S8_pseudo, ST_S2_pseudo (A12 null), ST_S9, ST_S3. 0 errors in all 8. Sessions with no qualifying donor were skipped under the donor null (ST_primary 18 of 23 sessions). `src/h3.py` then ran H3 (Spearman, 10,000 permutations, one-sided), for fine + pooled regions together (confirmatory, A11) and Beryl-only. Outputs: `results/region_*_ST_*`, `results/decode/ST_*/sessions.csv`, `results/h3_summary.json`, `results/h3_pairs.csv`. Per-session null files and logs stay on iMac A.
+
+## 2026-12-15 (Claude, on the `paper-draft` branch, at the student's request)
+
+41. **T5.1 results notes and an AI-drafted manuscript.**
+    * Written: `paper/notes.md` (T5.1 bullets) and `paper/draft_paper_ai.md` (+ `paper/draft_paper_ai.html` rendered by `paper/render_html.py`). The draft is labelled "AI-drafted manuscript: read before using" and has an AI-use statement, following the precedent of the fly-connectome-replication repo (commit cc014bd). Also written: `paper/numbers_provenance.md` (source of every number) and `paper/verify_results.py` → `paper/verify_results_output.txt`.
+    * The CLAUDE.md rule "the student writes the paper" was waived by the student for this draft only. The student must check, understand and rewrite the text before any submission.
+    * **No new analysis was run.** `verify_results.py` (standard library only) re-derives, from the committed region-level files, the region p-values, BH q-values, significant-region lists, H2 exact p-values and H3 Spearman ρ, and asserts that they match the stored ones. All matched.
+    * **Outcomes, per prereg §7:**
+      * H1: not supported (0 of 168 regions q < 0.05; minimum q 0.181).
+      * S7 (K=4, reported next to H1): MD q = 0.009.
+      * H2: not supported (U = 44, p = 0.633).
+      * H3: not supported (ρ = −0.200, p = 0.831; all 16 variants ρ ≤ 0.156, p ≥ 0.281).
+    * **Issue found (not acted on):** a session p of exactly 1 gives Φ⁻¹(0) = −∞, so the region's Stouffer z is −∞. This affects 26 of 168 primary regions, including MRN, CA1, CP, DG and PAG. It follows the prereg formula literally and biases H1 against well-sampled regions; H2 and H3 are unaffected. Any re-aggregation would need a dated amendment and would be exploratory. The per-pair files it needs are on iMac A.
+    * **Smaller inconsistencies noted in paper/notes.md §5:**
+      * PC 34 says "348 sessions", but the files show 344 done and 342 scored.
+      * `steinmetz_glmhmm_summary.json` reports 32 qualifying sessions under the S8-type rule, not the primary rule (23).
+      * "~55%" (K=3 disengaged → K=4 engaged) is the share among K=4-labelled trials; over all K=3-disengaged trials it is 42%.
+      * The Steinmetz data were streamed from the DANDI draft version.
+      * No mentor is recorded in amendments.md yet.
+    * TASKS T5.1 ticked. T3.3 and T4.2 figures are being made on another branch and are referenced as placeholders.
+
+## 2026-12-15 (Claude; figures, H1/H2 record, post-hoc checks; no new decoding)
+
+42. **Figures, the H1/H2 record and exploratory checks.** Everything uses only committed result files. No decoder was run, no data were downloaded (except iblatlas's ~0.8 MB Swanson flatmap files), and prereg.md was not touched. Python: the `.venv` of the Desktop copy (`research-plan` branch; Python 3.11.17, iblatlas 1.3.1, matplotlib 3.11.2); only its packages were used, not its code or results.
+    * **H1/H2** (`src/h1_h2.py` → `results/h1_h2_summary.json`): recomputed from `results/region_effects.csv` as prereg §7 specifies. The script checks that the result matches `region_summary.json`.
+      * H1 not supported: 0 of 168 regions with q < 0.05; smallest q = 0.18.
+      * H2 not supported: U = 44, one-sided p = 0.63, n_A = 12, n_B = 8. ORBm and ORBvl (2 sessions each) and SSp-n (1 session) are not tested.
+      * S7 next to H1: MD, q = 0.009.
+    * **Figures** (colour-blind-safe; every colour also has text or marker shape):
+      * `results/figures/brainmap_engagement.png` (`src/plot_brainmap.py`; T3.3): K=3 and K=4 Swanson maps plus a K=3 vs K=4 scatter (ρ = 0.44, 125 regions).
+      * `results/figures/h3_ibl_vs_steinmetz.png` (`src/plot_h3.py`; T4.2).
+      * `results/figures/sensitivity_overview.png` (`src/plot_sensitivity.py`).
+      * Shared style in `src/plot_style.py`.
+    * **Problem found: the "−inf veto".**
+      * A session whose real AUC is at or below every null AUC gets p = 1, and Φ⁻¹(0) = −∞ then forces its region to p_region = 1.
+      * IBL primary: 26 of 168 tested regions are affected, among them MRN, CA1, CP, DG, VISp and PAG. Steinmetz ST_primary: 13 of 24.
+      * This follows the prereg formula literally. A mid-p fix would be a deviation for the student to decide (notes/next_steps.md §2a). Nothing was changed.
+    * **Exploratory, post-hoc** (`src/exploratory_posthoc.py` → `results/exploratory/posthoc_checks.json`; seconds of CPU): veto audit, a region t-test (0 regions at q < 0.05 in the primary analysis), Steinmetz donor resolution, an H3 reliability/attenuation ceiling (≈ 0), within-IBL stability, H3 with other IBL label sets, and H3 power. The findings and the proposed follow-ups (not run) are in `notes/next_steps.md`.
+    * **Notes:** TASKS.md was ticked (T1.4, T2.1, T2.2, T3.2, T3.3, T4.1/T4.1b, T4.2). methods_explained.md has new §10–12 and an A10 update note in §9.
+    * **Wording to correct (left as written):** #34 "348 sessions" vs 344 done / 342 aggregated in `results/decode/primary/sessions.csv`. #40: 5 of 23 ST_primary sessions were skipped (no donor), and 18 were analysed.
+
+## 2026-12-15 (Claude, on the `stats-fix` branch, at the student's request)
+
+43. **Amendment A13: mid-p fix for the "−inf veto" (#41, #42).**
+    * **Order:** A13 was written and committed on its own (commit 4a23916) **before** any corrected aggregation was computed. It says openly that it was written after the registered results were seen. It fixes the method (Lancaster mid-p session p = (#null > real + 0.5·#ties + 0.5)/(n_null + 1); everything else unchanged), its status (primary for H1 and every FDR-based result, IBL and Steinmetz; registered results always reported alongside; H2/H3 unchanged), and the list of outputs to regenerate. This supersedes `notes/next_steps.md` §2a's suggestion that the registered result stay primary; that was the student's decision.
+    * **Code:**
+      * `src/aggregate.py`: `--p-method a13_midp` (default stays `registered`, so the committed outputs are reproduced exactly) and `--decode-dir`. The mid-p is computed from `<eid>_null.npz`, and the registered p is recomputed from the same file as a check. A13 tables get the suffix `_A13` and carry the registered z, p, q and significance in extra columns (`*_registered`, `n_sessions_p1_registered`). The Steinmetz analyses use the same code path.
+      * `src/h1_h2.py --a13`, `src/h3.py --a13`, `src/plot_brainmap.py --a13` and `src/plot_sensitivity.py --a13` read the A13 tables and write `*_A13` outputs. Without the flag they behave as before; re-running `h1_h2.py` and `h3.py` gave byte-identical committed outputs.
+      * `src/run_a13.py`: the driver (all 12 IBL and 8 Steinmetz analyses). It aborts loudly unless the copied files match the committed `sessions.csv` "done" lists, reproduce the stored p from the null `.npz`, and reproduce the committed `region_effects*.csv` cell for cell (and `region_summary*.json`) under the registered formula. It runs `h3.py --a13` only if an H3 input changed.
+      * `src/test_aggregate_a13.py`: 10 tests on synthetic data, all pass. The driver was also run end to end on synthetic decode folders in a scratch copy of the repo (outputs, H1/H2, both figures). Its abort path was tested with a changed committed cell, a missing `.parquet` and a missing folder. Nothing from those dry runs is in the repo.
+    * **Not run yet:** `/Users/berkh/research/mouse-incoming/decode` did not exist on 2026-12-15 (the folder `mouse-incoming` was empty). No A13 result exists. To run it, copy iMac A's `results/decode/<analysis>/` folders (`*.parquet` and `*_null.npz`) there and run `.venv/bin/python src/run_a13.py` (first with `--verify-only` if you like).
+    * `notes/methods_explained.md` §13 explains the mid-p in plain language.
+
+## 2026-12-17 (Claude, on the `preprint` branch, at the student's request)
+
+44. **A13 run, and two exploratory checks of it.**
+    * **Input:** iMac A's `results/decode/` (archive sha256 008711d1...), committed without its test folders as `results/decode_per_session.tar.gz`. `src/run_a13.py` first verified all 20 analyses: every committed registered table was reproduced byte for byte.
+    * **Result:** H1 under A13: 4 of 168 regions with q < 0.05 (RSPd, CP, LSr: q = 0.0490; MS: q = 0.0499). Registered formula: 0 of 168, smallest q = 0.181. The two disagree, so both are reported (A13, "Status"). S7: MD only, q = 0.0014. H2 and H3 inputs unchanged.
+    * **Exploratory checks, written after the A13 result was seen** (`src/a13_calibration.py` -> `results/exploratory/a13_calibration.json`):
+      * Calibration: null decodes treated as real give >= 1 significant region in 3.8% of 50,000 repeats (primary); 0 to 4.5% across the 20 analyses. This assumes donor labels are exchangeable with the animal's own labels and draws sessions independently.
+      * Convention: three other session p-values that stay below 1 give 0 significant primary regions (smallest q 0.060, 0.068, 0.087). MD in S7 passes under all of them. Steinmetz S8 (5 regions under A13) gives 1, 0 and 0.
+    * **Reading:** the primary H1 result depends on how the veto is removed. The paper calls it weak evidence and the 4 regions candidates.
+    * **Figures:** the `*_A13` brain map and sensitivity overview had overlapping text; only labels and layout changed. The paper now shows the A13 versions, with registered counts in the panels and registered results in Tables 1 and 3.

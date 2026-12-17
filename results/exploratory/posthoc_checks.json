@@ -1,0 +1,1062 @@
+{
+  "label": "EXPLORATORY, POST-HOC (2026-12-15). Not pre-registered; does not change H1/H2/H3.",
+  "E1_minus_inf_veto": {
+    "primary": {
+      "n_tested": 168,
+      "n_vetoed": 26,
+      "vetoed_regions": [
+        "MRN",
+        "CA1",
+        "CP",
+        "DG",
+        "CA3",
+        "VISp",
+        "PAG",
+        "VISa",
+        "LSr",
+        "SSp-bfd",
+        "PIR",
+        "LGd",
+        "RSPagl",
+        "ProS",
+        "PARN",
+        "VPL",
+        "CENT3",
+        "ACB",
+        "PL",
+        "SSp-tr",
+        "VISpm",
+        "BMA",
+        "CEA",
+        "LSc",
+        "SSp-un",
+        "VISl"
+      ],
+      "vetoed_median_sessions": 14.5,
+      "other_median_sessions": 6.0,
+      "expected_p1_pairs_by_chance": 29.5,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "S7_k4": {
+      "n_tested": 127,
+      "n_vetoed": 18,
+      "vetoed_regions": [
+        "MRN",
+        "LP",
+        "CP",
+        "APN",
+        "VISp",
+        "MOp",
+        "MOs",
+        "RSPd",
+        "LSr",
+        "ProS",
+        "VISpm",
+        "AIv",
+        "ANcr1",
+        "AId",
+        "NOT",
+        "PVT",
+        "LSv",
+        "CLA"
+      ],
+      "vetoed_median_sessions": 8.0,
+      "other_median_sessions": 5.0,
+      "expected_p1_pairs_by_chance": 27.7,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "S1_block_labels": {
+      "n_tested": 164,
+      "n_vetoed": 27,
+      "vetoed_regions": [
+        "DG",
+        "SCm",
+        "CA3",
+        "MOs",
+        "IRN",
+        "IP",
+        "LSr",
+        "SIM",
+        "RSPv",
+        "ACAd",
+        "PB",
+        "RSPagl",
+        "ProS",
+        "VPL",
+        "PARN",
+        "CENT3",
+        "VISpm",
+        "CEA",
+        "PL",
+        "ENTm",
+        "EPd",
+        "PGRN",
+        "AId",
+        "AIv",
+        "NLL",
+        "PVT",
+        "MA"
+      ],
+      "vetoed_median_sessions": 13.0,
+      "other_median_sessions": 6.0,
+      "expected_p1_pairs_by_chance": 28.8,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "S3_trialnum_pupil": {
+      "n_tested": 167,
+      "n_vetoed": 19,
+      "vetoed_regions": [
+        "CA3",
+        "LSr",
+        "IP",
+        "PIR",
+        "SSp-bfd",
+        "RSPagl",
+        "ProS",
+        "PARN",
+        "SUV",
+        "CENT3",
+        "PL",
+        "GRN",
+        "VISpm",
+        "BMA",
+        "CEA",
+        "BLA",
+        "DEC",
+        "COAp",
+        "SSp-un"
+      ],
+      "vetoed_median_sessions": 11.0,
+      "other_median_sessions": 6.0,
+      "expected_p1_pairs_by_chance": 25.4,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "S4_thr07": {
+      "n_tested": 173,
+      "n_vetoed": 27,
+      "vetoed_regions": [
+        "MRN",
+        "CA1",
+        "CP",
+        "DG",
+        "LP",
+        "CA3",
+        "PAG",
+        "SSp-bfd",
+        "RSPv",
+        "RSPagl",
+        "ProS",
+        "VPL",
+        "MG",
+        "PARN",
+        "CENT3",
+        "BMA",
+        "PL",
+        "CEA",
+        "VISpm",
+        "VAL",
+        "LSc",
+        "ENTl",
+        "AIv",
+        "SSp-un",
+        "VISl",
+        "MA",
+        "VISli"
+      ],
+      "vetoed_median_sessions": 13.0,
+      "other_median_sessions": 7.0,
+      "expected_p1_pairs_by_chance": 35.3,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "S4_thr09": {
+      "n_tested": 155,
+      "n_vetoed": 22,
+      "vetoed_regions": [
+        "MRN",
+        "CA1",
+        "CP",
+        "SCm",
+        "PAG",
+        "MOp",
+        "MOs",
+        "ZI",
+        "SIM",
+        "MV",
+        "PRNr",
+        "ACAd",
+        "ProS",
+        "RN",
+        "ACB",
+        "CENT3",
+        "LA",
+        "LSc",
+        "AIv",
+        "PAR",
+        "AId",
+        "CUN"
+      ],
+      "vetoed_median_sessions": 13.0,
+      "other_median_sessions": 6.0,
+      "expected_p1_pairs_by_chance": 28.8,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "S5_left": {
+      "n_tested": 152,
+      "n_vetoed": 25,
+      "vetoed_regions": [
+        "MRN",
+        "SCm",
+        "DG",
+        "PAG",
+        "PO",
+        "CUL4 5",
+        "LSr",
+        "MV",
+        "SIM",
+        "RN",
+        "PB",
+        "ACAd",
+        "CENT3",
+        "VPL",
+        "ACB",
+        "SI",
+        "PL",
+        "AON",
+        "SSp-tr",
+        "VISpm",
+        "CEA",
+        "RR",
+        "LGv",
+        "PRNc",
+        "AId"
+      ],
+      "vetoed_median_sessions": 11.0,
+      "other_median_sessions": 6.0,
+      "expected_p1_pairs_by_chance": 27.7,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "S5_right": {
+      "n_tested": 151,
+      "n_vetoed": 22,
+      "vetoed_regions": [
+        "MRN",
+        "CA1",
+        "CP",
+        "SCm",
+        "CA3",
+        "VISp",
+        "MOs",
+        "VISa",
+        "IP",
+        "LSr",
+        "SSp-bfd",
+        "RSPagl",
+        "SIM",
+        "PARN",
+        "SPIV",
+        "PL",
+        "EPd",
+        "BMA",
+        "AIv",
+        "NLL",
+        "SSp-un",
+        "AId"
+      ],
+      "vetoed_median_sessions": 13.5,
+      "other_median_sessions": 6.0,
+      "expected_p1_pairs_by_chance": 26.4,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "S6_pseudo_null": {
+      "n_tested": 168,
+      "n_vetoed": 17,
+      "vetoed_regions": [
+        "MRN",
+        "CA1",
+        "ZI",
+        "PIR",
+        "LGd",
+        "RSPagl",
+        "ProS",
+        "PARN",
+        "CENT3",
+        "SSp-tr",
+        "VISpm",
+        "LSv",
+        "BMA",
+        "COAp",
+        "CENT2",
+        "ENTl",
+        "SSp-un"
+      ],
+      "vetoed_median_sessions": 12.0,
+      "other_median_sessions": 6.0,
+      "expected_p1_pairs_by_chance": 9.4,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "S9_right_me_licks": {
+      "n_tested": 167,
+      "n_vetoed": 26,
+      "vetoed_regions": [
+        "MRN",
+        "CA1",
+        "CP",
+        "DG",
+        "CA3",
+        "PAG",
+        "VISa",
+        "LSr",
+        "PIR",
+        "SSp-bfd",
+        "RSPagl",
+        "LGd",
+        "ProS",
+        "PARN",
+        "VPL",
+        "CENT3",
+        "PL",
+        "SSp-tr",
+        "VISpm",
+        "CEA",
+        "COAp",
+        "BMA",
+        "LSc",
+        "ENTl",
+        "SSp-un",
+        "VISl"
+      ],
+      "vetoed_median_sessions": 13.5,
+      "other_median_sessions": 6.0,
+      "expected_p1_pairs_by_chance": 28.9,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "S10_wheel_only": {
+      "n_tested": 174,
+      "n_vetoed": 24,
+      "vetoed_regions": [
+        "MRN",
+        "CA1",
+        "DG",
+        "CP",
+        "CA3",
+        "IRN",
+        "LSr",
+        "PIR",
+        "LGd",
+        "SSp-bfd",
+        "RSPagl",
+        "PARN",
+        "ProS",
+        "SUV",
+        "CENT3",
+        "SSp-tr",
+        "VISpm",
+        "CEA",
+        "BMA",
+        "LSc",
+        "ECT",
+        "VISl",
+        "SSp-un",
+        "VISli"
+      ],
+      "vetoed_median_sessions": 14.0,
+      "other_median_sessions": 6.0,
+      "expected_p1_pairs_by_chance": 30.4,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "A10_pooled": {
+      "n_tested": 13,
+      "n_vetoed": 5,
+      "vetoed_regions": [
+        "CA",
+        "SSp",
+        "OLF",
+        "RSP",
+        "LS"
+      ],
+      "vetoed_median_sessions": 35.0,
+      "other_median_sessions": 11.0,
+      "expected_p1_pairs_by_chance": 7.8,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "ST_primary": {
+      "n_tested": 24,
+      "n_vetoed": 13,
+      "vetoed_regions": [
+        "pool:CA",
+        "MOs",
+        "pool:MB",
+        "pool:TH",
+        "CA1",
+        "PL",
+        "VISp",
+        "pool:ACA",
+        "LGd",
+        "SCs",
+        "pool:RSP",
+        "ACB",
+        "pool:TT"
+      ],
+      "vetoed_median_sessions": 6.0,
+      "other_median_sessions": 4.0,
+      "expected_p1_pairs_by_chance": 58.8,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "ST_S8": {
+      "n_tested": 34,
+      "n_vetoed": 15,
+      "vetoed_regions": [
+        "pool:CA",
+        "pool:TH",
+        "CA1",
+        "pool:MB",
+        "DG",
+        "VISam",
+        "CA3",
+        "SUB",
+        "SCm",
+        "LD",
+        "pool:ORB",
+        "VPL",
+        "pool:TT",
+        "ILA",
+        "pool:SSp"
+      ],
+      "vetoed_median_sessions": 8.0,
+      "other_median_sessions": 5.0,
+      "expected_p1_pairs_by_chance": 46.6,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "ST_S2": {
+      "n_tested": 13,
+      "n_vetoed": 6,
+      "vetoed_regions": [
+        "pool:CA",
+        "CA1",
+        "pool:TH",
+        "DG",
+        "SUB",
+        "LP"
+      ],
+      "vetoed_median_sessions": 6.5,
+      "other_median_sessions": 3.0,
+      "expected_p1_pairs_by_chance": 37.2,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "ST_primary_pseudo": {
+      "n_tested": 31,
+      "n_vetoed": 0,
+      "vetoed_regions": [],
+      "vetoed_median_sessions": null,
+      "other_median_sessions": 5.0,
+      "expected_p1_pairs_by_chance": 1.1,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "ST_S8_pseudo": {
+      "n_tested": 36,
+      "n_vetoed": 1,
+      "vetoed_regions": [
+        "pool:SSp"
+      ],
+      "vetoed_median_sessions": 3.0,
+      "other_median_sessions": 5.0,
+      "expected_p1_pairs_by_chance": 1.6,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "ST_S2_pseudo": {
+      "n_tested": 27,
+      "n_vetoed": 0,
+      "vetoed_regions": [],
+      "vetoed_median_sessions": null,
+      "other_median_sessions": 5.0,
+      "expected_p1_pairs_by_chance": 1.0,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "ST_S9": {
+      "n_tested": 24,
+      "n_vetoed": 16,
+      "vetoed_regions": [
+        "pool:CA",
+        "MOs",
+        "pool:MB",
+        "pool:TH",
+        "CA1",
+        "CA3",
+        "DG",
+        "PL",
+        "VISp",
+        "pool:ACA",
+        "LGd",
+        "SCm",
+        "SCs",
+        "pool:ORB",
+        "pool:RSP",
+        "ACB"
+      ],
+      "vetoed_median_sessions": 6.0,
+      "other_median_sessions": 3.0,
+      "expected_p1_pairs_by_chance": 58.8,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    },
+    "ST_S3": {
+      "n_tested": 24,
+      "n_vetoed": 19,
+      "vetoed_regions": [
+        "pool:CA",
+        "MOs",
+        "pool:MB",
+        "pool:TH",
+        "CA1",
+        "CA3",
+        "DG",
+        "PL",
+        "VISp",
+        "pool:ACA",
+        "MRN",
+        "SCm",
+        "pool:RSP",
+        "SNr",
+        "pool:ORB",
+        "ACB",
+        "VISa",
+        "pool:OLF",
+        "pool:TT"
+      ],
+      "vetoed_median_sessions": 6.0,
+      "other_median_sessions": 5.0,
+      "expected_p1_pairs_by_chance": 58.8,
+      "note": "n_regions counts all region x session pairs of a session; approximate"
+    }
+  },
+  "E2_region_ttest": {
+    "primary": {
+      "n_regions": 168,
+      "n_q_below_005": 0,
+      "min_q": 0.07035383205897626,
+      "top": [
+        {
+          "region": "CP",
+          "n_sessions": 49,
+          "effect": 0.0546322,
+          "t": 3.5642325432707676,
+          "p": 0.00041877280987485867,
+          "q": 0.07035383205897626,
+          "registered_stouffer_z": "-inf (vetoed)"
+        },
+        {
+          "region": "RSPd",
+          "n_sessions": 16,
+          "effect": 0.0862689,
+          "t": 3.767760278818689,
+          "p": 0.0009310208919657728,
+          "q": 0.07820575492512491,
+          "registered_stouffer_z": 3.03935
+        },
+        {
+          "region": "LSr",
+          "n_sessions": 21,
+          "effect": 0.0744211,
+          "t": 3.291993081697019,
+          "p": 0.0018213488377875804,
+          "q": 0.0860018118015078,
+          "registered_stouffer_z": "-inf (vetoed)"
+        },
+        {
+          "region": "MDRN",
+          "n_sessions": 5,
+          "effect": 0.074185,
+          "t": 5.913181408769539,
+          "p": 0.0020476621857501856,
+          "q": 0.0860018118015078,
+          "registered_stouffer_z": 2.03026
+        },
+        {
+          "region": "APN",
+          "n_sessions": 31,
+          "effect": 0.0360885,
+          "t": 2.9227373962340555,
+          "p": 0.0032698457698130804,
+          "q": 0.1098668178657195,
+          "registered_stouffer_z": 1.85276
+        },
+        {
+          "region": "LD",
+          "n_sessions": 14,
+          "effect": 0.0602562,
+          "t": 3.1316075317156327,
+          "p": 0.003974072937106721,
+          "q": 0.11127404223898818,
+          "registered_stouffer_z": 2.08865
+        },
+        {
+          "region": "MEA",
+          "n_sessions": 8,
+          "effect": 0.0615279,
+          "t": 3.304061347123548,
+          "p": 0.006523817234053404,
+          "q": 0.1565716136172817,
+          "registered_stouffer_z": 2.24982
+        },
+        {
+          "region": "SI",
+          "n_sessions": 11,
+          "effect": 0.0684874,
+          "t": 2.75739702146334,
+          "p": 0.010109959973867828,
+          "q": 0.20443014779572796,
+          "registered_stouffer_z": 1.93924
+        }
+      ]
+    },
+    "S7_k4": {
+      "n_regions": 127,
+      "n_q_below_005": 3,
+      "min_q": 0.004016560373528843,
+      "top": [
+        {
+          "region": "MD",
+          "n_sessions": 9,
+          "effect": 0.146126,
+          "t": 7.596564738664365,
+          "p": 3.1626459634085375e-05,
+          "q": 0.004016560373528843,
+          "registered_stouffer_z": 3.80473
+        },
+        {
+          "region": "VISa",
+          "n_sessions": 14,
+          "effect": 0.0860219,
+          "t": 4.530735319677873,
+          "p": 0.0002823264260520875,
+          "q": 0.017927728054307555,
+          "registered_stouffer_z": 2.34693
+        },
+        {
+          "region": "Eth",
+          "n_sessions": 7,
+          "effect": 0.0716388,
+          "t": 5.522912298014062,
+          "p": 0.0007414514748506533,
+          "q": 0.031388112435344326,
+          "registered_stouffer_z": 1.68766
+        },
+        {
+          "region": "CA3",
+          "n_sessions": 19,
+          "effect": 0.0697805,
+          "t": 2.934901014043514,
+          "p": 0.004425744640438472,
+          "q": 0.1089627031990334,
+          "registered_stouffer_z": 2.40493
+        },
+        {
+          "region": "MEA",
+          "n_sessions": 6,
+          "effect": 0.0557115,
+          "t": 4.006753257961508,
+          "p": 0.005127239036612011,
+          "q": 0.1089627031990334,
+          "registered_stouffer_z": 1.86414
+        },
+        {
+          "region": "SPVO",
+          "n_sessions": 5,
+          "effect": 0.145929,
+          "t": 4.565517327685189,
+          "p": 0.005147844245623625,
+          "q": 0.1089627031990334,
+          "registered_stouffer_z": 2.40318
+        },
+        {
+          "region": "RSPagl",
+          "n_sessions": 9,
+          "effect": 0.102908,
+          "t": 3.1034149989746562,
+          "p": 0.007295074885699881,
+          "q": 0.12057264249342026,
+          "registered_stouffer_z": 2.30997
+        },
+        {
+          "region": "CA1",
+          "n_sessions": 33,
+          "effect": 0.0491365,
+          "t": 2.5655397467693515,
+          "p": 0.007595127086199701,
+          "q": 0.12057264249342026,
+          "registered_stouffer_z": 1.9538
+        }
+      ]
+    }
+  },
+  "E3_steinmetz_donor_resolution": {
+    "ST_primary": {
+      "sessions_qualifying": 23,
+      "sessions_no_donor": 5,
+      "sessions_one_donor": 6,
+      "donors_median": 2.0,
+      "donors_max": 5,
+      "best_session_z_median": 0.43072729929545756,
+      "regions_tested": 24,
+      "best_case_region_z_upper_bound_max": 3.7468076142737865,
+      "best_case_region_p_lower_bound_min": 8.954966932061932e-05,
+      "note": "upper bound assumes every session of a region had the largest donor count of the analysis and the smallest possible p; real values can only be worse"
+    },
+    "ST_S8": {
+      "sessions_qualifying": 32,
+      "sessions_no_donor": 1,
+      "sessions_one_donor": 1,
+      "donors_median": 8.0,
+      "donors_max": 16,
+      "best_session_z_median": 1.22064034884735,
+      "regions_tested": 34,
+      "best_case_region_z_upper_bound_max": 7.665562883724084,
+      "best_case_region_p_lower_bound_min": 8.902430208610472e-15,
+      "note": "upper bound assumes every session of a region had the largest donor count of the analysis and the smallest possible p; real values can only be worse"
+    },
+    "ST_S2": {
+      "sessions_qualifying": 21,
+      "sessions_no_donor": 10,
+      "sessions_one_donor": 3,
+      "donors_median": 1.0,
+      "donors_max": 3,
+      "best_session_z_median": 0.43072729929545756,
+      "regions_tested": 13,
+      "best_case_region_z_upper_bound_max": 2.0234692505882452,
+      "best_case_region_p_lower_bound_min": 0.02151239536919476,
+      "note": "upper bound assumes every session of a region had the largest donor count of the analysis and the smallest possible p; real values can only be worse"
+    }
+  },
+  "E4_h3_attenuation_ceiling": {
+    "ST_primary": {
+      "all": {
+        "n_shared": 24,
+        "reliability_ibl": -1.37036147063621,
+        "reliability_st": -0.9289713242465194,
+        "max_expected_r": 0.0
+      },
+      "beryl_only": {
+        "n_shared": 16,
+        "reliability_ibl": -1.6960604393876983,
+        "reliability_st": -1.3604730531133842,
+        "max_expected_r": 0.0
+      }
+    },
+    "ST_S8": {
+      "all": {
+        "n_shared": 34,
+        "reliability_ibl": -0.7302019714313221,
+        "reliability_st": -0.42870723988836335,
+        "max_expected_r": 0.0
+      },
+      "beryl_only": {
+        "n_shared": 24,
+        "reliability_ibl": -0.794461810310715,
+        "reliability_st": -0.38872912153064654,
+        "max_expected_r": 0.0
+      }
+    },
+    "ST_S2": {
+      "all": {
+        "n_shared": 13,
+        "reliability_ibl": -0.9461158801512004,
+        "reliability_st": -0.1555278836242322,
+        "max_expected_r": 0.0
+      },
+      "beryl_only": {
+        "n_shared": 10,
+        "reliability_ibl": -0.9816164964002294,
+        "reliability_st": -0.012972632021291508,
+        "max_expected_r": 0.0
+      }
+    },
+    "ST_primary_pseudo": {
+      "all": {
+        "n_shared": 31,
+        "reliability_ibl": -1.0392731001750617,
+        "reliability_st": -0.08303817855874174,
+        "max_expected_r": 0.0
+      },
+      "beryl_only": {
+        "n_shared": 22,
+        "reliability_ibl": -1.0103953845687106,
+        "reliability_st": -0.9840520013427743,
+        "max_expected_r": 0.0
+      }
+    },
+    "ST_S8_pseudo": {
+      "all": {
+        "n_shared": 36,
+        "reliability_ibl": -0.8262833621781078,
+        "reliability_st": -0.045697556966068476,
+        "max_expected_r": 0.0
+      },
+      "beryl_only": {
+        "n_shared": 26,
+        "reliability_ibl": -0.8149404008199865,
+        "reliability_st": -0.35199725355390976,
+        "max_expected_r": 0.0
+      }
+    },
+    "ST_S2_pseudo": {
+      "all": {
+        "n_shared": 27,
+        "reliability_ibl": -1.0512857203837487,
+        "reliability_st": 0.011647640676781923,
+        "max_expected_r": 0.0
+      },
+      "beryl_only": {
+        "n_shared": 20,
+        "reliability_ibl": -0.9586084123661796,
+        "reliability_st": -0.010981713087874656,
+        "max_expected_r": 0.0
+      }
+    },
+    "ST_S9": {
+      "all": {
+        "n_shared": 24,
+        "reliability_ibl": -1.37036147063621,
+        "reliability_st": -0.9479453216405453,
+        "max_expected_r": 0.0
+      },
+      "beryl_only": {
+        "n_shared": 16,
+        "reliability_ibl": -1.6960604393876983,
+        "reliability_st": -2.316892515359582,
+        "max_expected_r": 0.0
+      }
+    },
+    "ST_S3": {
+      "all": {
+        "n_shared": 24,
+        "reliability_ibl": -1.37036147063621,
+        "reliability_st": -0.1317637514382275,
+        "max_expected_r": 0.0
+      },
+      "beryl_only": {
+        "n_shared": 16,
+        "reliability_ibl": -1.6960604393876983,
+        "reliability_st": 0.1864411635967992,
+        "max_expected_r": 0.0
+      }
+    },
+    "all_included_regions": {
+      "primary": {
+        "n_regions": 168,
+        "reliability": -0.18357705248696798,
+        "sd_effect_between_regions": 0.03765834547682574,
+        "rms_sem": 0.040969390545695386
+      },
+      "S7_k4": {
+        "n_regions": 127,
+        "reliability": -0.3923637086629468,
+        "sd_effect_between_regions": 0.043324409697451015,
+        "rms_sem": 0.05112213720951756
+      },
+      "ST_primary_pseudo": {
+        "n_regions": 31,
+        "reliability": -0.08303817855874196,
+        "sd_effect_between_regions": 0.03912447393606278,
+        "rms_sem": 0.040716495820141654
+      }
+    },
+    "note": "reliability <= 0 means the spread of region effects is no larger than their sampling noise, so the region ranking cannot be measured; the ceiling is then reported as 0"
+  },
+  "E5_ibl_effect_stability_vs_primary": {
+    "S7_k4": {
+      "n": 125,
+      "spearman_rho": 0.4387219662058371
+    },
+    "S1_block_labels": {
+      "n": 163,
+      "spearman_rho": 0.6705183411752318
+    },
+    "S3_trialnum_pupil": {
+      "n": 167,
+      "spearman_rho": 0.4776376678656457
+    },
+    "S4_thr07": {
+      "n": 168,
+      "spearman_rho": 0.7811536689933745
+    },
+    "S4_thr09": {
+      "n": 155,
+      "spearman_rho": 0.7227836679449582
+    },
+    "S5_left": {
+      "n": 152,
+      "spearman_rho": 0.6002774759258879
+    },
+    "S5_right": {
+      "n": 151,
+      "spearman_rho": 0.612718717323109
+    },
+    "S6_pseudo_null": {
+      "n": 168,
+      "spearman_rho": 0.9103340234155528
+    },
+    "S9_right_me_licks": {
+      "n": 167,
+      "spearman_rho": 0.9657724138641821
+    },
+    "S10_wheel_only": {
+      "n": 168,
+      "spearman_rho": 0.9157551338573909
+    }
+  },
+  "E6_sign_of_effects": {
+    "primary": {
+      "n": 168,
+      "frac_effect_positive": 0.8214285714285714,
+      "median_effect": 0.031823950000000004
+    },
+    "S7_k4": {
+      "n": 127,
+      "frac_effect_positive": 0.889763779527559,
+      "median_effect": 0.0547854
+    },
+    "S1_block_labels": {
+      "n": 164,
+      "frac_effect_positive": 0.8353658536585366,
+      "median_effect": 0.035298350000000006
+    },
+    "S3_trialnum_pupil": {
+      "n": 167,
+      "frac_effect_positive": 0.6706586826347305,
+      "median_effect": 0.0115033
+    },
+    "S4_thr07": {
+      "n": 173,
+      "frac_effect_positive": 0.884393063583815,
+      "median_effect": 0.034492
+    },
+    "S4_thr09": {
+      "n": 155,
+      "frac_effect_positive": 0.8258064516129032,
+      "median_effect": 0.0356549
+    },
+    "S5_left": {
+      "n": 152,
+      "frac_effect_positive": 0.7236842105263158,
+      "median_effect": 0.031987749999999995
+    },
+    "S5_right": {
+      "n": 151,
+      "frac_effect_positive": 0.8013245033112583,
+      "median_effect": 0.0292891
+    },
+    "S6_pseudo_null": {
+      "n": 168,
+      "frac_effect_positive": 0.8154761904761905,
+      "median_effect": 0.0300326
+    },
+    "S9_right_me_licks": {
+      "n": 167,
+      "frac_effect_positive": 0.844311377245509,
+      "median_effect": 0.0316768
+    },
+    "S10_wheel_only": {
+      "n": 174,
+      "frac_effect_positive": 0.8333333333333334,
+      "median_effect": 0.03498835
+    },
+    "A10_pooled": {
+      "n": 13,
+      "frac_effect_positive": 0.9230769230769231,
+      "median_effect": 0.0378883
+    },
+    "ST_primary": {
+      "n": 24,
+      "frac_effect_positive": 0.9583333333333334,
+      "median_effect": 0.0788369
+    },
+    "ST_S8": {
+      "n": 34,
+      "frac_effect_positive": 1.0,
+      "median_effect": 0.08874195
+    },
+    "ST_S2": {
+      "n": 13,
+      "frac_effect_positive": 1.0,
+      "median_effect": 0.0756381
+    },
+    "ST_primary_pseudo": {
+      "n": 31,
+      "frac_effect_positive": 1.0,
+      "median_effect": 0.106006
+    },
+    "ST_S8_pseudo": {
+      "n": 36,
+      "frac_effect_positive": 0.9722222222222222,
+      "median_effect": 0.0582796
+    },
+    "ST_S2_pseudo": {
+      "n": 27,
+      "frac_effect_positive": 1.0,
+      "median_effect": 0.111535
+    },
+    "ST_S9": {
+      "n": 24,
+      "frac_effect_positive": 0.9583333333333334,
+      "median_effect": 0.0890009
+    },
+    "ST_S3": {
+      "n": 24,
+      "frac_effect_positive": 0.7916666666666666,
+      "median_effect": 0.01890805
+    }
+  },
+  "E7_h3_with_other_ibl_labels": {
+    "primary vs ST_primary": {
+      "n_shared": 16,
+      "rho": -0.1323529411764706,
+      "p_perm_one_sided": 0.7001299870012999
+    },
+    "primary vs ST_primary_pseudo": {
+      "n_shared": 22,
+      "rho": -0.3314511575381141,
+      "p_perm_one_sided": 0.9383061693830617
+    },
+    "S7_k4 vs ST_primary": {
+      "n_shared": 16,
+      "rho": 0.5294117647058824,
+      "p_perm_one_sided": 0.0150984901509849
+    },
+    "S7_k4 vs ST_primary_pseudo": {
+      "n_shared": 21,
+      "rho": 0.0974025974025974,
+      "p_perm_one_sided": 0.33996600339966004
+    },
+    "S1_block_labels vs ST_primary": {
+      "n_shared": 16,
+      "rho": -0.07352941176470588,
+      "p_perm_one_sided": 0.6124387561243876
+    },
+    "S1_block_labels vs ST_primary_pseudo": {
+      "n_shared": 21,
+      "rho": -0.21818181818181817,
+      "p_perm_one_sided": 0.8315168483151685
+    },
+    "S3_trialnum_pupil vs ST_primary": {
+      "n_shared": 16,
+      "rho": -0.31176470588235294,
+      "p_perm_one_sided": 0.8845115488451155
+    },
+    "S3_trialnum_pupil vs ST_primary_pseudo": {
+      "n_shared": 21,
+      "rho": -0.35454545454545455,
+      "p_perm_one_sided": 0.944005599440056
+    }
+  },
+  "E8_h3_power": {
+    "ST_primary_all": {
+      "power_rho_0.3": 0.3946456423702233,
+      "power_rho_0.5": 0.788161025632905,
+      "n_shared": 24
+    },
+    "ST_primary_beryl_only": {
+      "power_rho_0.3": 0.2874138166942065,
+      "power_rho_0.5": 0.6097937980810815,
+      "n_shared": 16
+    }
+  }
+}
