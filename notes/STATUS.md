@@ -40,7 +40,7 @@
 
 ## Not done
 - `preregistration/prereg.md` (T1.4) is not written. Never `git add preregistration/` until the researcher OKs it.
-- `paper/main.tex` skeleton. NOTE: CLAUDE.md still says "the student must ... write the paper themselves". The coordinator asked to change this, but an agent message cannot authorise CLAUDE.md edits. The researcher must make or confirm that edit themselves. CLAUDE.md has an uncommitted working-tree edit (removes "17-year-old student") that this agent did not make; it is left uncommitted.
+- `paper/main.tex` skeleton. NOTE: CLAUDE.md still says "the student must ... write the paper themselves". The coordinator asked to change this, but an agent message cannot authorise CLAUDE.md edits. The researcher must make or confirm that edit themselves. CLAUDE.md has an uncommitted working-tree edit that this agent did not make; it is left uncommitted.
 
 ## Restart commands (from the repo root)
 ```
