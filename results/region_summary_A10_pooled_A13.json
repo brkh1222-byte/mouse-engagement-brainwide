@@ -1,0 +1,35 @@
+{
+  "analysis": "A10_pooled",
+  "n_sessions": 275,
+  "n_pairs": 521,
+  "n_regions_any": 13,
+  "n_regions_included": 13,
+  "n_significant": 2,
+  "significant_regions": [
+    "MB",
+    "TH"
+  ],
+  "H1_supported": true,
+  "H2": null,
+  "mean_pair_auc": 0.6760827563847123,
+  "mean_pair_null_median": 0.6473299501371149,
+  "mean_pair_effect": 0.028752806247597365,
+  "p_method": "a13_midp (amendment A13: (#null > real + 0.5 #ties + 0.5) / (n_null + 1))",
+  "registered_formula": {
+    "n_significant": 1,
+    "significant_regions": [
+      "MB"
+    ],
+    "n_regions_vetoed": 5,
+    "vetoed_regions": [
+      "LS",
+      "RSP",
+      "OLF",
+      "SSp",
+      "CA"
+    ]
+  },
+  "n_pairs_p1_registered": 11,
+  "n_null_auc_nan": 0,
+  "check_registered_p_from_npz_equals_stored": true
+}

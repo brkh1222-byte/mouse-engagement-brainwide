@@ -1,0 +1,39 @@
+{
+  "analysis": "ST_S2",
+  "n_sessions": 11,
+  "n_pairs": 104,
+  "n_regions_any": 40,
+  "n_regions_included": 13,
+  "n_significant": 0,
+  "significant_regions": [],
+  "H1_supported": false,
+  "H2": {
+    "U": 1.0,
+    "p": 0.75,
+    "n_A": 3,
+    "n_B": 1,
+    "median_A": 0.07506047012197656,
+    "median_B": 0.07812667646558884,
+    "supported": false
+  },
+  "mean_pair_auc": 0.7315763758636233,
+  "mean_pair_null_median": 0.6540345027598404,
+  "mean_pair_effect": 0.07754187310378288,
+  "p_method": "a13_midp (amendment A13: (#null > real + 0.5 #ties + 0.5) / (n_null + 1))",
+  "registered_formula": {
+    "n_significant": 0,
+    "significant_regions": [],
+    "n_regions_vetoed": 6,
+    "vetoed_regions": [
+      "pool:CA",
+      "CA1",
+      "pool:TH",
+      "DG",
+      "LP",
+      "SUB"
+    ]
+  },
+  "n_pairs_p1_registered": 11,
+  "n_null_auc_nan": 0,
+  "check_registered_p_from_npz_equals_stored": true
+}
