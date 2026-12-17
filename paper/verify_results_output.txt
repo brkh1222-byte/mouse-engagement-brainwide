@@ -1,0 +1,348 @@
+# Output of paper/verify_results.py (stdlib re-check of prereg §7 tests)
+
+All stored p_region and q_fdr values were reproduced from the stored Stouffer z (rel. tol 1e-4);
+all stored significant-region lists, H2 U statistics and H2 p-values were reproduced.
+
+## primary
+sessions with >=1 scored pair 342; pairs 1880; regions any 233; included (>=3 sessions) 168
+mean pair AUC 0.668; mean pair null median 0.636; mean pair effect 0.031
+min q 0.181; regions q<0.05: 0; uncorrected p<0.05: 28; included regions with effect>0: 138/168
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 26/168; their region x session pairs 558/1787; largest: MRN (74), CA1 (67), CP (49), DG (48), CA3 (33), PAG (30)
+median over included regions of mean covariate-only AUC 0.729
+  top 8 by p: RSPd (n=16, z=3.04, q=0.181, eff=0.086); MS (n=3, z=2.86, q=0.181, eff=0.200); IRN (n=22, z=2.33, q=0.238, eff=0.050); AId (n=7, z=2.29, q=0.238, eff=0.086); IP (n=20, z=2.28, q=0.238, eff=0.057); SGN (n=7, z=2.26, q=0.238, eff=0.081); MEA (n=8, z=2.25, q=0.238, eff=0.062); NOD (n=4, z=2.22, q=0.238, eff=0.101)
+  H2: U 44, n_A 12, n_B 8, median A 0.031, median B 0.032, p exact 0.6328, p normal-approx 0.6358, ties False, stored p 0.6328
+    A: ACAd 0.027, ACAv 0.032, APN 0.036, ILA 0.013, MOp 0.033, MOs 0.026, MRN 0.027, ORBl 0.060, PAG 0.037, PL 0.030, SCm 0.024, SCs 0.051
+    B: AUDp 0.029, SSp-bfd -0.012, SSp-ll 0.070, SSp-m 0.059, SSp-tr 0.032, SSp-ul 0.033, SSp-un -0.024, VISp 0.049
+
+## S1_block_labels
+sessions with >=1 scored pair 342; pairs 1877; regions any 235; included (>=3 sessions) 164
+mean pair AUC 0.681; mean pair null median 0.649; mean pair effect 0.032
+min q 0.036; regions q<0.05: 2; uncorrected p<0.05: 34; included regions with effect>0: 137/164
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 27/164; their region x session pairs 421/1773; largest: DG (48), SCm (43), CA3 (34), MOs (24), IRN (23), IP (21)
+median over included regions of mean covariate-only AUC 0.689
+  SIG RSPd: n_sessions 16, n_mice 14, z 3.51, p 2.26e-04, q 0.036, effect 0.089 ± 0.022 (SEM), mean AUC 0.740, null median 0.651
+  SIG MRN: n_sessions 74, n_mice 50, z 3.33, p 4.40e-04, q 0.036, effect 0.045 ± 0.013 (SEM), mean AUC 0.725, null median 0.680
+  top 8 by p: RSPd (n=16, z=3.51, q=0.036, eff=0.089); MRN (n=74, z=3.33, q=0.036, eff=0.045); VISp (n=30, z=2.83, q=0.094, eff=0.059); MD (n=14, z=2.81, q=0.094, eff=0.071); MDRN (n=5, z=2.76, q=0.094, eff=0.115); IC (n=10, z=2.65, q=0.109, eff=0.091); MS (n=3, z=2.59, q=0.112, eff=0.183); SPVO (n=6, z=2.49, q=0.132, eff=0.120)
+  H2: U 53, n_A 12, n_B 7, median A 0.035, median B 0.018, p exact 0.1922, p normal-approx 0.1874, ties False, stored p 0.1922
+    A: ACAd 0.026, ACAv 0.051, APN 0.040, ILA 0.009, MOp 0.037, MOs 0.022, MRN 0.045, ORBl 0.063, PAG 0.033, PL 0.014, SCm 0.032, SCs 0.042
+    B: AUDp 0.042, SSp-bfd 0.006, SSp-ll -0.001, SSp-m 0.049, SSp-tr 0.018, SSp-ul 0.003, VISp 0.059
+
+## S3_trialnum_pupil
+sessions with >=1 scored pair 331; pairs 1812; regions any 232; included (>=3 sessions) 167
+mean pair AUC 0.611; mean pair null median 0.600; mean pair effect 0.012
+min q 0.076; regions q<0.05: 0; uncorrected p<0.05: 15; included regions with effect>0: 112/167
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 19/167; their region x session pairs 238/1720; largest: CA3 (30), LSr (21), IP (20), PIR (17), RSPagl (15), SSp-bfd (15)
+median over included regions of mean covariate-only AUC 0.819
+  top 8 by p: GU (n=3, z=3.32, q=0.076, eff=0.135); RSPd (n=13, z=2.93, q=0.140, eff=0.075); VAL (n=6, z=2.71, q=0.155, eff=0.098); CP (n=47, z=2.68, q=0.155, eff=0.039); AId (n=6, z=2.41, q=0.266, eff=0.083); MD (n=14, z=2.05, q=0.528, eff=0.057); GPe (n=9, z=1.98, q=0.528, eff=0.062); EPv (n=6, z=1.95, q=0.528, eff=0.051)
+  H2: U 62, n_A 12, n_B 8, median A 0.018, median B 0.005, p exact 0.1527, p normal-approx 0.1488, ties False, stored p 0.1527
+
+## S4_thr07
+sessions with >=1 scored pair 364; pairs 2017; regions any 235; included (>=3 sessions) 173
+mean pair AUC 0.659; mean pair null median 0.626; mean pair effect 0.033
+min q 0.037; regions q<0.05: 3; uncorrected p<0.05: 33; included regions with effect>0: 153/173
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 27/173; their region x session pairs 569/1928; largest: MRN (77), CA1 (70), CP (53), DG (51), LP (45), CA3 (38)
+median over included regions of mean covariate-only AUC 0.711
+  SIG MS: n_sessions 3, n_mice 2, z 3.42, p 3.10e-04, q 0.037, effect 0.215 ± 0.060 (SEM), mean AUC 0.835, null median 0.620
+  SIG IP: n_sessions 20, n_mice 17, z 3.31, p 4.74e-04, q 0.037, effect 0.078 ± 0.024 (SEM), mean AUC 0.774, null median 0.696
+  SIG RSPd: n_sessions 19, n_mice 15, z 3.22, p 6.38e-04, q 0.037, effect 0.076 ± 0.021 (SEM), mean AUC 0.701, null median 0.625
+  top 8 by p: MS (n=3, z=3.42, q=0.037, eff=0.215); IP (n=20, z=3.31, q=0.037, eff=0.078); RSPd (n=19, z=3.22, q=0.037, eff=0.076); LSr (n=23, z=2.91, q=0.072, eff=0.068); MEA (n=8, z=2.87, q=0.072, eff=0.064); DCO (n=8, z=2.76, q=0.083, eff=0.108); MDRN (n=5, z=2.71, q=0.083, eff=0.092); SGN (n=7, z=2.65, q=0.083, eff=0.086)
+  H2: U 54, n_A 12, n_B 8, median A 0.041, median B 0.034, p exact 0.3392, p normal-approx 0.3357, ties False, stored p 0.3392
+
+## S4_thr09
+sessions with >=1 scored pair 279; pairs 1539; regions any 225; included (>=3 sessions) 155
+mean pair AUC 0.683; mean pair null median 0.646; mean pair effect 0.037
+min q 0.058; regions q<0.05: 0; uncorrected p<0.05: 30; included regions with effect>0: 128/155
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 22/155; their region x session pairs 385/1444; largest: MRN (59), CA1 (51), CP (37), SCm (33), PAG (23), MOp (22)
+median over included regions of mean covariate-only AUC 0.743
+  top 8 by p: SGN (n=4, z=3.19, q=0.058, eff=0.155); VISp (n=26, z=3.07, q=0.058, eff=0.073); SSp-m (n=7, z=3.03, q=0.058, eff=0.130); RSPd (n=14, z=2.97, q=0.058, eff=0.077); SI (n=9, z=2.75, q=0.091, eff=0.098); PoT (n=7, z=2.62, q=0.112, eff=0.097); MS (n=3, z=2.49, q=0.127, eff=0.178); DCO (n=7, z=2.39, q=0.127, eff=0.102)
+  H2: U 45, n_A 12, n_B 7, median A 0.036, median B 0.043, p exact 0.4185, p normal-approx 0.4163, ties False, stored p 0.4185
+
+## S5_left
+sessions with >=1 scored pair 286; pairs 1553; regions any 224; included (>=3 sessions) 152
+mean pair AUC 0.684; mean pair null median 0.655; mean pair effect 0.029
+min q 0.016; regions q<0.05: 1; uncorrected p<0.05: 26; included regions with effect>0: 110/152
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 25/152; their region x session pairs 381/1448; largest: MRN (64), SCm (39), DG (38), PAG (26), PO (25), CUL4 5 (16)
+median over included regions of mean covariate-only AUC 0.680
+  SIG RSPd: n_sessions 16, n_mice 13, z 3.71, p 1.05e-04, q 0.016, effect 0.101 ± 0.022 (SEM), mean AUC 0.754, null median 0.654
+  top 8 by p: RSPd (n=16, z=3.71, q=0.016, eff=0.101); SGN (n=7, z=3.18, q=0.056, eff=0.107); MD (n=13, z=2.50, q=0.192, eff=0.077); VISp (n=26, z=2.45, q=0.192, eff=0.059); CP (n=41, z=2.40, q=0.192, eff=0.046); VISpl (n=3, z=2.40, q=0.192, eff=0.104); APN (n=28, z=2.34, q=0.192, eff=0.043); SPF (n=5, z=2.32, q=0.192, eff=0.131)
+  H2: U 55, n_A 12, n_B 6, median A 0.036, median B 0.006, p exact 0.0415, p normal-approx 0.0416, ties False, stored p 0.0415
+    A: ACAd 0.040, ACAv 0.020, APN 0.043, ILA 0.065, MOp 0.031, MOs 0.022, MRN 0.021, ORBl 0.009, PAG 0.045, PL 0.046, SCm 0.019, SCs 0.054
+    B: SSp-bfd -0.001, SSp-ll 0.033, SSp-m -0.027, SSp-tr 0.005, SSp-ul 0.007, VISp 0.059
+
+## S5_right
+sessions with >=1 scored pair 268; pairs 1474; regions any 225; included (>=3 sessions) 151
+mean pair AUC 0.683; mean pair null median 0.658; mean pair effect 0.025
+min q 0.159; regions q<0.05: 0; uncorrected p<0.05: 24; included regions with effect>0: 121/151
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 22/151; their region x session pairs 399/1377; largest: MRN (58), CA1 (49), CP (37), SCm (36), CA3 (25), VISp (24)
+median over included regions of mean covariate-only AUC 0.675
+  top 8 by p: SSp-m (n=6, z=2.78, q=0.159, eff=0.127); BST (n=7, z=2.72, q=0.159, eff=0.110); DCO (n=6, z=2.71, q=0.159, eff=0.126); NOD (n=4, z=2.63, q=0.159, eff=0.100); MS (n=3, z=2.51, q=0.170, eff=0.176); SI (n=10, z=2.36, q=0.170, eff=0.079); SPVO (n=4, z=2.30, q=0.170, eff=0.158); MPO (n=3, z=2.29, q=0.170, eff=0.159)
+  H2: U 54, n_A 12, n_B 8, median A 0.023, median B 0.026, p exact 0.3392, p normal-approx 0.3357, ties False, stored p 0.3392
+
+## S6_pseudo_null
+sessions with >=1 scored pair 344; pairs 1887; regions any 233; included (>=3 sessions) 168
+mean pair AUC 0.668; mean pair null median 0.640; mean pair effect 0.028
+min q 0.027; regions q<0.05: 5; uncorrected p<0.05: 47; included regions with effect>0: 137/168
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 17/168; their region x session pairs 305/1794; largest: MRN (74), CA1 (67), ZI (22), PIR (17), LGd (16), RSPagl (15)
+median over included regions of mean covariate-only AUC 0.730
+  SIG APN: n_sessions 31, n_mice 27, z 3.60, p 1.61e-04, q 0.027, effect 0.046 ± 0.010 (SEM), mean AUC 0.704, null median 0.658
+  SIG IRN: n_sessions 22, n_mice 16, z 3.25, p 5.79e-04, q 0.041, effect 0.041 ± 0.019 (SEM), mean AUC 0.740, null median 0.699
+  SIG AId: n_sessions 7, n_mice 7, z 3.08, p 1.03e-03, q 0.041, effect 0.096 ± 0.034 (SEM), mean AUC 0.719, null median 0.623
+  SIG RSPd: n_sessions 16, n_mice 13, z 3.05, p 1.14e-03, q 0.041, effect 0.063 ± 0.023 (SEM), mean AUC 0.722, null median 0.659
+  SIG LSr: n_sessions 21, n_mice 18, z 3.03, p 1.21e-03, q 0.041, effect 0.059 ± 0.018 (SEM), mean AUC 0.668, null median 0.609
+  top 8 by p: APN (n=31, z=3.60, q=0.027, eff=0.046); IRN (n=22, z=3.25, q=0.041, eff=0.041); AId (n=7, z=3.08, q=0.041, eff=0.096); RSPd (n=16, z=3.05, q=0.041, eff=0.063); LSr (n=21, z=3.03, q=0.041, eff=0.059); ICB (n=4, z=2.85, q=0.055, eff=0.101); IP (n=22, z=2.80, q=0.055, eff=0.043); AIv (n=6, z=2.77, q=0.055, eff=0.065)
+  H2: U 63, n_A 12, n_B 8, median A 0.032, median B 0.020, p exact 0.1351, p normal-approx 0.1316, ties False, stored p 0.1351
+
+## S7_k4
+sessions with >=1 scored pair 195; pairs 1064; regions any 209; included (>=3 sessions) 127
+mean pair AUC 0.694; mean pair null median 0.641; mean pair effect 0.053
+min q 0.009; regions q<0.05: 1; uncorrected p<0.05: 24; included regions with effect>0: 113/127
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 18/127; their region x session pairs 215/952; largest: MRN (45), LP (25), CP (23), APN (17), VISp (16), MOp (14)
+median over included regions of mean covariate-only AUC 0.707
+  SIG MD: n_sessions 9, n_mice 8, z 3.80, p 7.10e-05, q 0.009, effect 0.146 ± 0.019 (SEM), mean AUC 0.818, null median 0.672
+  top 8 by p: MD (n=9, z=3.80, q=0.009, eff=0.146); PoT (n=6, z=2.68, q=0.133, eff=0.133); SSp-tr (n=3, z=2.63, q=0.133, eff=0.177); PYR (n=5, z=2.49, q=0.133, eff=0.151); CA3 (n=19, z=2.40, q=0.133, eff=0.070); SPVO (n=5, z=2.40, q=0.133, eff=0.146); VM (n=5, z=2.39, q=0.133, eff=0.109); LD (n=5, z=2.36, q=0.133, eff=0.138)
+  H2: U 13, n_A 10, n_B 4, median A 0.038, median B 0.062, p exact 0.8482, p normal-approx 0.8556, ties False, stored p 0.8482
+    A: ACAd 0.026, ACAv 0.100, APN -0.007, MOp 0.037, MOs 0.006, MRN 0.032, PAG 0.054, PL 0.040, SCm 0.041, SCs 0.084
+    B: SSp-bfd 0.072, SSp-m 0.021, SSp-tr 0.177, VISp 0.052
+
+## S9_right_me_licks
+sessions with >=1 scored pair 336; pairs 1841; regions any 232; included (>=3 sessions) 167
+mean pair AUC 0.665; mean pair null median 0.635; mean pair effect 0.031
+min q 0.157; regions q<0.05: 0; uncorrected p<0.05: 28; included regions with effect>0: 141/167
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 26/167; their region x session pairs 519/1747; largest: MRN (73), CA1 (65), CP (49), DG (48), CA3 (32), PAG (29)
+median over included regions of mean covariate-only AUC 0.740
+  top 8 by p: RSPd (n=16, z=3.11, q=0.157, eff=0.085); MS (n=3, z=2.79, q=0.219, eff=0.177); IRN (n=21, z=2.63, q=0.223, eff=0.058); NOD (n=4, z=2.29, q=0.223, eff=0.102); CU (n=3, z=2.22, q=0.223, eff=0.125); MDRN (n=5, z=2.17, q=0.223, eff=0.077); MD (n=14, z=2.15, q=0.223, eff=0.055); SSp-m (n=10, z=2.13, q=0.223, eff=0.074)
+  H2: U 39, n_A 12, n_B 8, median A 0.029, median B 0.037, p exact 0.7637, p normal-approx 0.7682, ties False, stored p 0.7637
+
+## S10_wheel_only
+sessions with >=1 scored pair 360; pairs 1966; regions any 235; included (>=3 sessions) 174
+mean pair AUC 0.671; mean pair null median 0.639; mean pair effect 0.033
+min q 0.080; regions q<0.05: 0; uncorrected p<0.05: 35; included regions with effect>0: 145/174
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 24/174; their region x session pairs 501/1882; largest: MRN (80), CA1 (70), DG (52), CP (49), CA3 (33), IRN (23)
+median over included regions of mean covariate-only AUC 0.719
+  top 8 by p: MS (n=3, z=3.16, q=0.080, eff=0.208); RSPd (n=16, z=3.12, q=0.080, eff=0.083); SI (n=12, z=2.67, q=0.179, eff=0.083); SGN (n=7, z=2.53, q=0.179, eff=0.087); IP (n=21, z=2.47, q=0.179, eff=0.053); SSp-m (n=10, z=2.44, q=0.179, eff=0.086); PC5 (n=3, z=2.38, q=0.179, eff=0.137); IC (n=12, z=2.38, q=0.179, eff=0.073)
+  H2: U 53, n_A 14, n_B 8, median A 0.035, median B 0.034, p exact 0.5923, p normal-approx 0.5944, ties False, stored p 0.5923
+
+## A10_pooled
+sessions with >=1 scored pair 275; pairs 521; regions any 13; included (>=3 sessions) 13
+mean pair AUC 0.676; mean pair null median 0.647; mean pair effect 0.029
+min q 0.009; regions q<0.05: 1; uncorrected p<0.05: 3; included regions with effect>0: 12/13
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 5/13; their region x session pairs 227/521; largest: CA (87), SSp (47), OLF (35), RSP (33), LS (25)
+median over included regions of mean covariate-only AUC 0.730
+  SIG MB: n_sessions 114, n_mice 65, z 3.21, p 6.70e-04, q 0.009, effect 0.033 ± 0.010 (SEM), mean AUC 0.727, null median 0.694
+  top 8 by p: MB (n=114, z=3.21, q=0.009, eff=0.033); TH (n=121, z=2.30, q=0.071, eff=0.027); AUD (n=7, z=1.67, q=0.172, eff=0.080); EP (n=14, z=1.62, q=0.172, eff=0.046); TT (n=5, z=1.37, q=0.224, eff=0.060); ACA (n=18, z=0.88, q=0.408, eff=0.028); ORB (n=8, z=0.68, q=0.463, eff=0.039); COA (n=7, z=-1.22, q=1.000, eff=-0.030)
+
+## ST_primary
+sessions with >=1 scored pair 18; pairs 176; regions any 49; included (>=3 sessions) 24
+mean pair AUC 0.761; mean pair null median 0.682; mean pair effect 0.079
+min q 1.000; regions q<0.05: 0; uncorrected p<0.05: 0; included regions with effect>0: 23/24
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 13/24; their region x session pairs 93/141; largest: pool:CA (15), MOs (11), pool:MB (11), pool:TH (10), CA1 (8), PL (6)
+median over included regions of mean covariate-only AUC 0.594
+  top 8 by p: pool:OLF (n=3, z=0.64, q=1.000, eff=0.111); SUB (n=5, z=0.61, q=1.000, eff=0.064); CA3 (n=7, z=0.42, q=1.000, eff=0.079); VISa (n=3, z=0.25, q=1.000, eff=0.080); LP (n=3, z=0.07, q=1.000, eff=0.026); SCm (n=5, z=-0.18, q=1.000, eff=0.049); MRN (n=5, z=-0.19, q=1.000, eff=0.119); SNr (n=4, z=-0.42, q=1.000, eff=0.088)
+  H2: U 0, n_A 5, n_B 1, median A 0.049, median B 0.133, p exact 1.0000, p normal-approx 0.9605, ties False, stored p 1.0000
+
+## ST_S8
+sessions with >=1 scored pair 31; pairs 309; regions any 64; included (>=3 sessions) 34
+mean pair AUC 0.715; mean pair null median 0.621; mean pair effect 0.094
+min q 0.099; regions q<0.05: 0; uncorrected p<0.05: 1; included regions with effect>0: 34/34
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 15/34; their region x session pairs 148/268; largest: pool:CA (24), pool:TH (22), CA1 (16), pool:MB (15), DG (13), VISam (10)
+median over included regions of mean covariate-only AUC 0.567
+  top 8 by p: MOs (n=16, z=2.76, q=0.099, eff=0.112); MRN (n=8, z=1.54, q=0.699, eff=0.171); POST (n=3, z=1.50, q=0.699, eff=0.176); LGd (n=10, z=1.31, q=0.699, eff=0.146); pool:LS (n=5, z=0.97, q=0.699, eff=0.158); CP (n=4, z=0.95, q=0.699, eff=0.123); pool:ACA (n=10, z=0.91, q=0.699, eff=0.118); pool:OLF (n=4, z=0.88, q=0.699, eff=0.056)
+  H2: U 2, n_A 6, n_B 1, median A 0.070, median B 0.089, p exact 0.7143, p normal-approx 0.7734, ties False, stored p 0.7143
+
+## ST_S2
+sessions with >=1 scored pair 11; pairs 104; regions any 40; included (>=3 sessions) 13
+mean pair AUC 0.732; mean pair null median 0.654; mean pair effect 0.078
+min q 1.000; regions q<0.05: 0; uncorrected p<0.05: 0; included regions with effect>0: 13/13
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 6/13; their region x session pairs 38/63; largest: pool:CA (9), CA1 (7), pool:TH (7), DG (6), SUB (5), LP (4)
+median over included regions of mean covariate-only AUC 0.600
+  top 8 by p: PL (n=3, z=0.75, q=1.000, eff=0.203); pool:MB (n=4, z=0.43, q=1.000, eff=0.079); MOs (n=5, z=0.19, q=1.000, eff=0.075); VISa (n=4, z=0.00, q=1.000, eff=0.047); SCm (n=3, z=0.00, q=1.000, eff=0.050); VISpm (n=3, z=0.00, q=1.000, eff=0.129); VISp (n=3, z=-0.25, q=1.000, eff=0.078); CA1 (n=7, z=-inf, q=1.000, eff=0.079)
+  H2: U 1, n_A 3, n_B 1, median A 0.075, median B 0.078, p exact 0.7500, p normal-approx 0.8145, ties False, stored p 0.7500
+
+## ST_primary_pseudo
+sessions with >=1 scored pair 23; pairs 223; regions any 51; included (>=3 sessions) 31
+mean pair AUC 0.776; mean pair null median 0.668; mean pair effect 0.108
+min q 0.000; regions q<0.05: 22; uncorrected p<0.05: 23; included regions with effect>0: 31/31
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 0/31; their region x session pairs 0/193; largest: 
+median over included regions of mean covariate-only AUC 0.597
+  SIG pool:TH: n_sessions 14, n_mice 8, z 6.16, p 3.64e-10, q 0.000, effect 0.166 ± 0.012 (SEM), mean AUC 0.870, null median 0.705
+  SIG pool:MB: n_sessions 14, n_mice 7, z 4.56, p 2.55e-06, q 0.000, effect 0.132 ± 0.023 (SEM), mean AUC 0.851, null median 0.719
+  SIG pool:CA: n_sessions 18, n_mice 9, z 4.32, p 7.79e-06, q 0.000, effect 0.103 ± 0.023 (SEM), mean AUC 0.779, null median 0.676
+  SIG CA1: n_sessions 11, n_mice 7, z 4.24, p 1.13e-05, q 0.000, effect 0.126 ± 0.030 (SEM), mean AUC 0.788, null median 0.662
+  SIG LGd: n_sessions 6, n_mice 4, z 3.81, p 6.86e-05, q 0.000, effect 0.163 ± 0.030 (SEM), mean AUC 0.836, null median 0.674
+  SIG MRN: n_sessions 7, n_mice 6, z 2.92, p 1.76e-03, q 0.009, effect 0.123 ± 0.042 (SEM), mean AUC 0.834, null median 0.710
+  SIG MOs: n_sessions 12, n_mice 8, z 2.89, p 1.92e-03, q 0.009, effect 0.078 ± 0.025 (SEM), mean AUC 0.788, null median 0.711
+  SIG DG: n_sessions 8, n_mice 6, z 2.78, p 2.72e-03, q 0.011, effect 0.106 ± 0.037 (SEM), mean AUC 0.730, null median 0.623
+  SIG VISp: n_sessions 8, n_mice 6, z 2.65, p 4.04e-03, q 0.014, effect 0.106 ± 0.053 (SEM), mean AUC 0.748, null median 0.642
+  SIG CA3: n_sessions 8, n_mice 5, z 2.59, p 4.77e-03, q 0.014, effect 0.090 ± 0.027 (SEM), mean AUC 0.746, null median 0.655
+  SIG SNr: n_sessions 4, n_mice 3, z 2.58, p 4.99e-03, q 0.014, effect 0.136 ± 0.016 (SEM), mean AUC 0.825, null median 0.689
+  SIG SCs: n_sessions 6, n_mice 6, z 2.40, p 8.26e-03, q 0.020, effect 0.099 ± 0.055 (SEM), mean AUC 0.663, null median 0.564
+  SIG pool:ORB: n_sessions 5, n_mice 4, z 2.38, p 8.67e-03, q 0.020, effect 0.100 ± 0.035 (SEM), mean AUC 0.773, null median 0.672
+  SIG SUB: n_sessions 5, n_mice 4, z 2.36, p 9.07e-03, q 0.020, effect 0.125 ± 0.034 (SEM), mean AUC 0.726, null median 0.601
+  SIG pool:LS: n_sessions 3, n_mice 3, z 2.33, p 9.96e-03, q 0.020, effect 0.158 ± 0.018 (SEM), mean AUC 0.821, null median 0.663
+  SIG SCm: n_sessions 7, n_mice 5, z 2.32, p 1.03e-02, q 0.020, effect 0.106 ± 0.048 (SEM), mean AUC 0.768, null median 0.662
+  SIG LP: n_sessions 4, n_mice 4, z 2.20, p 1.38e-02, q 0.025, effect 0.110 ± 0.031 (SEM), mean AUC 0.685, null median 0.575
+  SIG PO: n_sessions 3, n_mice 3, z 2.01, p 2.24e-02, q 0.039, effect 0.129 ± 0.048 (SEM), mean AUC 0.834, null median 0.705
+  SIG VISl: n_sessions 3, n_mice 2, z 1.96, p 2.48e-02, q 0.040, effect 0.117 ± 0.076 (SEM), mean AUC 0.714, null median 0.598
+  SIG ZI: n_sessions 3, n_mice 2, z 1.90, p 2.89e-02, q 0.043, effect 0.136 ± 0.055 (SEM), mean AUC 0.830, null median 0.694
+  SIG GPe: n_sessions 3, n_mice 3, z 1.89, p 2.92e-02, q 0.043, effect 0.122 ± 0.051 (SEM), mean AUC 0.872, null median 0.750
+  SIG POST: n_sessions 3, n_mice 3, z 1.88, p 3.03e-02, q 0.043, effect 0.119 ± 0.065 (SEM), mean AUC 0.745, null median 0.625
+  top 8 by p: pool:TH (n=14, z=6.16, q=0.000, eff=0.166); pool:MB (n=14, z=4.56, q=0.000, eff=0.132); pool:CA (n=18, z=4.32, q=0.000, eff=0.103); CA1 (n=11, z=4.24, q=0.000, eff=0.126); LGd (n=6, z=3.81, q=0.000, eff=0.163); MRN (n=7, z=2.92, q=0.009, eff=0.123); MOs (n=12, z=2.89, q=0.009, eff=0.078); DG (n=8, z=2.78, q=0.011, eff=0.106)
+  H2: U 2, n_A 5, n_B 1, median A 0.099, median B 0.106, p exact 0.6667, p normal-approx 0.7209, ties False, stored p 0.6667
+
+## ST_S8_pseudo
+sessions with >=1 scored pair 32; pairs 323; regions any 65; included (>=3 sessions) 36
+mean pair AUC 0.711; mean pair null median 0.648; mean pair effect 0.063
+min q 0.000; regions q<0.05: 13; uncorrected p<0.05: 18; included regions with effect>0: 35/36
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 1/36; their region x session pairs 3/284; largest: pool:SSp (3)
+median over included regions of mean covariate-only AUC 0.568
+  SIG pool:TH: n_sessions 23, n_mice 10, z 5.05, p 2.18e-07, q 0.000, effect 0.095 ± 0.014 (SEM), mean AUC 0.760, null median 0.666
+  SIG LGd: n_sessions 10, n_mice 5, z 3.47, p 2.59e-04, q 0.004, effect 0.111 ± 0.030 (SEM), mean AUC 0.751, null median 0.639
+  SIG pool:CA: n_sessions 25, n_mice 10, z 3.30, p 4.75e-04, q 0.004, effect 0.062 ± 0.018 (SEM), mean AUC 0.723, null median 0.661
+  SIG MOs: n_sessions 16, n_mice 9, z 3.23, p 6.16e-04, q 0.004, effect 0.067 ± 0.018 (SEM), mean AUC 0.752, null median 0.685
+  SIG pool:LS: n_sessions 5, n_mice 4, z 3.19, p 7.05e-04, q 0.004, effect 0.123 ± 0.016 (SEM), mean AUC 0.787, null median 0.664
+  SIG CA1: n_sessions 17, n_mice 9, z 3.14, p 8.41e-04, q 0.004, effect 0.073 ± 0.021 (SEM), mean AUC 0.710, null median 0.638
+  SIG VPL: n_sessions 4, n_mice 3, z 3.12, p 9.12e-04, q 0.004, effect 0.141 ± 0.038 (SEM), mean AUC 0.754, null median 0.613
+  SIG pool:MB: n_sessions 16, n_mice 8, z 3.10, p 9.75e-04, q 0.004, effect 0.078 ± 0.021 (SEM), mean AUC 0.779, null median 0.702
+  SIG VISl: n_sessions 3, n_mice 2, z 2.89, p 1.92e-03, q 0.008, effect 0.109 ± 0.043 (SEM), mean AUC 0.697, null median 0.588
+  SIG SCs: n_sessions 7, n_mice 6, z 2.63, p 4.23e-03, q 0.015, effect 0.075 ± 0.023 (SEM), mean AUC 0.628, null median 0.553
+  SIG MRN: n_sessions 9, n_mice 7, z 2.54, p 5.58e-03, q 0.018, effect 0.075 ± 0.011 (SEM), mean AUC 0.779, null median 0.704
+  SIG CA3: n_sessions 9, n_mice 6, z 2.35, p 9.31e-03, q 0.028, effect 0.065 ± 0.027 (SEM), mean AUC 0.722, null median 0.657
+  SIG POST: n_sessions 4, n_mice 3, z 2.17, p 1.50e-02, q 0.041, effect 0.116 ± 0.034 (SEM), mean AUC 0.742, null median 0.626
+  top 8 by p: pool:TH (n=23, z=5.05, q=0.000, eff=0.095); LGd (n=10, z=3.47, q=0.004, eff=0.111); pool:CA (n=25, z=3.30, q=0.004, eff=0.062); MOs (n=16, z=3.23, q=0.004, eff=0.067); pool:LS (n=5, z=3.19, q=0.004, eff=0.123); CA1 (n=17, z=3.14, q=0.004, eff=0.073); VPL (n=4, z=3.12, q=0.004, eff=0.141); pool:MB (n=16, z=3.10, q=0.004, eff=0.078)
+  H2: U 4, n_A 6, n_B 1, median A 0.059, median B 0.044, p exact 0.4286, p normal-approx 0.4013, ties False, stored p 0.4286
+
+## ST_S2_pseudo
+sessions with >=1 scored pair 21; pairs 203; regions any 52; included (>=3 sessions) 27
+mean pair AUC 0.742; mean pair null median 0.624; mean pair effect 0.119
+min q 0.000; regions q<0.05: 21; uncorrected p<0.05: 23; included regions with effect>0: 27/27
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 0/27; their region x session pairs 0/167; largest: 
+median over included regions of mean covariate-only AUC 0.617
+  SIG pool:MB: n_sessions 10, n_mice 6, z 6.23, p 2.30e-10, q 0.000, effect 0.189 ± 0.021 (SEM), mean AUC 0.859, null median 0.669
+  SIG pool:TH: n_sessions 13, n_mice 7, z 4.90, p 4.72e-07, q 0.000, effect 0.137 ± 0.018 (SEM), mean AUC 0.786, null median 0.649
+  SIG pool:CA: n_sessions 16, n_mice 8, z 4.81, p 7.42e-07, q 0.000, effect 0.113 ± 0.022 (SEM), mean AUC 0.734, null median 0.621
+  SIG SCm: n_sessions 7, n_mice 5, z 4.62, p 1.92e-06, q 0.000, effect 0.170 ± 0.028 (SEM), mean AUC 0.800, null median 0.629
+  SIG VISp: n_sessions 5, n_mice 4, z 4.03, p 2.78e-05, q 0.000, effect 0.185 ± 0.042 (SEM), mean AUC 0.764, null median 0.578
+  SIG MOs: n_sessions 9, n_mice 5, z 3.86, p 5.76e-05, q 0.000, effect 0.112 ± 0.021 (SEM), mean AUC 0.768, null median 0.656
+  SIG VISam: n_sessions 5, n_mice 4, z 3.63, p 1.40e-04, q 0.001, effect 0.138 ± 0.021 (SEM), mean AUC 0.754, null median 0.616
+  SIG SCs: n_sessions 6, n_mice 5, z 3.44, p 2.89e-04, q 0.001, effect 0.127 ± 0.033 (SEM), mean AUC 0.686, null median 0.558
+  SIG PL: n_sessions 4, n_mice 3, z 3.32, p 4.51e-04, q 0.001, effect 0.142 ± 0.032 (SEM), mean AUC 0.827, null median 0.685
+  SIG PO: n_sessions 4, n_mice 3, z 3.24, p 6.04e-04, q 0.001, effect 0.153 ± 0.023 (SEM), mean AUC 0.782, null median 0.629
+  SIG POST: n_sessions 3, n_mice 3, z 3.23, p 6.11e-04, q 0.001, effect 0.198 ± 0.042 (SEM), mean AUC 0.778, null median 0.580
+  SIG LP: n_sessions 7, n_mice 5, z 3.16, p 7.85e-04, q 0.002, effect 0.097 ± 0.054 (SEM), mean AUC 0.661, null median 0.564
+  SIG CA1: n_sessions 12, n_mice 7, z 2.99, p 1.41e-03, q 0.003, effect 0.087 ± 0.025 (SEM), mean AUC 0.697, null median 0.611
+  SIG MRN: n_sessions 5, n_mice 5, z 2.79, p 2.66e-03, q 0.005, effect 0.131 ± 0.048 (SEM), mean AUC 0.776, null median 0.645
+  SIG DG: n_sessions 10, n_mice 7, z 2.64, p 4.11e-03, q 0.007, effect 0.091 ± 0.033 (SEM), mean AUC 0.692, null median 0.600
+  SIG CA3: n_sessions 5, n_mice 4, z 2.63, p 4.25e-03, q 0.007, effect 0.101 ± 0.051 (SEM), mean AUC 0.719, null median 0.618
+  SIG pool:RSP: n_sessions 5, n_mice 4, z 2.61, p 4.52e-03, q 0.007, effect 0.111 ± 0.049 (SEM), mean AUC 0.742, null median 0.632
+  SIG pool:ORB: n_sessions 5, n_mice 4, z 2.57, p 5.16e-03, q 0.008, effect 0.097 ± 0.027 (SEM), mean AUC 0.761, null median 0.664
+  SIG POL: n_sessions 3, n_mice 3, z 2.30, p 1.07e-02, q 0.015, effect 0.131 ± 0.035 (SEM), mean AUC 0.729, null median 0.598
+  SIG SUB: n_sessions 7, n_mice 5, z 2.28, p 1.14e-02, q 0.015, effect 0.079 ± 0.020 (SEM), mean AUC 0.666, null median 0.587
+  SIG pool:LS: n_sessions 4, n_mice 4, z 2.15, p 1.57e-02, q 0.020, effect 0.110 ± 0.028 (SEM), mean AUC 0.733, null median 0.623
+  top 8 by p: pool:MB (n=10, z=6.23, q=0.000, eff=0.189); pool:TH (n=13, z=4.90, q=0.000, eff=0.137); pool:CA (n=16, z=4.81, q=0.000, eff=0.113); SCm (n=7, z=4.62, q=0.000, eff=0.170); VISp (n=5, z=4.03, q=0.000, eff=0.185); MOs (n=9, z=3.86, q=0.000, eff=0.112); VISam (n=5, z=3.63, q=0.001, eff=0.138); SCs (n=6, z=3.44, q=0.001, eff=0.127)
+  H2: U 0, n_A 5, n_B 1, median A 0.131, median B 0.185, p exact 1.0000, p normal-approx 0.9605, ties False, stored p 1.0000
+
+## ST_S9
+sessions with >=1 scored pair 18; pairs 176; regions any 49; included (>=3 sessions) 24
+mean pair AUC 0.751; mean pair null median 0.680; mean pair effect 0.072
+min q 1.000; regions q<0.05: 0; uncorrected p<0.05: 0; included regions with effect>0: 23/24
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 16/24; their region x session pairs 112/141; largest: pool:CA (15), MOs (11), pool:MB (11), pool:TH (10), CA1 (8), CA3 (7)
+median over included regions of mean covariate-only AUC 0.628
+  top 8 by p: pool:OLF (n=3, z=0.64, q=1.000, eff=0.121); SUB (n=5, z=0.61, q=1.000, eff=0.099); VISa (n=3, z=0.54, q=1.000, eff=0.100); LP (n=3, z=0.41, q=1.000, eff=0.052); MRN (n=5, z=0.19, q=1.000, eff=0.114); pool:TT (n=3, z=-0.39, q=1.000, eff=0.010); SNr (n=4, z=-0.42, q=1.000, eff=0.098); VISam (n=3, z=-0.70, q=1.000, eff=0.045)
+  H2: U 1, n_A 5, n_B 1, median A 0.045, median B 0.105, p exact 0.8333, p normal-approx 0.8792, ties False, stored p 0.8333
+
+## ST_S3
+sessions with >=1 scored pair 18; pairs 176; regions any 49; included (>=3 sessions) 24
+mean pair AUC 0.598; mean pair null median 0.571; mean pair effect 0.028
+min q 1.000; regions q<0.05: 0; uncorrected p<0.05: 0; included regions with effect>0: 19/24
+included regions with Stouffer z = -inf (>= 1 session with p = 1): 19/24; their region x session pairs 120/141; largest: pool:CA (15), MOs (11), pool:MB (11), pool:TH (10), CA1 (8), CA3 (7)
+median over included regions of mean covariate-only AUC 0.877
+  top 8 by p: LP (n=3, z=0.80, q=1.000, eff=0.111); SUB (n=5, z=0.50, q=1.000, eff=0.028); VISam (n=3, z=0.39, q=1.000, eff=0.139); SCs (n=5, z=0.19, q=1.000, eff=0.072); LGd (n=5, z=-0.08, q=1.000, eff=0.042); ACB (n=3, z=-inf, q=1.000, eff=0.071); CA1 (n=8, z=-inf, q=1.000, eff=0.019); CA3 (n=7, z=-inf, q=1.000, eff=-0.016)
+  H2: U 5, n_A 5, n_B 1, median A 0.019, median B 0.011, p exact 0.1667, p normal-approx 0.1208, ties False, stored p 0.1667
+
+## Regions significant in any IBL sensitivity analysis, with their primary values
+  S1_block_labels: RSPd (q=0.036) | primary n=16, z=3.04, p=0.0012, q=0.181, eff=0.086
+  S1_block_labels: MRN (q=0.036) | primary n=74, z=-inf, p=1.0000, q=1.000, eff=0.027
+  S4_thr07: MS (q=0.037) | primary n=3, z=2.86, p=0.0022, q=0.181, eff=0.200
+  S4_thr07: IP (q=0.037) | primary n=20, z=2.28, p=0.0112, q=0.238, eff=0.057
+  S4_thr07: RSPd (q=0.037) | primary n=16, z=3.04, p=0.0012, q=0.181, eff=0.086
+  S5_left: RSPd (q=0.016) | primary n=16, z=3.04, p=0.0012, q=0.181, eff=0.086
+  S6_pseudo_null: APN (q=0.027) | primary n=31, z=1.85, p=0.0320, q=0.238, eff=0.036
+  S6_pseudo_null: IRN (q=0.041) | primary n=22, z=2.33, p=0.0098, q=0.238, eff=0.050
+  S6_pseudo_null: AId (q=0.041) | primary n=7, z=2.29, p=0.0110, q=0.238, eff=0.086
+  S6_pseudo_null: RSPd (q=0.041) | primary n=16, z=3.04, p=0.0012, q=0.181, eff=0.086
+  S6_pseudo_null: LSr (q=0.041) | primary n=21, z=-inf, p=1.0000, q=1.000, eff=0.074
+  S7_k4: MD (q=0.009) | primary n=14, z=1.91, p=0.0278, q=0.238, eff=0.054
+  A10_pooled: MB (q=0.009) | not included in primary
+  count of IBL analyses (excl. primary, A10) in which each region is significant: {'RSPd': 4, 'MRN': 1, 'MS': 1, 'IP': 1, 'APN': 1, 'IRN': 1, 'AId': 1, 'LSr': 1, 'MD': 1, 'MB': 1}
+  S5 rule (A8): regions significant in BOTH S5_left and S5_right: none
+  q across IBL analyses, RSPd: primary:0.181 S1_block_labels:0.036 S3_trialnum_pupil:0.140 S4_thr07:0.037 S4_thr09:0.058 S5_left:0.016 S5_right:0.414 S6_pseudo_null:0.041 S7_k4:1.000 S9_right_me_licks:0.157 S10_wheel_only:0.080
+  q across IBL analyses, MRN: primary:1.000 S1_block_labels:0.036 S3_trialnum_pupil:0.846 S4_thr07:1.000 S4_thr09:1.000 S5_left:1.000 S5_right:1.000 S6_pseudo_null:1.000 S7_k4:1.000 S9_right_me_licks:1.000 S10_wheel_only:1.000
+  q across IBL analyses, MS: primary:0.181 S1_block_labels:0.112 S3_trialnum_pupil:0.540 S4_thr07:0.037 S4_thr09:0.127 S5_left:- S5_right:0.170 S6_pseudo_null:0.114 S7_k4:- S9_right_me_licks:0.219 S10_wheel_only:0.080
+  q across IBL analyses, MD: primary:0.238 S1_block_labels:0.094 S3_trialnum_pupil:0.528 S4_thr07:0.135 S4_thr09:0.169 S5_left:0.192 S5_right:0.368 S6_pseudo_null:0.219 S7_k4:0.009 S9_right_me_licks:0.223 S10_wheel_only:0.232
+  q across IBL analyses, IP: primary:0.238 S1_block_labels:1.000 S3_trialnum_pupil:1.000 S4_thr07:0.037 S4_thr09:0.310 S5_left:0.239 S5_right:1.000 S6_pseudo_null:0.055 S7_k4:0.251 S9_right_me_licks:0.223 S10_wheel_only:0.179
+  q across IBL analyses, APN: primary:0.238 S1_block_labels:0.181 S3_trialnum_pupil:0.846 S4_thr07:0.135 S4_thr09:0.350 S5_left:0.192 S5_right:0.584 S6_pseudo_null:0.027 S7_k4:1.000 S9_right_me_licks:0.223 S10_wheel_only:0.313
+  q across IBL analyses, IRN: primary:0.238 S1_block_labels:1.000 S3_trialnum_pupil:0.751 S4_thr07:0.083 S4_thr09:0.127 S5_left:0.239 S5_right:0.173 S6_pseudo_null:0.041 S7_k4:0.259 S9_right_me_licks:0.223 S10_wheel_only:1.000
+  q across IBL analyses, AId: primary:0.238 S1_block_labels:1.000 S3_trialnum_pupil:0.266 S4_thr07:0.265 S4_thr09:1.000 S5_left:1.000 S5_right:1.000 S6_pseudo_null:0.041 S7_k4:1.000 S9_right_me_licks:0.223 S10_wheel_only:0.232
+  q across IBL analyses, LSr: primary:1.000 S1_block_labels:1.000 S3_trialnum_pupil:1.000 S4_thr07:0.072 S4_thr09:0.206 S5_left:1.000 S5_right:1.000 S6_pseudo_null:0.041 S7_k4:1.000 S9_right_me_licks:1.000 S10_wheel_only:1.000
+
+## Manuscript Table 1: primary top 8 by p (+ MD), with S7 (K=4) values
+  RSPd: n=16, z=3.04, q=0.181, eff=0.086 | S7 n=11, q=1.000, eff=0.066
+  MS: n=3, z=2.86, q=0.181, eff=0.200 | S7 not included (n=1 < 3)
+  IRN: n=22, z=2.33, q=0.238, eff=0.050 | S7 n=13, q=0.259, eff=0.056
+  AId: n=7, z=2.29, q=0.238, eff=0.086 | S7 n=5, q=1.000, eff=0.078
+  IP: n=20, z=2.28, q=0.238, eff=0.057 | S7 n=13, q=0.251, eff=0.051
+  SGN: n=7, z=2.26, q=0.238, eff=0.081 | S7 n=6, q=0.334, eff=0.057
+  MEA: n=8, z=2.25, q=0.238, eff=0.062 | S7 n=6, q=0.233, eff=0.056
+  NOD: n=4, z=2.22, q=0.238, eff=0.101 | S7 not included (n=2 < 3)
+  MD: n=14, z=1.91, q=0.238, eff=0.054 | S7 n=9, q=0.009, eff=0.146
+  IBL sensitivity runs (of 10) with >= 1 region q<0.05: 5 ['S1_block_labels', 'S4_thr07', 'S5_left', 'S6_pseudo_null', 'S7_k4']
+
+## H3 re-check (Spearman from h3_pairs.csv; independent 10,000-permutation p with Python RNG)
+  ST_primary all: n 24, rho -0.200 (stored -0.200), p_perm here 0.833 (stored 0.831), underpowered False, supported False
+  ST_primary beryl_only: n 16, rho -0.132 (stored -0.132), p_perm here 0.688 (stored 0.693), underpowered False, supported False
+  ST_S8 all: n 34, rho -0.352 (stored -0.352), p_perm here 0.980 (stored 0.981), underpowered False, supported False
+  ST_S8 beryl_only: n 24, rho -0.581 (stored -0.581), p_perm here 0.998 (stored 0.999), underpowered False, supported False
+  ST_S2 all: n 13, rho -0.357 (stored -0.357), p_perm here 0.887 (stored 0.887), underpowered False, supported False
+  ST_S2 beryl_only: n 10, rho -0.333 (stored -0.333), p_perm here 0.835 (stored 0.830), underpowered False, supported False
+  ST_primary_pseudo all: n 31, rho -0.266 (stored -0.266), p_perm here 0.926 (stored 0.926), underpowered False, supported False
+  ST_primary_pseudo beryl_only: n 22, rho -0.331 (stored -0.331), p_perm here 0.940 (stored 0.933), underpowered False, supported False
+  ST_S8_pseudo all: n 36, rho -0.155 (stored -0.155), p_perm here 0.818 (stored 0.818), underpowered False, supported False
+  ST_S8_pseudo beryl_only: n 26, rho -0.203 (stored -0.203), p_perm here 0.845 (stored 0.848), underpowered False, supported False
+  ST_S2_pseudo all: n 27, rho -0.196 (stored -0.196), p_perm here 0.841 (stored 0.841), underpowered False, supported False
+  ST_S2_pseudo beryl_only: n 20, rho -0.194 (stored -0.194), p_perm here 0.793 (stored 0.802), underpowered False, supported False
+  ST_S9 all: n 24, rho -0.076 (stored -0.076), p_perm here 0.634 (stored 0.648), underpowered False, supported False
+  ST_S9 beryl_only: n 16, rho -0.041 (stored -0.041), p_perm here 0.561 (stored 0.570), underpowered False, supported False
+  ST_S3 all: n 24, rho 0.046 (stored 0.046), p_perm here 0.416 (stored 0.407), underpowered False, supported False
+  ST_S3 beryl_only: n 16, rho 0.156 (stored 0.156), p_perm here 0.284 (stored 0.281), underpowered False, supported False
+  range over all 16 H3 tests: rho -0.581 to 0.156; stored p 0.281 to 0.999
+
+## Session tables (results/decode/<analysis>/sessions.csv)
+  primary: rows 459, done 344 (118 mice), skipped 115, done with 0 donors 2, done with >=1 donor 342 (118 mice), donors median 165 (min 0, max 200)
+    skip reasons: {'covariate whisker_me_left not available (non-missing 0.00)': 22, 'fewer than 20 engaged / 20 disengaged usable trials': 90, 'no region with >= 5 good units': 3}
+    done sessions: median engaged trials 275, median disengaged 101, mice 118
+  S1_block_labels: rows 459, done 344 (122 mice), skipped 115, done with 0 donors 2, done with >=1 donor 342 (122 mice), donors median 166 (min 0, max 200)
+  S3_trialnum_pupil: rows 459, done 332 (116 mice), skipped 127, done with 0 donors 1, done with >=1 donor 331 (116 mice), donors median 168.5 (min 0, max 200)
+  S4_thr07: rows 459, done 366 (123 mice), skipped 93, done with 0 donors 2, done with >=1 donor 364 (123 mice), donors median 176 (min 0, max 200)
+  S4_thr09: rows 459, done 281 (112 mice), skipped 178, done with 0 donors 2, done with >=1 donor 279 (112 mice), donors median 130 (min 0, max 200)
+  S5_left: rows 459, done 288 (113 mice), skipped 171, done with 0 donors 2, done with >=1 donor 286 (113 mice), donors median 136.5 (min 0, max 200)
+  S5_right: rows 459, done 270 (105 mice), skipped 189, done with 0 donors 2, done with >=1 donor 268 (105 mice), donors median 132 (min 0, max 200)
+  S6_pseudo_null: rows 459, done 344 (118 mice), skipped 115, done with 0 donors 0, done with >=1 donor 344 (118 mice), donors median 200 (min 164, max 200)
+  S7_k4: rows 459, done 197 (90 mice), skipped 262, done with 0 donors 2, done with >=1 donor 195 (90 mice), donors median 77 (min 0, max 139)
+  S9_right_me_licks: rows 459, done 336 (117 mice), skipped 123, done with 0 donors 0, done with >=1 donor 336 (117 mice), donors median 167.5 (min 2, max 200)
+  S10_wheel_only: rows 459, done 362 (127 mice), skipped 97, done with 0 donors 2, done with >=1 donor 360 (127 mice), donors median 164.5 (min 0, max 200)
+  A10_pooled: rows 459, done 275 (112 mice), skipped 184, done with 0 donors 0, done with >=1 donor 275 (112 mice), donors median 161 (min 2, max 200)
+  ST_primary: rows 39, done 23 (9 mice), skipped 16, done with 0 donors 5, done with >=1 donor 18 (9 mice), donors median 2 (min 0, max 5)
+  ST_S8: rows 39, done 32 (10 mice), skipped 7, done with 0 donors 1, done with >=1 donor 31 (10 mice), donors median 8 (min 0, max 16)
+  ST_S2: rows 39, done 21 (8 mice), skipped 18, done with 0 donors 10, done with >=1 donor 11 (7 mice), donors median 1 (min 0, max 3)
+  ST_primary_pseudo: rows 39, done 23 (9 mice), skipped 16, done with 0 donors 0, done with >=1 donor 23 (9 mice), donors median 200 (min 200, max 200)
+  ST_S8_pseudo: rows 39, done 32 (10 mice), skipped 7, done with 0 donors 0, done with >=1 donor 32 (10 mice), donors median 200 (min 200, max 200)
+  ST_S2_pseudo: rows 39, done 21 (8 mice), skipped 18, done with 0 donors 0, done with >=1 donor 21 (8 mice), donors median 200 (min 200, max 200)
+  ST_S9: rows 39, done 23 (9 mice), skipped 16, done with 0 donors 5, done with >=1 donor 18 (9 mice), donors median 2 (min 0, max 5)
+  ST_S3: rows 39, done 23 (9 mice), skipped 16, done with 0 donors 5, done with >=1 donor 18 (9 mice), donors median 2 (min 0, max 5)
+
+## K=3 'disengaged' trials under K=4 (glmhmm_summary_k4.json crosstab)
+  total K=3 disengaged 52269; -> K=4 engaged 22069 (0.422 of all); among those labelled under K=4: 0.554; kappa 0.551, n 190609
+
+## GLM-HMM held-out bits/trial vs K=1 (mean over 5 folds)
+  glmhmm_cv.csv: K=1: 0.000, K=2: 0.057, K=3: 0.084, K=4: 0.095
+  steinmetz_glmhmm_cv.csv: K=1: 0.000, K=2: 0.180, K=3: 0.191, K=4: 0.216
