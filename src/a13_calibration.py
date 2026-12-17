@@ -15,6 +15,7 @@ Two questions about the mid-p aggregation, for every analysis:
 
 None of this replaces A13 or the registered result. Nothing here is a confirmatory test.
 
+Needs:  tar -xzf results/decode_per_session.tar.gz -C results
 Run:    python src/a13_calibration.py [--decode-dir DIR]
 Output: results/exploratory/a13_calibration.json
 """

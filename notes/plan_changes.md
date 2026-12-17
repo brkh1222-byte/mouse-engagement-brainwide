@@ -159,7 +159,7 @@ Every change to PROPOSAL.md / TASKS.md or to the planned method, with date and r
 ## 2026-12-17 (Claude, on the `preprint` branch, at the student's request)
 
 44. **A13 run, and two exploratory checks of it.**
-    * **Input:** iMac A's `results/decode/` (archive sha256 008711d1...), unpacked to `/Users/berkh/research/mouse-incoming/decode`. `src/run_a13.py` first verified all 20 analyses: every committed registered table was reproduced byte for byte.
+    * **Input:** iMac A's `results/decode/` (archive sha256 008711d1...), committed without its test folders as `results/decode_per_session.tar.gz`. `src/run_a13.py` first verified all 20 analyses: every committed registered table was reproduced byte for byte.
     * **Result:** H1 under A13: 4 of 168 regions with q < 0.05 (RSPd, CP, LSr: q = 0.0490; MS: q = 0.0499). Registered formula: 0 of 168, smallest q = 0.181. The two disagree, so both are reported (A13, "Status"). S7: MD only, q = 0.0014. H2 and H3 inputs unchanged.
     * **Exploratory checks, written after the A13 result was seen** (`src/a13_calibration.py` -> `results/exploratory/a13_calibration.json`):
       * Calibration: null decodes treated as real give >= 1 significant region in 3.8% of 50,000 repeats (primary); 0 to 4.5% across the 20 analyses. This assumes donor labels are exchangeable with the animal's own labels and draws sessions independently.

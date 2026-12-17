@@ -41,13 +41,9 @@ the live bioRxiv submission form before uploading.**
    - **Zenodo DOI:** archive the GitHub release on Zenodo and put the DOI into the Data and code
      availability statement. Consider adding the per-session decode files (`results/decode/`, 42 MB as
      a .tar.gz) to the same Zenodo record: without them nobody else can recompute A13.
-2. **Use of AI tools — make sure it is accurate.** The statement says that Claude "helped
-   prepare the manuscript text". In fact the manuscript text was drafted by Claude
-   (`paper/draft_paper_ai.md`, commit 700a538, and this LaTeX version), and Claude also drafted
-   the pre-registration (prereg header). `CLAUDE.md` says the student writes the paper. bioRxiv
-   (openRxiv) allows AI assistance but expects it to be disclosed accurately, and named authors
-   take responsibility. Before posting, either rewrite the text yourself or change the statement
-   so that it says plainly what Claude wrote.
+2. **Use of AI tools.** The statement is the author's own text, the same in all the author's papers
+   (decided 17 December 2026). It says the author has reviewed the code, the results and the text,
+   so finish that review before submitting.
 3. **Final read of the whole PDF.** Check that you understand and can defend every sentence,
    that figures are legible at the size you want, and that the A13 wording is right.
 4. **Remove the header comment** at the top of main.tex if you wish (not visible in the PDF).

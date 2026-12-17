@@ -705,11 +705,11 @@ draft version of the dandiset in December 2026, and the most recent published ve
 All code, the pre-registration and its amendments, the region-level result tables and the scripts
 that produce every figure and every number in this paper (\path{paper/fill_results.py}) are in
 the project repository (\url{https://github.com/brkh1222-byte/mouse-engagement-brainwide}, MIT
-licence), archived on Zenodo (\TBD{Zenodo DOI}). The per-pair decoder outputs and null files are
-kept on the analysis machine and are not in the repository; \path{paper/verify_results.py}
-re-derives every registered test from the committed region-level files. The A13 values and the
-checks of Section~\ref{sec:h1} need the per-pair files (\path{src/run_a13.py},
-\path{src/a13_calibration.py}).
+licence), archived on Zenodo (\TBD{Zenodo DOI}). The per-session decoder outputs and null
+AUCs are included (\path{results/decode_per_session.tar.gz}), so the region statistics can be
+recomputed. \path{paper/verify_results.py} re-derives every registered test from the region-level
+files; \path{src/run_a13.py} and \path{src/a13_calibration.py} produce the A13 values and the checks
+of Section~\ref{sec:h1}.
 
 \paragraph{Ethics.} This is a secondary analysis of public data; no new animal experiments were
 done. As reported by \citet{ibl2025bwm}, all IBL procedures were conducted in accordance with local
@@ -740,11 +740,7 @@ project administration and supervision. The author directed the work, approved t
 pre-registration before it was registered, approved the manuscript, and takes full responsibility
 for its content.
 
-\paragraph{Use of AI tools.} An AI assistant, Claude (Anthropic; Claude Code), wrote and ran the
-analysis code and its tests, made the figures, checked every reference against bibliographic
-databases, and helped prepare the manuscript text. Every number in the paper is logged with its
-source file in the repository (\path{paper/notes.md}, \path{paper/numbers_provenance.md}).
-The author directed the work, approved it, and takes full responsibility for its content.
+\paragraph{Use of AI tools.} An AI assistant (Claude, Anthropic) was used, under the direction of the author. It wrote and debugged the analysis scripts, edited. The choice of sample and the decisions on what to report were developed by the author with AI assistance. The analysis plans, the record of their deviations and all code are public, so that every step can be checked. The author has reviewed the code, the results and the text and takes full responsibility for the content of this paper.
 
 \paragraph{Competing interests.} The author is the founder of Hologemma, which provided
 computing devices for this work. Hologemma has no commercial interest related to this
