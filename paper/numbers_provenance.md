@@ -135,3 +135,11 @@ and mouse counts from `results/decode/*/sessions.csv`). Two numbers are new in t
 from `results/exploratory/posthoc_checks.json` → E1_minus_inf_veto.primary: the median number of
 sessions of vetoed regions (14.5) and of the other regions (6); and E5 → S7_k4 (ρ = 0.44, n = 125,
 Fig. 3C, also printed in the figure).
+
+## Added 2026-12-17: amendment A13 and its checks
+
+| Numbers in the paper | Source |
+|---|---|
+| A13 regions, z, q, effects; Table 2 | `results/region_effects*_A13.csv` (`src/run_a13.py`) |
+| Registered results next to A13 | `results/region_effects*.csv` |
+| False-positive rate of A13 (3.8%, 50,000 repeats); smallest q under the three other session p-values (0.060 to 0.087); MD and Steinmetz S8 under them | `results/exploratory/a13_calibration.json` (`src/a13_calibration.py`) |

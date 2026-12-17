@@ -155,3 +155,14 @@ Every change to PROPOSAL.md / TASKS.md or to the planned method, with date and r
       * `src/test_aggregate_a13.py`: 10 tests on synthetic data, all pass. The driver was also run end to end on synthetic decode folders in a scratch copy of the repo (outputs, H1/H2, both figures). Its abort path was tested with a changed committed cell, a missing `.parquet` and a missing folder. Nothing from those dry runs is in the repo.
     * **Not run yet:** `/Users/berkh/research/mouse-incoming/decode` did not exist on 2026-12-15 (the folder `mouse-incoming` was empty). No A13 result exists. To run it, copy iMac A's `results/decode/<analysis>/` folders (`*.parquet` and `*_null.npz`) there and run `.venv/bin/python src/run_a13.py` (first with `--verify-only` if you like).
     * `notes/methods_explained.md` §13 explains the mid-p in plain language.
+
+## 2026-12-17 (Claude, on the `preprint` branch, at the student's request)
+
+44. **A13 run, and two exploratory checks of it.**
+    * **Input:** iMac A's `results/decode/` (archive sha256 008711d1...), unpacked to `/Users/berkh/research/mouse-incoming/decode`. `src/run_a13.py` first verified all 20 analyses: every committed registered table was reproduced byte for byte.
+    * **Result:** H1 under A13: 4 of 168 regions with q < 0.05 (RSPd, CP, LSr: q = 0.0490; MS: q = 0.0499). Registered formula: 0 of 168, smallest q = 0.181. The two disagree, so both are reported (A13, "Status"). S7: MD only, q = 0.0014. H2 and H3 inputs unchanged.
+    * **Exploratory checks, written after the A13 result was seen** (`src/a13_calibration.py` -> `results/exploratory/a13_calibration.json`):
+      * Calibration: null decodes treated as real give >= 1 significant region in 3.8% of 50,000 repeats (primary); 0 to 4.5% across the 20 analyses. This assumes donor labels are exchangeable with the animal's own labels and draws sessions independently.
+      * Convention: three other session p-values that stay below 1 give 0 significant primary regions (smallest q 0.060, 0.068, 0.087). MD in S7 passes under all of them. Steinmetz S8 (5 regions under A13) gives 1, 0 and 0.
+    * **Reading:** the primary H1 result depends on how the veto is removed. The paper calls it weak evidence and the 4 regions candidates.
+    * **Figures:** the `*_A13` brain map and sensitivity overview had overlapping text; only labels and layout changed. The paper now shows the A13 versions, with registered counts in the panels and registered results in Tables 1 and 3.

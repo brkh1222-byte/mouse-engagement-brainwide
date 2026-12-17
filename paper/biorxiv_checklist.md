@@ -35,18 +35,12 @@ the live bioRxiv submission form before uploading.**
 1. **Fill in every `[TBD: …]`.** No red text may remain in the PDF.
    Run `grep -n "TBD" paper/main.tex paper/results_macros.tex`; only the `\TBD` definition
    line in main.tex should remain.
-   - **A13 numbers.** When `results/region_effects_A13.csv`, `results/region_summary_A13.json`
-     and `results/h1_h2_summary_A13.json` exist (plus `region_effects_A13_<analysis>.csv` for
-     other analyses), re-run `python3 paper/fill_results.py` and recompile. The abstract,
-     Results 3.1, Table 2 and the Discussion then switch to the A13 text automatically. Then:
-     - check that the mid-p formula in Methods (Section 2.9) matches amendment A13 as committed,
-       and that the amendment's date and wording agree with the description there;
-     - re-read the abstract, Section 3.1 and the Discussion with the A13 result in place. If
-       A13 makes regions significant, decide whether the sentence "Our results do not support a
-       robust, replicable region-level map…" and the Conclusion still say what you mean;
-     - check that the script printed no `WARNING`.
+   - **A13 numbers: done (17 December 2026).** H1 is not supported with the registered formula and is
+     supported, only just, with A13 (4 regions, q = 0.049 to 0.0499). Read the abstract, Section 3.1
+     and the Discussion and check that "this evidence is weak" and the Conclusion say what you mean.
    - **Zenodo DOI:** archive the GitHub release on Zenodo and put the DOI into the Data and code
-     availability statement.
+     availability statement. Consider adding the per-session decode files (`results/decode/`, 42 MB as
+     a .tar.gz) to the same Zenodo record: without them nobody else can recompute A13.
 2. **Use of AI tools — make sure it is accurate.** The statement says that Claude "helped
    prepare the manuscript text". In fact the manuscript text was drafted by Claude
    (`paper/draft_paper_ai.md`, commit 700a538, and this LaTeX version), and Claude also drafted

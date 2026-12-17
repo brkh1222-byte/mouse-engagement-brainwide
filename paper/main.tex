@@ -43,7 +43,7 @@
 \author{Berkh Jadamba\\[4pt]
 \small Independent researcher\\
 \small Correspondence: \href{mailto:brkh1222@gmail.com}{brkh1222@gmail.com}}
-\date{Preprint, 15 December 2026}
+\date{Preprint, 17 December 2026}
 
 \begin{document}
 \maketitle
@@ -64,25 +64,22 @@ stimulus onset), with block prior, wheel speed and whisker motion energy regress
 compared with a session-permutation null that keeps the slow time structure of the labels.
 In the primary IBL analysis (\RPrimSessions{} sessions, \RPrimDoneMice{} mice, \RPrimRegions{}
 regions),
-\ifAthready
-after a post-hoc correction of a defect in the registered rule for combining sessions
-(Amendment A13; a single session with $p = 1$ vetoed a whole region), \RAthHoneSentence{}. With the
-registered formula, no region passed (smallest $q = \RPrimMinQtwo$; H1 not supported as registered).
-\else
 no region passed false-discovery-rate correction with the registered rule for combining sessions
-(smallest $q = \RPrimMinQtwo$; H1 not supported). That rule has a defect: a single session with
-$p = 1$ vetoes a whole region. A post-hoc correction (Amendment A13) gives \RAthHoneSentence.
-\fi
+(smallest $q = \RPrimMinQtwo$), so H1 was not supported as registered. That rule has a defect: one
+session with $p = 1$ vetoes a whole region. A post-hoc correction, fixed before its result was
+known (Amendment A13), gave \RAthNsig{} regions just below the threshold (\RAthSigList;
+all with $q \geq \RAthMinQ$). Three other ways of removing the veto gave none (smallest
+$q = \RAthAltMinQlo$--$\RAthAltMinQhi$), so this evidence is weak.
 In the pre-registered four-state sensitivity analysis, which separates ``engaged but
 block-biased'' trials from disengaged ones, one region passed: the mediodorsal thalamus (MD;
-\RSevenMDn{} sessions, $q = \RSevenMDq$). Effect sizes in midbrain/frontal regions were no larger
+\RSevenMDn{} sessions, $q = \RSevenMDq$ as registered, $\RAthSevenMinQ$ corrected). Effect sizes in midbrain/frontal regions were no larger
 than in primary sensory cortex (Mann--Whitney $p = \RHtwoPtwo$; H2 not supported). IBL and
 Steinmetz region effects did not correlate positively (Spearman $\rho = \RHthreeRhotwo$ over
 \RHthreeN{} shared regions, $p = \RHthreePtwo$; H3 not supported); across all \RHthreeNtests{}
 replication variants, $\rho$ ranged from \RHthreeRhoMin{} to \RHthreeRhoMax{} (all
 $p \geq \RHthreePMin$). The dorsal retrosplenial cortex was the most consistent region: it ranked
 first in the primary analysis and passed correction in \RRSPdSigRuns{} of \RSensRuns{}
-sensitivity analyses, but not in the primary one. Our results do not support a robust,
+sensitivity analyses as registered (\RAthRSPdRuns{} with the correction). Our results do not support a robust,
 replicable region-level map of pre-stimulus engagement signals once block prior, movement and
 slow drift are controlled.
 
@@ -363,27 +360,30 @@ regions with $\geq 3$ sessions.
 slow drift. A decoder using only the covariates reached a median region-mean AUC of
 \RPrimCovAUC.
 
-\ifAthready
-\paragraph{H1 with the corrected aggregation (A13, post hoc).} With the mid-p session value,
-\RAthHoneSentence{} (Table~\ref{tab:a13}). Significant regions: \RAthSigDetail. Under A13,
-\RAthNvetoed{} regions had $z = -\infty$.
-
 \paragraph{H1 with the registered formula.} No region had $q < 0.05$ (Table~\ref{tab:top}), so
 \textbf{H1 was not supported as registered}. The smallest $q$ was \RPrimMinQ, shared by the
 dorsal retrosplenial cortex (RSPd; \RPrimRSPdn{} sessions, $z = \RPrimRSPdz$, effect
 $+\RPrimRSPdeff$) and the medial septum (MS; \RPrimMSn{} sessions, $z = \RPrimMSz$, effect
 $+\RPrimMSeff$). \RPrimUncorr{} regions had uncorrected $p < 0.05$.
-\else
-\paragraph{H1 with the registered formula.} No region had $q < 0.05$ (Table~\ref{tab:top}), so
-\textbf{H1 was not supported}. The smallest $q$ was \RPrimMinQ, shared by the dorsal
-retrosplenial cortex (RSPd; \RPrimRSPdn{} sessions, $z = \RPrimRSPdz$, effect $+\RPrimRSPdeff$)
-and the medial septum (MS; \RPrimMSn{} sessions, $z = \RPrimMSz$, effect $+\RPrimMSeff$).
-\RPrimUncorr{} regions had uncorrected $p < 0.05$.
 
-\paragraph{H1 with the corrected aggregation (A13, post hoc).} \RAthHoneSentence{}
-(Table~\ref{tab:a13}).
-\fi
-Descriptively, \RPrimPositive{} of \RPrimRegions{} regions had a positive mean effect. No test of
+\paragraph{H1 with the corrected aggregation (A13, post hoc).} With the mid-p session value, no
+region is vetoed and \RAthNsig{} of \RAthNtested{} regions had $q < 0.05$
+(Table~\ref{tab:a13}, Fig.~\ref{fig:brainmap}), so \textbf{H1 was supported under A13}. The
+regions were \RAthSigDetail. CP and LSr had been vetoed by the registered formula. All
+\RAthNsig{} q-values lie just below 0.05.
+
+\paragraph{How much weight can the A13 result carry?} After seeing it, we ran two exploratory
+checks. First, we tested whether A13 produces false positives. In each session we treated one
+randomly chosen null decode, from the same donor for all regions, as if it were the real one, scored it against the remaining null
+decodes, and repeated the whole region-level test \RAthCalRep{} times. At least one region reached $q < 0.05$ in \RAthCalFwer\% of
+repeats, so the corrected test is calibrated if donor labels are exchangeable with the
+animal's own labels. Second, we replaced the mid-p by three other session p-values that also
+stay below 1: $(1 + \#\{\text{null} \geq \text{real}\})/(2 + n_{\text{null}})$, which A13 had
+rejected in advance, and the registered $p_s$ capped at $n_{\text{null}}/(1 + n_{\text{null}})$
+or at $1 - 1/(2(1 + n_{\text{null}}))$. \textbf{None of the three gave a significant region}
+(smallest $q$ from \RAthAltMinQlo{} to \RAthAltMinQhi). The H1 result therefore depends on how
+the veto is removed, and we treat the \RAthNsig{} regions as candidates.
+\paragraph{Direction of effects.} Descriptively, \RPrimPositive{} of \RPrimRegions{} regions had a positive mean effect. No test of
 this was pre-registered, and regions share sessions, so it should not be read as evidence.
 
 \paragraph{S7 ($K = 4$), reported next to H1 as pre-registered.} With $K = 4$ labels,
@@ -393,9 +393,9 @@ $z = \RSevenMDz$, $q = \RSevenMDq$, effect $+\RSevenMDeff \pm \RSevenMDsem$ SEM;
 \RSevenMDauc{} vs null median \RSevenMDnull). In the primary analysis MD had $q = \RPrimMDq$ and
 effect $+\RPrimMDeff$. The $K = 4$ labels give a cleaner engagement contrast, because they move
 ``engaged but block-biased'' trials out of the disengaged class. But this result rests on
-\RSevenMDn{} sessions from a sensitivity analysis, and it does not change the H1 verdict. With
-the A13 correction, S7 had \RAthSevenNsig{} significant regions (\RAthSevenSigList; smallest $q$:
-\RAthSevenMinQ).
+\RSevenMDn{} sessions from a sensitivity analysis, and it is not a test of H1. With the A13
+correction MD was again the only significant region ($q = \RAthSevenMinQ$), and it also passed
+under all three alternative session p-values.
 
 \begin{table}[tbp]
 \centering
@@ -420,12 +420,13 @@ Region & $n$ & $z$ & $q$ & effect & $n$ & $q$ & effect \\
 \begin{table}[tbp]
 \centering
 \caption{Post-hoc A13 aggregation (mid-p session value; Section~\ref{sec:prereg}) next to the
-registered formula. Regions: included regions ($\geq 3$ sessions). Sources:
+registered formula. Regions: included regions ($\geq 3$ sessions). For the Steinmetz simulated-label null only
+counts are given (Section~\ref{sec:disc}). Sources:
 \texttt{results/region\_effects\_A13*.csv}, \texttt{results/region\_summary\_A13*.json},
 \texttt{results/h1\_h2\_summary\_A13.json}.}
 \label{tab:a13}
 \small
-\begin{tabularx}{\linewidth}{lrXrX}
+\begin{tabularx}{\linewidth}{lr>{\raggedright\arraybackslash}Xr>{\raggedright\arraybackslash}X}
 \toprule
 Analysis & Regions & $q < 0.05$ (A13) & min $q$ (A13) & $q < 0.05$ (registered) \\
 \midrule
@@ -438,13 +439,15 @@ Analysis & Regions & $q < 0.05$ (A13) & min $q$ (A13) & $q < 0.05$ (registered) 
 \begin{landscape}
 \begin{figure}[p]
 \centering
-\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figures/brainmap_engagement}
+\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figures/brainmap_engagement_A13}
 \caption{Brain map of region effect sizes (mean over sessions of real AUC $-$ median
 session-permutation null AUC) on a Swanson flatmap, Beryl regions, block prior and movement
-regressed out; registered formula. (A)~Primary $K = 3$ analysis: \RPrimRegions{} regions tested,
-none with $q < 0.05$; the six highest-$z$ regions are labelled (smallest $q = \RPrimMinQtwo$).
-(B)~S7, $K = 4$, reported next to H1: \RSevenRegions{} regions tested; one, MD, has $q < 0.05$
-($q = \RSevenMDq$, \RSevenMDn{} sessions). Grey: not tested. (C)~$K = 3$ vs $K = 4$ effects for the
+regressed out. Colours (effects) do not depend on the aggregation formula; the labelled regions
+have $q < 0.05$ under A13. (A)~Primary $K = 3$ analysis: \RPrimRegions{} regions tested,
+\RAthNsig{} with $q < 0.05$ under A13 and none under the registered formula (smallest
+$q = \RPrimMinQtwo$). (B)~S7, $K = 4$, reported next to H1: \RSevenRegions{} regions tested; one,
+MD, has $q < 0.05$ under both formulas (A13: $q = \RAthSevenMinQ$; registered: $q = \RSevenMDq$;
+\RSevenMDn{} sessions). Grey: not tested. (C)~$K = 3$ vs $K = 4$ effects for the
 \RKthreeKfourN{} regions in both (Spearman $\rho = \RKthreeKfourRho$); the two analyses share
 neurons and partly overlapping labels, so they are not independent.}
 \label{fig:brainmap}
@@ -493,11 +496,12 @@ Analysis & Sessions & Regions & Regions with $q < 0.05$ & min $q$ & H2 $U$, $p$ 
 \begin{landscape}
 \begin{figure}[p]
 \centering
-\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figures/sensitivity_overview}
-\caption{IBL sensitivity analyses (registered formula). (A)~Regions tested and regions with
-$q < 0.05$ in each analysis, with the H2 p-value. (B)~BH q-value, in every analysis, of each
-region that reaches $q < 0.05$ in at least one analysis (outlined: $q < 0.05$; n/t: not tested,
-$< 3$ sessions). Each analysis has its own FDR family and its own sessions and trials, so
+\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figures/sensitivity_overview_A13}
+\caption{IBL sensitivity analyses with the A13 aggregation; Table~\ref{tab:sens} gives the
+registered formula. (A)~Regions tested and regions with $q < 0.05$ in each analysis, with the
+registered counts and the H2 p-value. (B)~BH q-value, in every analysis, of each
+region that reaches $q < 0.05$ in at least one analysis (outlined: $q < 0.05$; $\dagger$: vetoed
+under the registered formula; n/t: not tested, $< 3$ sessions). Each analysis has its own FDR family and its own sessions and trials, so
 q-values are not directly comparable across columns.}
 \label{fig:sens}
 \end{figure}
@@ -505,17 +509,20 @@ q-values are not directly comparable across columns.}
 
 \paragraph{Which analyses produced significant regions.} \RSensRunsWithSig{} of the \RSensRuns{}
 IBL sensitivity runs found at least one region with $q < 0.05$: S1, S4 at 0.7, S5-left, S6 and S7
-(Table~\ref{tab:sens}, Fig.~\ref{fig:sens}). The regions differed between runs. Separately, the
+(Table~\ref{tab:sens}). With the A13 correction, \RAthSensRunsWithSig{} of \RSensRuns{} did, all
+except S5-right (Table~\ref{tab:a13}, Fig.~\ref{fig:sens}). The regions differed between runs. Separately, the
 pooled IBL analysis used only for H3 (A10) found one significant pool, \RAtenSig{}
 ($q = \RAtenMBq$).
 
 \paragraph{RSPd.} RSPd was the most consistent region. It ranked first in the primary, S5-left and
 S9 analyses, and passed correction in \RRSPdSigRuns{} runs (S1, S4 at 0.7, S5-left and S6), with
-effects of $+\RRSPdEffMin$ to $+\RRSPdEffMax$. It failed in S5-right ($q = \RRSPdSFiverightQ$), so
-by the pre-registered S5 rule \textbf{no region survived S5}.
+effects of $+\RRSPdEffMin$ to $+\RRSPdEffMax$. With the A13 correction it passed in the primary
+analysis and in \RAthRSPdRuns{} of \RSensRuns{} sensitivity runs. It failed in S5-right ($q = \RRSPdSFiverightQ$), so
+by the pre-registered S5 rule \textbf{no region survived S5}, with either formula.
 
-\paragraph{MRN.} MRN passed only in S1. In the primary analysis its $z$ was $-\infty$
-(Section~\ref{sec:veto}).
+\paragraph{MRN.} With the registered formula MRN passed only in S1, and in the primary analysis its
+$z$ was $-\infty$ (Section~\ref{sec:veto}). With A13 it passed in S1 and S6 but not in the primary
+analysis.
 
 \paragraph{Trial number and pupil (S3).} Adding trial number and pupil reduced the mean pair
 effect from \RPrimMeanEff{} to \RSThreeMeanEff{} and raised the covariate-only AUC to
@@ -540,7 +547,10 @@ therefore used \RSTprimSessions{} sessions, \RSTprimPairs{} pairs and \RSTprimRe
 sessions, \RSTSEightRegions{} regions; smallest $q = \RSTSeightMinQ$, \RSTSeightMinQRegion) or in
 S2 (\RSTSTwoSessions{} sessions, \RSTSTwoRegions{} regions). With a median of \RSTprimDonorMed{}
 donors per session, this analysis had little power: \RVetoST{} of \RVetoSTof{} regions had
-$z = -\infty$.
+$z = -\infty$. With the A13 correction the primary analysis and S2 still had no significant region,
+but S8 had \RAthSTSEightNsig{} (\RAthSTSEightSigList; smallest $q = \RAthSTSEightMinQ$). These also
+depend on the convention: the three alternative session p-values of Section~\ref{sec:h1} gave one
+(MOs), none and none.
 
 \paragraph{Simulated-label null (A12, additional).} With this null, \RSTprimarypseudoNsig{} of
 \RSTprimarypseudoRegions{} regions passed correction in the primary analysis,
@@ -615,14 +625,15 @@ with their Beryl children, so the points in panel A are not independent.}
 \paragraph{Main finding.} With block prior and movement regressed out, and with a null that keeps
 the slow structure of the labels, no region's pre-stimulus activity decoded GLM-HMM engagement
 after FDR correction in the pre-registered analysis.
-\ifAthready
-After the post-hoc A13 correction of the aggregation, \RAthHoneSentence; because this correction
-was made after the results were seen, it should be weighed as a post-hoc result.
-\fi
+With the post-hoc A13 correction, \RAthNsig{} regions did (\RAthSigList), and H1 was supported.
+We do not read this as a firm positive result. The correction was made after the registered results
+were seen, all \RAthNsig{} q-values are just below 0.05, MS rests on \RPrimMSn{} sessions, and
+other reasonable ways of removing the veto leave no significant region. The registered null result
+is not firm either, because its formula excluded \RVetoN{} regions whatever their other sessions showed.
 The region ranking did not replicate across labs, and the predicted midbrain/frontal advantage
 over sensory cortex did not appear.
 
-\paragraph{What the null result does and does not mean.} It is not evidence that engagement is
+\paragraph{What the registered null result does and does not mean.} It is not evidence that engagement is
 invisible in pre-stimulus activity. Real AUCs averaged \RPrimMeanAUCtwo{} and most regions had
 small positive effects over the null. But the null itself averaged \RPrimMeanNulltwo, and
 covariates alone reached about \RPrimCovAUCtwo. Most of what pre-stimulus activity shares with
@@ -639,11 +650,11 @@ formula. A future pre-registered study could use $K = 4$ labels and an aggregati
 produce $p = 1$ to test MD and RSPd as specific hypotheses.
 
 \paragraph{RSPd.} The dorsal retrosplenial cortex was the most consistent region across analyses.
-But it did not pass in the primary analysis and failed the pre-registered S5 survival rule, so we
-treat it as a candidate, not a finding. The midbrain reticular formation, which motivated part of
+But it passed the primary analysis only under the post-hoc correction and failed the
+pre-registered S5 survival rule, so we treat it as a candidate, not a finding. The midbrain reticular formation, which motivated part of
 Group A, has recently been studied in the contextual control of perceptual decisions
-\citep{shaker2026}. In our data MRN passed only in the block-aware analysis, and its primary
-statistic under the registered formula was $-\infty$.
+\citep{shaker2026}. In our data MRN did not pass in the primary analysis with either formula; it passed
+in the block-aware analysis with both.
 
 \paragraph{Cross-lab replication.} The H3 failure has several possible causes that this design
 cannot separate: the two ``disengaged'' states are different behaviours (biased choices in IBL,
@@ -664,7 +675,8 @@ coding.
 \item IBL and Steinmetz ``disengaged'' states are different behaviours (biased vs no-go).
 \item Engagement labels depend on the number of GLM-HMM states.
 \item The session-permutation null is conservative, and the registered Stouffer rule gives
-$-\infty$ when a session has $p = 1$. The A13 correction of this defect is post hoc.
+$-\infty$ when a session has $p = 1$. The A13 correction of this defect is post hoc, and the
+primary H1 result depends on the choice of correction.
 \item Region effects for small regions rest on few sessions; MS (\RPrimMSn{} sessions) and MD under
 $K = 4$ (\RSevenMDn{} sessions) are examples.
 \item Movement controls are limited to wheel, whisker-pad or face motion energy and licks; other
@@ -678,8 +690,9 @@ H3 only, and H3 was null with and without pools.
 
 \paragraph{Conclusion.} Under a pre-registered design that controls for the block prior, movement
 and slow drift, we found no robust, replicable region-level map of pre-stimulus engagement
-signals in the mouse brain. MD under $K = 4$ labels and RSPd across sensitivity analyses are
-candidates for a new pre-registered test on independent data.
+signals in the mouse brain. MD under $K = 4$ labels is the result least sensitive to the
+aggregation formula. MD, and RSPd, CP and LSr from the corrected primary analysis, are candidates for a new
+pre-registered test on independent data.
 
 % ---------------------------------------------------------------------------
 \section*{Statements}
@@ -694,7 +707,9 @@ that produce every figure and every number in this paper (\path{paper/fill_resul
 the project repository (\url{https://github.com/brkh1222-byte/mouse-engagement-brainwide}, MIT
 licence), archived on Zenodo (\TBD{Zenodo DOI}). The per-pair decoder outputs and null files are
 kept on the analysis machine and are not in the repository; \path{paper/verify_results.py}
-re-derives every reported test from the committed region-level files.
+re-derives every registered test from the committed region-level files. The A13 values and the
+checks of Section~\ref{sec:h1} need the per-pair files (\path{src/run_a13.py},
+\path{src/a13_calibration.py}).
 
 \paragraph{Ethics.} This is a secondary analysis of public data; no new animal experiments were
 done. As reported by \citet{ibl2025bwm}, all IBL procedures were conducted in accordance with local

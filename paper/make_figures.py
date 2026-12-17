@@ -88,8 +88,10 @@ JOBS = [  # (script and arguments, replacement for plt.subplots or None)
     (["plot_glmhmm.py"], None),
     (["plot_glmhmm.py", "--dataset", "steinmetz"], grid_2x2((10, 7.5))),
     (["plot_brainmap.py"], None),
+    (["plot_brainmap.py", "--a13"], None),
     (["plot_h3.py"], grid_2x2((10, 9.5), span_last=True)),
     (["plot_sensitivity.py"], None),
+    (["plot_sensitivity.py", "--a13"], None),
 ]
 for job, layout in JOBS:
     plt.subplots = layout or _subplots

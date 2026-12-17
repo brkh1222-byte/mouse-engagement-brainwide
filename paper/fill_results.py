@@ -477,7 +477,8 @@ put("KthreeKfourN", ph["E5_ibl_effect_stability_vs_primary"]["S7_k4"]["n"])
 # ------------------------------------------------------------------ A13 (post-hoc mid-p correction)
 A13_NAMES = ["AthReady", "AthNtested", "AthNsig", "AthSigList", "AthMinQ", "AthMinQRegion", "AthNvetoed",
              "AthHoneSentence", "AthSevenNsig", "AthSevenSigList", "AthSevenMinQ", "AthSigDetail",
-             "AthTableRows"]
+             "AthTableRows", "AthMaxSigQ", "AthCalFwer", "AthCalRep", "AthAltMinQlo", "AthAltMinQhi", "AthRSPdRuns",
+             "AthSTSEightNsig", "AthSTSEightSigList", "AthSTSEightMinQ", "AthSensRunsWithSig"]
 
 
 def first_existing(*names):
@@ -514,7 +515,7 @@ if a13_ready:
             f"{len(sg)} of {len(inc13)} regions passed false-discovery-rate correction "
             f"({region_list(sg)}; smallest $q = {m:.3f}$)")
         put("AthSigDetail", "; ".join(
-            f"{tex(r['region'])}: {r['n']} sessions, $z = {r['z']:.2f}$, $q = {r['q']:.3f}$, "
+            f"{tex(r['region'])}: {r['n']} sessions, $z = {r['z']:.2f}$, $q = {r['q']:.4f}$, "
             f"effect ${r['effect']:+.3f}$" for r in sg))
     else:
         put("AthHoneSentence",
@@ -529,8 +530,26 @@ if a13_ready:
     else:
         for n in ("AthSevenNsig", "AthSevenSigList", "AthSevenMinQ"):
             put(n, TBD_A13)
+    put("AthMaxSigQ", f(max(r["q"] for r in sg), 4) if sg else "--")
+    cal = load_json(os.path.join("exploratory", "a13_calibration.json"))["primary"]
+    assert cal["conventions"]["a13_midp"]["n_significant"] == len(sg)
+    alt = [v for k, v in cal["conventions"].items() if k != "a13_midp"]
+    assert len(alt) == 3 and all(v["n_significant"] == 0 for v in alt), "text says: none under the 3 alternatives"
+    put("AthCalFwer", pct(cal["null_simulation"]["prob_any_q_below_05"]))
+    put("AthCalRep", thousands(cal["null_simulation"]["n_rep"]))
+    put("AthAltMinQlo", f(min(v["min_q"] for v in alt)))
+    put("AthAltMinQhi", f(max(v["min_q"] for v in alt)))
+    sens13 = {t: effects(path=os.path.join(R, f"region_effects_{t}_A13.csv")) for t, _ in IBL_SENS if t != "primary"}
+    put("AthRSPdRuns", sum(1 for e_ in sens13.values() if "RSPd" in [r["region"] for r in sig(e_)]))
+    put("AthSensRunsWithSig", sum(1 for e_ in sens13.values() if sig(e_)))
+    s8 = effects(path=os.path.join(R, "region_effects_ST_S8_A13.csv"))
+    put("AthSTSEightNsig", len(sig(s8)))
+    put("AthSTSEightSigList", region_list(sig(s8)))
+    put("AthSTSEightMinQ", f(min_q(s8)[0]))
     rows13 = []
     labels = dict(IBL_SENS)
+    labels["A10_pooled"] = "A10 pooled labels (IBL)"
+    labels.update({t: f"Steinmetz {lab}, {nul}" for t, lab, nul, _ in ST_ROWS})
     # src/aggregate.py --p-method a13_midp writes region_effects_<analysis>_A13.csv;
     # the older guess region_effects_A13_<analysis>.csv is still accepted.
     tags = [("primary", a13_eff)]
@@ -539,12 +558,17 @@ if a13_ready:
     for p in sorted(glob.glob(os.path.join(R, "region_effects_A13_*.csv"))):
         if not p.endswith("_primary.csv"):
             tags.append((os.path.basename(p)[len("region_effects_A13_"):-4], p))
+    order = [t for t, _ in IBL_SENS] + ["A10_pooled"] + [t for t, *_ in ST_ROWS]
+    tags.sort(key=lambda t: order.index(t[0]))
     for tag, p in tags:
         ee = effects(path=p)
         sg13 = sig(ee)
         reg = sig(effects(tag)) if os.path.exists(os.path.join(R, f"region_effects_{tag}.csv")) or tag == "primary" else None
-        rows13.append(f"{labels.get(tag, tex(tag))} & {len(included(ee))} & {region_list(sg13)} & "
-                      f"{f(min_q(ee)[0])} & {region_list(reg) if reg is not None else '--'} \\\\")
+        def cell(rows):  # the simulated-null lists are long and not interpreted: counts only
+            return f"{len(rows)} regions" if tag.endswith("_pseudo") else region_list(rows)
+        mq = min_q(ee)[0]
+        rows13.append(f"{labels.get(tag, tex(tag))} & {len(included(ee))} & {cell(sg13)} & "
+                      f"{'$<$0.001' if mq < 0.001 else f(mq)} & {cell(reg) if reg is not None else '--'} \\\\")
     put("AthTableRows", "\n".join(rows13))
     put("AthReady", "true")
 else:
