@@ -38,10 +38,8 @@ the live bioRxiv submission form before uploading.**
    - **A13 numbers: done (17 December 2026).** H1 is not supported with the registered formula and is
      supported, only just, with A13 (4 regions, q = 0.049 to 0.0499). Read the abstract, Section 3.1
      and the Discussion and check that "this evidence is weak" and the Conclusion say what you mean.
-   - **Zenodo DOI: done (17 December 2026).** v1.0.0 holds code, pre-registration, results and the
-     per-session decoder outputs, but not the manuscript. The Data statement also points to
-     `paper/fill_results.py`, so **before submitting**, push the `preprint` branch and publish a
-     release v1.0.1 that includes `paper/` (Zenodo archives it automatically).
+   - **Zenodo: done (17 December 2026).** v1.0.0 holds the analysis and results, v1.0.1 adds the
+     manuscript. If the text changes before submission, publish a new release.
 2. **Use of AI tools.** The statement is the author's own text, the same in all the author's papers
    (decided 17 December 2026). It says the author has reviewed the code, the results and the text,
    so finish that review before submitting.
