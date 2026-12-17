@@ -23,6 +23,8 @@ Pre-registration: [preregistration/prereg.md](preregistration/prereg.md); amendm
 
 [paper/main.pdf](paper/main.pdf) is the manuscript (source: `paper/main.tex`; numbers filled in by `paper/fill_results.py`). `paper/draft_paper_ai.md` and `.html` are an earlier AI-written draft, kept for the record and superseded by the manuscript; its H1 text predates amendment A13.
 
+Preprint: submitted to Preprints.org on 17 December 2026 (ID 251125; awaiting their screening).
+
 Archive: [doi:10.5281/zenodo.25314317](https://doi.org/10.5281/zenodo.25314317)
 
 ## Recomputing the region statistics

@@ -1,5 +1,8 @@
 # bioRxiv submission checklist
 
+**Not used for the submission.** The paper was submitted to Preprints.org on 17 December 2026
+(ID 251125) instead of bioRxiv.
+
 Prepared 2026-12-15 by the AI assistant. The researcher submits; the agent does not.
 
 bioRxiv's own submission pages refuse automated reading, so the requirements below
@@ -39,7 +42,7 @@ the live bioRxiv submission form before uploading.**
      supported, only just, with A13 (4 regions, q = 0.049 to 0.0499). Read the abstract, Section 3.1
      and the Discussion and check that "this evidence is weak" and the Conclusion say what you mean.
    - **Zenodo: done (17 December 2026).** v1.0.0 holds the analysis and results, v1.0.1 adds the
-     manuscript. If the text changes before submission, publish a new release.
+     manuscript, v1.0.2 holds the submitted version. If the text changes before submission, publish a new release.
 2. **Use of AI tools.** The statement is the author's own text, the same in all the author's papers
    (decided 17 December 2026). It says the author has reviewed the code, the results and the text,
    so finish that review before submitting.

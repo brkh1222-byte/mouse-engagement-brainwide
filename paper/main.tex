@@ -65,19 +65,19 @@ compared with a session-permutation null that keeps the slow time structure of t
 In the primary IBL analysis (\RPrimSessions{} sessions, \RPrimDoneMice{} mice, \RPrimRegions{}
 regions),
 no region passed false-discovery-rate correction with the registered rule for combining sessions
-(smallest $q = \RPrimMinQtwo$), so H1 was not supported as registered. That rule has a defect: one
+(smallest $q = \RPrimMinQtwo$), so H1 was not supported as registered. That rule has a defect, because one
 session with $p = 1$ vetoes a whole region. A post-hoc correction, fixed before its result was
 known (Amendment A13), gave \RAthNsig{} regions just below the threshold (\RAthSigList;
 all with $q \geq \RAthMinQ$). Three other ways of removing the veto gave none (smallest
 $q = \RAthAltMinQlo$--$\RAthAltMinQhi$), so this evidence is weak.
 In the pre-registered four-state sensitivity analysis, which separates ``engaged but
-block-biased'' trials from disengaged ones, one region passed: the mediodorsal thalamus (MD;
+block-biased'' trials from disengaged ones, one region passed, the mediodorsal thalamus (MD;
 \RSevenMDn{} sessions, $q = \RSevenMDq$ as registered, $\RAthSevenMinQ$ corrected). Effect sizes in midbrain/frontal regions were no larger
 than in primary sensory cortex (Mann--Whitney $p = \RHtwoPtwo$; H2 not supported). IBL and
 Steinmetz region effects did not correlate positively (Spearman $\rho = \RHthreeRhotwo$ over
 \RHthreeN{} shared regions, $p = \RHthreePtwo$; H3 not supported); across all \RHthreeNtests{}
 replication variants, $\rho$ ranged from \RHthreeRhoMin{} to \RHthreeRhoMax{} (all
-$p \geq \RHthreePMin$). The dorsal retrosplenial cortex was the most consistent region: it ranked
+$p \geq \RHthreePMin$). The dorsal retrosplenial cortex was the most consistent region. It ranked
 first in the primary analysis and passed correction in \RRSPdSigRuns{} of \RSensRuns{}
 sensitivity analyses as registered (\RAthRSPdRuns{} with the correction). Our results do not support a robust,
 replicable region-level map of pre-stimulus engagement signals once block prior, movement and
@@ -341,6 +341,10 @@ unchanged. Because A13 was decided after the results were known, it is a post-ho
 the pre-registration. We report the result of the registered formula next to every A13 result.
 H2 and H3 use effect sizes, not $z$, so A13 does not affect them.
 \end{itemize}
+
+\subsection{Use of AI tools}
+
+An AI assistant (Claude, Anthropic) was used, under the direction of the author. It wrote and debugged the analysis scripts, edited. The choice of sample and the decisions on what to report were developed by the author with AI assistance. The analysis plans, the record of their deviations and all code are public, so that every step can be checked. The author has reviewed the code, the results and the text and takes full responsibility for the content of this paper.
 
 % ---------------------------------------------------------------------------
 \section{Results}
@@ -742,8 +746,6 @@ versions of all packages (\path{requirements-lock.txt}).
 project administration and supervision. The author directed the work, approved the
 pre-registration before it was registered, approved the manuscript, and takes full responsibility
 for its content.
-
-\paragraph{Use of AI tools.} An AI assistant (Claude, Anthropic) was used, under the direction of the author. It wrote and debugged the analysis scripts, edited. The choice of sample and the decisions on what to report were developed by the author with AI assistance. The analysis plans, the record of their deviations and all code are public, so that every step can be checked. The author has reviewed the code, the results and the text and takes full responsibility for the content of this paper.
 
 \paragraph{Competing interests.} The author is the founder of Hologemma, which provided
 computing devices for this work. Hologemma has no commercial interest related to this
