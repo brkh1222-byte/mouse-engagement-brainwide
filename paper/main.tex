@@ -52,36 +52,43 @@
 
 \begin{abstract}
 \noindent
-Mice doing perceptual decision tasks switch between hidden strategies, which a hidden Markov
-model with a choice model in each state (GLM-HMM) can infer from behaviour alone. We asked
-whether pre-stimulus activity in individual brain regions predicts the GLM-HMM engagement state
-across the International Brain Laboratory (IBL) Brain-Wide Map, after controlling for the block
-prior and movement, and whether the region ranking replicates in an independent dataset
-(Steinmetz et al., 2019). Hypotheses, decoder, null distribution and tests were pre-registered
-before any neural data were related to the labels. In each region and session, an
-L2-regularised logistic decoder was trained on pre-stimulus spike counts (0.4--0.1~s before
-stimulus onset), with block prior, wheel speed and whisker motion energy regressed out, and
-compared with a session-permutation null that keeps the slow time structure of the labels.
-In the primary IBL analysis (\RPrimSessions{} sessions, \RPrimDoneMice{} mice, \RPrimRegions{}
-regions),
-no region passed false-discovery-rate correction with the registered rule for combining sessions
-(smallest $q = \RPrimMinQtwo$), so H1 was not supported as registered. That rule has a defect, because one
-session with $p = 1$ vetoes a whole region. A post-hoc correction, fixed before its result was
-known (Amendment A13), gave \RAthNsig{} regions just below the threshold (\RAthSigList;
-all with $q \geq \RAthMinQ$). Three other ways of removing the veto gave none (smallest
-$q = \RAthAltMinQlo$--$\RAthAltMinQhi$), so this evidence is weak.
-In the pre-registered four-state sensitivity analysis, which separates ``engaged but
-block-biased'' trials from disengaged ones, one region passed, the mediodorsal thalamus (MD;
-\RSevenMDn{} sessions, $q = \RSevenMDq$ as registered, $\RAthSevenMinQ$ corrected). Effect sizes in midbrain/frontal regions were no larger
-than in primary sensory cortex (Mann--Whitney $p = \RHtwoPtwo$; H2 not supported). IBL and
-Steinmetz region effects did not correlate positively (Spearman $\rho = \RHthreeRhotwo$ over
-\RHthreeN{} shared regions, $p = \RHthreePtwo$; H3 not supported); across all \RHthreeNtests{}
-replication variants, $\rho$ ranged from \RHthreeRhoMin{} to \RHthreeRhoMax{} (all
-$p \geq \RHthreePMin$). The dorsal retrosplenial cortex was the most consistent region. It ranked
-first in the primary analysis and passed correction in \RRSPdSigRuns{} of \RSensRuns{}
-sensitivity analyses as registered (\RAthRSPdRuns{} with the correction). Our results do not support a robust,
-replicable region-level map of pre-stimulus engagement signals once block prior, movement and
-slow drift are controlled.
+Mice doing a decision task do not attend equally to every trial. For tens of trials at a time
+their choices follow the visual stimulus, and at other times they mostly choose one side. A
+hidden-state model of choices (a GLM-HMM, which joins a hidden Markov model to a choice model for
+each state) can infer these engaged and disengaged states from behaviour alone. We asked whether
+the activity of neurons in single brain regions, just before the stimulus appears, predicts the
+state the mouse is in. We used the International Brain Laboratory (IBL) Brain-Wide Map, which
+recorded neurons across the whole mouse brain with Neuropixels probes. We also asked whether the
+same regions stand out in an independent dataset (Steinmetz et al., 2019). The hypotheses and methods
+were pre-registered before any neural data were compared with the states. For each region in each session, a decoder (L2-regularised logistic
+regression) tried to tell engaged from disengaged trials using spike counts from 0.4 to 0.1~s
+before the stimulus. Activity explained by the block prior (the side on which the stimulus was
+more likely), wheel speed and whisker movement (whisker-pad motion energy) was removed first.
+Each result was compared with a session-permutation null, in which state sequences from other
+mice's sessions replaced the real ones. This null keeps the slow changes within a session that
+could otherwise fool the decoder. In the primary IBL analysis (\RPrimSessions{} sessions,
+\RPrimDoneMice{} mice, \RPrimRegions{} regions), no region passed Benjamini--Hochberg false
+discovery rate correction (smallest $q = \RPrimMinQtwo$). The first hypothesis (H1) was therefore
+not supported as registered. But the registered rule for combining sessions has a flaw. One
+session in which the real result is no better than any null result ($p = 1$) rules out a whole
+region, whatever its other sessions show. A post-hoc correction (Amendment A13) was decided after
+the registered results were seen but before its own result was known. It gave \RAthNsig{} regions
+just below the threshold, the dorsal retrosplenial cortex (RSPd), caudoputamen (CP), rostral
+lateral septum (LSr) and medial septum (MS), all with $q \geq \RAthMinQ$. Three other ways of
+removing the flaw gave no significant region (smallest $q = \RAthAltMinQlo$--$\RAthAltMinQhi$), so
+this evidence is weak. A pre-registered sensitivity analysis used a four-state model. This model
+moves trials in which the mouse follows the stimulus but leans towards the more likely side out of
+the disengaged group. In this analysis one region passed, the mediodorsal thalamus (MD;
+\RSevenMDn{} sessions, $q = \RSevenMDq$ as registered, $\RAthSevenMinQ$ with the correction). The
+second hypothesis (H2), that midbrain and frontal regions carry more of this signal than primary
+sensory cortex, was not supported (Mann--Whitney $p = \RHtwoPtwo$). The third (H3), that region
+effects in the IBL and Steinmetz data correlate positively, was not supported either (Spearman $\rho = \RHthreeRhotwo$ over \RHthreeN{} shared regions,
+$p = \RHthreePtwo$). Across all \RHthreeNtests{} versions of this comparison, $\rho$ ranged from
+\RHthreeRhoMin{} to \RHthreeRhoMax{} (all $p \geq \RHthreePMin$). RSPd was the most consistent
+region. It ranked first in the primary analysis and passed correction in \RRSPdSigRuns{} of
+\RSensRuns{} sensitivity analyses as registered (\RAthRSPdRuns{} with the post-hoc correction). Once the block prior, movement and slow drift are controlled, our results do not
+support a robust, replicable map of the brain regions whose activity before the stimulus signals
+engagement.
 
 \medskip\noindent\textbf{Keywords:} latent engagement state; GLM-HMM; brain-wide map;
 Neuropixels; neural decoding; session-permutation null; pre-registration; replication; mouse
@@ -89,6 +96,166 @@ Neuropixels; neural decoding; session-permutation null; pre-registration; replic
 
 % ---------------------------------------------------------------------------
 \section{Introduction}
+
+\subsection{Background from first principles}
+\label{sec:background}
+
+This subsection explains the ideas that the rest of the paper relies on, for readers outside the
+field.
+
+\paragraph{Neurons and spikes.} A neuron is a cell that carries information as brief electrical
+pulses called spikes (action potentials), each lasting about a millisecond. The number of spikes
+a neuron fires in a stretch of time, its spike count, is the basic measurement in this paper. We
+count spikes in a short window before the stimulus appears (the pre-stimulus window, 0.4 to
+0.1~s before stimulus onset). Activity in this window cannot be a response to the stimulus, so
+any link it has with the mouse's state reflects the condition of the brain before the stimulus.
+
+\paragraph{Brain regions named in this paper.} The brain is divided into regions with different
+cell types, connections and roles. We use the region names and abbreviations of the Allen mouse
+brain atlas \citep{wang2020ccf}. The cerebral cortex is the brain's outer sheet. Its primary
+sensory areas are the first cortical stations for each sense, namely primary visual (VISp),
+auditory (AUDp) and somatosensory cortex (SSp, whose parts cover different body regions; SSp-bfd,
+the barrel field, receives touch from the whiskers). Frontal areas include the secondary and
+primary motor cortex (MOs, MOp) and the anterior cingulate (ACA), prelimbic (PL), infralimbic
+(ILA) and orbitofrontal (ORB) cortex. The dorsal retrosplenial cortex (RSPd) lies at the back of
+the cortex near the midline. Below the cortex, the caudoputamen (CP) is the largest part of the
+striatum, the input stage of the basal ganglia, which help to select actions. The lateral septum
+(LSr is its rostral part) and the medial septum (MS) are small structures near the midline; the
+medial septum is closely linked to the hippocampus (CA1, CA3 and the dentate gyrus, DG). The
+thalamus relays signals to the cortex, and its mediodorsal nucleus (MD) is strongly connected
+with the frontal cortex. The midbrain includes the superior colliculus (sensory and motor parts,
+SCs and SCm), the midbrain reticular nucleus (MRN), the periaqueductal grey (PAG) and the anterior
+pretectal nucleus (APN). Some analyses also use coarser groupings, such as the whole thalamus (TH)
+or midbrain (MB).
+
+\paragraph{The decision task.} In the IBL task \citep{ibl2021task}, a head-fixed mouse faces a
+screen. On each trial a striped visual pattern (a grating) appears on the left or the right, and
+the mouse turns a wheel with its front paws to move it to the centre. A correct choice earns a
+drop of water. The contrast of the grating varies from trial to trial, from easy to see down to
+zero, so on hard trials the mouse must partly guess. In the task of \citet{steinmetz2019},
+gratings can appear on the left, on the right, on both sides or on neither. The mouse turns the
+wheel to bring the higher-contrast grating to the centre, and if there is no stimulus the correct response is
+to keep the wheel still (a no-go response). One day's experiment with one mouse, a session,
+contains hundreds of trials.
+
+\paragraph{The block prior.} In the IBL task the stimulus side is not always random. After an
+initial stretch of trials with a 50/50 split, the session runs in blocks of trials in which the
+stimulus appears on one side 80\% of the time, and the favoured side switches between blocks
+without warning. Mice learn this and lean towards the more likely side, especially on hard trials.
+The probability of a left stimulus in the current block (0.5, 0.2 or 0.8) is called the block
+prior. It is represented in activity across the brain, including before the stimulus
+\citep{findling2025}, so we remove it from the neural data before asking about engagement.
+
+\paragraph{Engagement as a hidden state (GLM-HMM).} A mouse's attention to the task cannot be
+seen directly, but it can be inferred from its choices. A generalised linear model (GLM), here a
+logistic regression, gives the probability of choosing right from a weighted sum of inputs: the
+stimulus (its contrast, signed by its side), the previous choice, a win-stay/lose-switch input that
+combines the previous choice with whether it was rewarded, and a constant bias. The weights say how much each input drives the
+choice. A hidden Markov model (HMM) assumes that the animal is in one of $K$ hidden states on
+each trial and moves between them with fixed probabilities (transition probabilities), so that a
+state tends to last many trials (its dwell time). The GLM-HMM \citep{ashwood2022} gives each state
+its own GLM. In the engaged state the stimulus weight is large, so choices follow the stimulus.
+In the IBL ``disengaged'' states the stimulus weight is smaller and a bias towards one side
+dominates. In the Steinmetz data the disengaged state is instead one in which the mouse mostly
+gives no-go responses. The fitted model gives, for every trial, the probability of each state given all the
+choices in the session (the posterior probability). In IBL a trial is labelled engaged if the probability of
+the engaged state is above 0.8 and disengaged if it is below 0.2; uncertain trials are left
+unlabelled. Models with different numbers of states $K$ are compared by how well they predict the
+choices in sessions they were not fitted to (held-out log-likelihood, in bits per trial). Agreement between two labellings, such as those from $K = 3$
+and $K = 4$, is measured with Cohen's $\kappa$, which is 1 for perfect agreement and 0 for the
+agreement expected by chance.
+
+\paragraph{Recording neurons with Neuropixels.} A Neuropixels probe is a thin silicon shank, about
+a centimetre long, with hundreds of recording sites along its length. Inserted into the brain, it
+records the electrical signals of many neurons in several regions at once. A computer program
+then detects the spikes and groups them by waveform shape into units, each ideally one neuron (spike
+sorting). Quality measures mark well-isolated units as ``good''; only these are used. After the
+experiment, the path of the probe is located in the brain and each unit is assigned to a region of
+the Allen atlas. IBL uses a standard grouping of these regions called the Beryl mapping, which we
+use for both datasets.
+
+\paragraph{The two datasets.} The IBL Brain-Wide Map \citep{ibl2025bwm} is a public set of
+Neuropixels recordings made in several laboratories with the same task and the same procedures
+\citep{ibl2021task}, covering most of the mouse brain. The dataset of \citet{steinmetz2019} is a
+smaller, independent set of Neuropixels recordings, made earlier with its own task and procedures.
+Because it was collected separately, it can test whether a result found in the IBL data
+replicates.
+
+\paragraph{Movement and arousal.} When a mouse moves, activity changes across much of the brain
+\citep{stringer2019}. If disengaged mice move differently, a region could seem to signal
+engagement only because it signals movement. We therefore measure movement and remove it. Wheel
+speed comes from the wheel. Video cameras film the face, and motion energy, the amount by which
+the image changes from one frame to the next in an area such as the whisker pad, measures how
+much that part of the face moves. Licks are detected separately. Pupil diameter rises with arousal
+and is added as a covariate in the S3 sensitivity analyses.
+
+\paragraph{Removing confounds by regression.} A confound is a variable, such as the block prior
+or movement, that may be related both to the neural activity and to the engagement label and
+could create a false link between them. To remove it, each unit's spike counts are predicted from
+the confounds by linear regression (ordinary least squares), and only the part that the confounds
+cannot predict, the residual, is kept. This is called regressing out, or residualisation.
+
+\paragraph{Decoding and cross-validation.} A decoder is a model that tries to read a label from
+neural activity. Ours is a logistic regression that turns the units' residual spike counts into
+the probability that a trial is engaged. A model with many inputs can fit noise in its training
+trials (overfitting). L2 regularisation guards against this by penalising large weights; the
+strength of the penalty is set by a parameter $C$. The decoder is always tested on trials it was
+not trained on (cross-validation). The trials are split into five parts (folds); the decoder is
+trained on four and tested on the fifth, and this is repeated for each fold. Inside each training
+set, a second, smaller cross-validation chooses $C$ (nested cross-validation). Because engaged and
+disengaged trials are not equally common, the two classes are given equal weight (class
+balancing). Performance is measured as the area under the receiver operating characteristic curve
+(ROC AUC). This is the probability that a randomly chosen engaged trial gets a higher score than a
+randomly chosen disengaged one. An AUC of 0.5 means no better than chance and 1 means perfect.
+
+\paragraph{Slow drift and the session-permutation null.} Engagement changes slowly within a
+session, and neural recordings also drift slowly. Two slowly changing signals are often
+correlated within a session even if they have nothing to do with each other \citep{harris2020}.
+A decoder can then seem to read engagement when it only reads how far the session has progressed.
+Shuffling the labels across trials does not test for this, because it destroys the slow structure
+and makes the real result look too good. Instead we use a session-permutation null. The
+identical decoder is run on the same neural data, but with the engagement label sequences of
+other mice's sessions (donor sessions) laid over the trials. These donor labels have realistic
+slow structure but no link to this brain. A null distribution is the set of results expected if
+there were no real signal; here it is the set of donor AUCs. The effect size of a session is its
+real AUC minus the median donor AUC, and the effect of a region is the mean over its sessions.
+
+\paragraph{P-values and combining sessions.} A p-value is the probability of a result at least as
+extreme as the one observed if there were no real effect. Here, the session p-value is the
+fraction of all AUCs, the donor AUCs plus the real one, that are at least as high as the real
+AUC.
+To combine sessions into one test per region, Stouffer's method turns each session's p-value into
+a z-score (small p gives a large positive z), adds them and divides by the square root of the
+number of sessions. A session in which every donor AUC is at least as high as the real one has
+$p = 1$, which gives $z = -\infty$, so the region cannot pass whatever its other sessions show
+(Section~\ref{sec:veto}). The post-hoc correction A13 replaces this p-value by a mid-p value,
+which counts the real AUC and any tied donor AUCs as half and is never exactly 1.
+
+\paragraph{Testing many regions.} With \RPrimRegions{} regions tested, some would reach $p < 0.05$
+by chance alone. The Benjamini--Hochberg procedure \citep{benjamini1995} controls the false
+discovery rate (FDR), the expected fraction of false positives among the regions declared
+significant. It converts each p-value into a q-value, and a region is declared significant if
+$q < 0.05$. Each analysis is corrected on its own, over the regions it includes.
+
+\paragraph{Comparing groups and rankings.} H2 compares the effects of two groups of regions with a
+Mann--Whitney $U$ test, which asks whether values in one group tend to be larger than in the other
+using only their ranks. H3 compares the IBL and Steinmetz effects of the same regions with
+Spearman's rank correlation $\rho$. It is 1 if both datasets rank the regions in the same order, 0
+if there is no relation and negative if the orders tend to be reversed. Its p-value comes from
+shuffling the region labels many times (a permutation test).
+
+\paragraph{Pre-registration and its amendments.} With many possible analyses, it is easy to find
+a pattern by chance and then report only that one. To prevent this, we wrote the hypotheses, the
+decoder, the null distribution, the tests and the pass criteria into a dated, version-controlled
+file (a pre-registration) before any neural data were compared with the engagement labels. The
+pre-registration marks each hypothesis as confirmatory (H1 and H3) or exploratory (H2). Sensitivity analyses repeat the main
+analysis with one choice changed, such as the number of GLM-HMM states, to see whether a result
+depends on that choice. Details that the plan did not fix were added in dated amendments before
+the analyses they concern. A change made after the results were seen is called post hoc, and it
+is reported next to the registered result, not in its place. Analyses that were not planned are
+labelled exploratory.
+
+\subsection{Engagement states and our hypotheses}
 
 Animals do not attend to a task uniformly. In the IBL visual decision task, mice alternate
 between an ``engaged'' strategy, in which choices follow the stimulus, and ``biased'' strategies,
@@ -344,7 +511,7 @@ H2 and H3 use effect sizes, not $z$, so A13 does not affect them.
 
 \subsection{Use of AI tools}
 
-An AI assistant (Claude, Anthropic) was used, under the direction of the author. It wrote and debugged the analysis scripts, edited. The choice of sample and the decisions on what to report were developed by the author with AI assistance. The analysis plans, the record of their deviations and all code are public, so that every step can be checked. The author has reviewed the code, the results and the text and takes full responsibility for the content of this paper.
+An AI assistant (Claude, Anthropic) was used, under the direction of the author. It wrote and debugged the analysis scripts. The choice of sample and the decisions on what to report were developed by the author with AI assistance. The analysis plans, the record of their deviations and all code are public, so that every step can be checked. The author has reviewed the code, the results and the text and takes full responsibility for the content of this paper.
 
 % ---------------------------------------------------------------------------
 \section{Results}
