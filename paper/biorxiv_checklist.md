@@ -1,7 +1,8 @@
 # bioRxiv submission checklist
 
 **Not used for the submission.** The paper was submitted to Preprints.org on 17 December 2026
-(ID 251125) instead of bioRxiv.
+(ID 251125) instead of bioRxiv; Preprints.org declined it on 18 December 2026
+without giving a reason. The paper is public through the Zenodo archive.
 
 Prepared 2026-12-15 by the AI assistant. The researcher submits; the agent does not.
 
